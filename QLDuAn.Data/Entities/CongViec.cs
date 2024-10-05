@@ -15,5 +15,7 @@ namespace QLDuAnSolution.Data.Entities
         public string MoTa { get; set; }
         public int TrangThai { get; set; }
         public int IdGiaiDoan { get; set; }
+
+        public GiaiDoan GiaiDoan { get; set; }
     }
 }
