@@ -18,5 +18,8 @@ namespace QLDuAnSolution.Data.Entities
         public int IdNhanVien_Leader { get; set; }
         public int IdDuAn { get; set; }
 
+        public NhanVien NhanVien { get; set; }
+        public DuAn DuAn { get; set; }
+
     }
 }

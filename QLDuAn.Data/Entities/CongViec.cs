@@ -17,5 +17,8 @@ namespace QLDuAnSolution.Data.Entities
         public int IdGiaiDoan { get; set; }
 
         public GiaiDoan GiaiDoan { get; set; }
+        public List<BaoCaoTienDo> baoCaos { get; set; }
+        public List<PhanCongCongViec> phanCongViec { get;  set; }
+     
     }
 }

@@ -11,5 +11,8 @@ namespace QLDuAnSolution.Data.Entities
         public int IdNhomPhatTrien { get; set; }
         public string TenNhom { get; set; }
         public int IdDuAn { get; set; }
+
+        public DuAn DuAn { get; set; }
+        public List<NhanVien> nhanViens { get; set; }
     }
 }

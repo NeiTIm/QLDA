@@ -1,4 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Data.Configurations;
 using QLDuAnSolution.Data.Entities;
 using System;
 using System.Collections.Generic;
@@ -8,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Data.EF
 {
-    public class QLDuAnDBContext : DbContext
+    public class QLDuAnDBContext : IdentityDbContext<TaiKhoan>
     {
         public QLDuAnDBContext(DbContextOptions options) : base(options)
         {
@@ -16,20 +19,20 @@ namespace QLDuAnSolution.Data.EF
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //modelBuilder.ApplyConfiguration(new TaiKhoanConfigurations());
-            //modelBuilder.ApplyConfiguration(new KhachHangConfigurations());
-            //modelBuilder.ApplyConfiguration(new NhanVienConfigurations());
-            //modelBuilder.ApplyConfiguration(new QuanLyConfiguration());
-            //modelBuilder.ApplyConfiguration(new DuAnConfiguration());
-            //modelBuilder.ApplyConfiguration(new ChiPhiConfiguration());
-            //modelBuilder.ApplyConfiguration(new GiaiDoanConfiguration());
-            //modelBuilder.ApplyConfiguration(new CongViecConfiguration());
-            //modelBuilder.ApplyConfiguration(new NhomPhatTrienConfiguration());
-            //modelBuilder.ApplyConfiguration(new ThanhVienConfiguration());
-            //modelBuilder.ApplyConfiguration(new PhanCongCongViecConfiguration());
-            //modelBuilder.ApplyConfiguration(new BaoCaoTienDoConfiguration());
-            //modelBuilder.ApplyConfiguration(new BaoCaoConfiguration());
-            //base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfiguration(new TaiKhoanConfiguration());
+      
+            modelBuilder.ApplyConfiguration(new NhanVienConfiguration());
+          
+            modelBuilder.ApplyConfiguration(new DuAnCofiguration());
+            modelBuilder.ApplyConfiguration(new ChiPhiConfiguration());
+            modelBuilder.ApplyConfiguration(new GiaiDoanConfiguration());
+            modelBuilder.ApplyConfiguration(new CongViecConfiguration());
+            modelBuilder.ApplyConfiguration(new NhomPhatTrienConfiguration());
+  
+            modelBuilder.ApplyConfiguration(new PhanCongCongViecConfiguration());
+            modelBuilder.ApplyConfiguration(new BaoCaoTienDoConfiguration());
+            modelBuilder.ApplyConfiguration(new BaoCaoConfiguration());
+            base.OnModelCreating(modelBuilder);
         }
 
         public DbSet<TaiKhoan> TaiKhoans { get; set; }

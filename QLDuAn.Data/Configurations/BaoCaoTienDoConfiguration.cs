@@ -43,7 +43,7 @@ namespace QLDuAnSolution.Data.Configurations
                 .HasMaxLength(255);
 
             builder.HasOne(bctd => bctd.NhanVien)
-                .WithMany(nv => nv.BaoCaosTienDo)
+                .WithMany(nv => nv.baoCaosTienDo)
                 .HasForeignKey(bctd => bctd.IdNV_ThanhVien)
                 .OnDelete(DeleteBehavior.Cascade);
 
