@@ -10,9 +10,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAn.Data", "QLDuAn.Data\QLDuAn.Data.csproj", "{C4082838-130E-468F-998E-ACAA491D23E5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.Data", "QLDuAn.Data\QLDuAnSolution.Data.csproj", "{C4082838-130E-468F-998E-ACAA491D23E5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAn.Application", "QLDuAn.Application\QLDuAn.Application.csproj", "{BC2FFCD1-8282-49D4-B009-34F7980CE94D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.Application", "QLDuAn.Application\QLDuAnSolution.Application.csproj", "{BC2FFCD1-8282-49D4-B009-34F7980CE94D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
