@@ -20,5 +20,6 @@ namespace QLDuAnSolution.Data.Entities
         public List <ChiPhi> chiPhis { get; set; }
         public List<BaoCao> baoCao { get; set; }
         public List<GiaiDoan> giaiDoans { get; set; }
+        public List<DuAnImage> duAnImage { get; set; }
     }
 }

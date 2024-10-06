@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Data.Entities
 {
-    public class TaiKhoan : IdentityUser
+    public class TaiKhoan 
     {
         public int IdTaiKhoan { get; set; }
         public string Email { get; set; }

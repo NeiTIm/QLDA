@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Data.EF
 {
-    public class QLDuAnDBContext : IdentityDbContext<TaiKhoan>
+    public class QLDuAnDBContext : IdentityDbContext
     {
         public QLDuAnDBContext(DbContextOptions options) : base(options)
         {
@@ -28,7 +28,7 @@ namespace QLDuAnSolution.Data.EF
             modelBuilder.ApplyConfiguration(new GiaiDoanConfiguration());
             modelBuilder.ApplyConfiguration(new CongViecConfiguration());
             modelBuilder.ApplyConfiguration(new NhomPhatTrienConfiguration());
-  
+            modelBuilder.ApplyConfiguration(new DuAnImageConfiguration());
             modelBuilder.ApplyConfiguration(new PhanCongCongViecConfiguration());
             modelBuilder.ApplyConfiguration(new BaoCaoTienDoConfiguration());
             modelBuilder.ApplyConfiguration(new BaoCaoConfiguration());
@@ -38,7 +38,7 @@ namespace QLDuAnSolution.Data.EF
         public DbSet<TaiKhoan> TaiKhoans { get; set; }
         
         public DbSet<NhanVien> NhanViens { get; set; }
-      
+   public DbSet<DuAnImage> DuAnImages { get; set; }
         public DbSet<DuAn> DuAns { get; set; }
         public DbSet<ChiPhi> ChiPhis { get; set; }
         public DbSet<GiaiDoan> GiaiDoans { get; set; }

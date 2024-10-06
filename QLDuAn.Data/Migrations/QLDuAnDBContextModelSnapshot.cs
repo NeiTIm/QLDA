@@ -22,6 +22,227 @@ namespace QLDuAnSolution.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("DuAnImage", b =>
+                {
+                    b.Property<int>("IdImage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdImage"));
+
+                    b.Property<int>("IdDuAn")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("IdImage");
+
+                    b.HasIndex("IdDuAn");
+
+                    b.ToTable("DuAnImages", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCao", b =>
                 {
                     b.Property<int>("IdBaoCao")
@@ -73,9 +294,6 @@ namespace QLDuAnSolution.Data.Migrations
                         .HasColumnType("DATETIME")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<int?>("DuAnIdDuAn")
-                        .HasColumnType("int");
-
                     b.Property<string>("FileNameTienDo")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -107,8 +325,6 @@ namespace QLDuAnSolution.Data.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("TGNop");
-
-                    b.HasIndex("DuAnIdDuAn");
 
                     b.HasIndex("IdCongViec");
 
@@ -244,9 +460,10 @@ namespace QLDuAnSolution.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("TrangThai")
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("int");
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("IdGiaiDoan");
 
@@ -364,6 +581,68 @@ namespace QLDuAnSolution.Data.Migrations
                     b.ToTable("TaiKhoan", (string)null);
                 });
 
+            modelBuilder.Entity("DuAnImage", b =>
+                {
+                    b.HasOne("QLDuAnSolution.Data.Entities.DuAn", "DuAn")
+                        .WithMany("duAnImage")
+                        .HasForeignKey("IdDuAn")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DuAn");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCao", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.DuAn", "DuAn")
@@ -373,7 +652,7 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("BaoCaos")
+                        .WithMany("baoCaos")
                         .HasForeignKey("IdNhanVien_Leader")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -385,10 +664,6 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCaoTienDo", b =>
                 {
-                    b.HasOne("QLDuAnSolution.Data.Entities.DuAn", null)
-                        .WithMany("baoCaoTienDos")
-                        .HasForeignKey("DuAnIdDuAn");
-
                     b.HasOne("QLDuAnSolution.Data.Entities.CongViec", "CongViec")
                         .WithMany("baoCaos")
                         .HasForeignKey("IdCongViec")
@@ -396,7 +671,7 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("BaoCaosTienDo")
+                        .WithMany("baoCaosTienDo")
                         .HasForeignKey("IdNV_ThanhVien")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -420,7 +695,7 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.CongViec", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.GiaiDoan", "GiaiDoan")
-                        .WithMany("congViecs")
+                        .WithMany("CongViecs")
                         .HasForeignKey("IdGiaiDoan")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -442,7 +717,7 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.NhomPhatTrien", "NhomPhatTrien")
-                        .WithMany("NhanVien")
+                        .WithMany("nhanViens")
                         .HasForeignKey("IdNhomPhatTrien")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -472,13 +747,13 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.PhanCongCongViec", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.CongViec", "CongViec")
-                        .WithMany("phanCongCongViecs")
+                        .WithMany("phanCongViec")
                         .HasForeignKey("CongViecId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("PhanCongCongViecs")
+                        .WithMany("phanCongCongViecs")
                         .HasForeignKey("IdNV_Leader")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -492,16 +767,16 @@ namespace QLDuAnSolution.Data.Migrations
                 {
                     b.Navigation("baoCaos");
 
-                    b.Navigation("phanCongCongViecs");
+                    b.Navigation("phanCongViec");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.DuAn", b =>
                 {
                     b.Navigation("baoCao");
 
-                    b.Navigation("baoCaoTienDos");
-
                     b.Navigation("chiPhis");
+
+                    b.Navigation("duAnImage");
 
                     b.Navigation("giaiDoans");
 
@@ -510,21 +785,21 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.GiaiDoan", b =>
                 {
-                    b.Navigation("congViecs");
+                    b.Navigation("CongViecs");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>
                 {
-                    b.Navigation("BaoCaos");
+                    b.Navigation("baoCaos");
 
-                    b.Navigation("BaoCaosTienDo");
+                    b.Navigation("baoCaosTienDo");
 
-                    b.Navigation("PhanCongCongViecs");
+                    b.Navigation("phanCongCongViecs");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhomPhatTrien", b =>
                 {
-                    b.Navigation("NhanVien");
+                    b.Navigation("nhanViens");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.TaiKhoan", b =>
