@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Data.EF
 {
-    public class QLDuAnDBContext : IdentityDbContext
+    public class QLDuAnDBContext : DbContext
     {
-        public QLDuAnDBContext(DbContextOptions options) : base(options)
+        public QLDuAnDBContext(DbContextOptions<QLDuAnDBContext> options) : base(options)
         {
         }
 

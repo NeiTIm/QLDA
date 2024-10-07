@@ -235,7 +235,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             return images;
         }
 
-        public Task<System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> GetAllPaging(GetManageDuAnPagingRequest request)
+        public Task<PagedResult<DuAnViewModel>> GetAllPaging(GetManageDuAnPagingRequest request)
         {
             throw new NotImplementedException();
         }
@@ -278,6 +278,11 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         }
 
         public Task<ChiPhi> GetChiPhi(int maduan)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task<global::System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> IManageDuAnService.GetAllPaging(GetManageDuAnPagingRequest request)
         {
             throw new NotImplementedException();
         }
