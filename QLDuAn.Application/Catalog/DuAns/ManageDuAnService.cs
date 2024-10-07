@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Application.Catalog.DuAnImg;
 using QLDuAnSolution.Application.Common;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
@@ -9,11 +10,9 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Dynamic.Core;
 using System.Net.Http.Headers;
-using System.Net.Mime;
-using System.Text;
 using System.Threading.Tasks;
+using DuAnImageViewModel = QLDuASolution.ViewModels.Catalog.DuAns.DuAnImageViewModel;
 
 namespace QLDuAnSolution.Application.Catalog.DuAns
 {
@@ -21,220 +20,264 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
     {
         private readonly QLDuAnDBContext _context;
         private readonly IStorageService _storageService;
-        public ManageDuAnService(QLDuAnDBContext context,IStorageService storageService) { 
-        _context = context;
+
+        public ManageDuAnService(QLDuAnDBContext context, IStorageService storageService)
+        {
+            _context = context;
             _storageService = storageService;
         }
-      
-        public async Task< int> Create(DuAnCreateRequest request)
+
+        public async Task<DuAnViewModel> GetById(int IdDuAn)
         {
-            var duan = new DuAn()
+            var duan = await _context.DuAns
+                .Include(d => d.duAnImage)
+                .FirstOrDefaultAsync(d => d.IdDuAn == IdDuAn);
+
+            if (duan == null) return null;
+
+            return new DuAnViewModel
+            {
+                IdDuAn = duan.IdDuAn,
+                TenDuAn = duan.TenDuAn,
+                TrangThai = duan.TrangThai,
+                ThoiHan = duan.ThoiHan,
+                SoLuongNhanVien = duan.SoLuongNhanVien,
+                TenCongNghe = duan.TenCongNghe,
+                PhienBan = duan.PhienBan,
+            };
+        }
+
+        public async Task<int> Create(DuAnCreateRequest request)
+        {
+            var duan = new DuAn
             {
                 TenDuAn = request.TenDuAn,
-                TrangThai=request.TrangThai,
-                ThoiHan =request.ThoiHan,
-                SoLuongNhanVien=request.SoLuongNhanVien,
-                TenCongNghe=request.TenCongNghe,
-                PhienBan = request.PhienBan
-
+                TrangThai = request.TrangThai,
+                ThoiHan = request.ThoiHan,
+                SoLuongNhanVien = request.SoLuongNhanVien,
+                TenCongNghe = request.TenCongNghe,
+                PhienBan = request.PhienBan,
+                duAnImage = new List<DuAnImage>()
             };
-            //save image
-            if(request.ThumbnailImage != null)
-            {
-                duan.duAnImage=new List<DuAnImage>();
-                {
-                    new DuAnImage()
-                    {
-                        ImagePath = await this.SaveFile(request.ThumbnailImage),
 
-                    };
-                }
+            if (request.ThumbnailImage != null)
+            {
+                duan.duAnImage.Add(new DuAnImage
+                {
+                    ImagePath = await SaveFile(request.ThumbnailImage)
+                });
             }
 
             _context.DuAns.Add(duan);
-        return await   _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
+            return duan.IdDuAn;
         }
 
         public async Task<int> Delete(int IdDuAn)
         {
-            // Tìm dự án theo Id
-            var duan = await _context.DuAns.FindAsync(IdDuAn);
-
-            // Kiểm tra nếu không tìm thấy dự án
+            var duan = await _context.DuAns.Include(d => d.duAnImage).FirstOrDefaultAsync(d => d.IdDuAn == IdDuAn);
             if (duan == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdDuAn}");
 
-            // Xóa ảnh liên quan nếu có
-            if (duan.duAnImage != null && duan.duAnImage.Count > 0)
-            {
-                foreach (var image in duan.duAnImage)
-                {
-                    await _storageService.DeleteFileAsync(image.ImagePath); // Xóa ảnh khỏi lưu trữ
-                }
-            }
+            // Xóa tất cả các hình ảnh liên quan
+            await DeleteImages(duan.duAnImage);
 
-            // Xóa dự án khỏi cơ sở dữ liệu
             _context.DuAns.Remove(duan);
-
-            // Lưu thay đổi vào cơ sở dữ liệu
             return await _context.SaveChangesAsync();
         }
 
-
-
-
         public async Task<int> Update(DuAnUpdateRequest request)
         {
-            // Tìm dự án theo Id
-            var duan = await _context.DuAns.FindAsync(request.IdDuAn);
+            var duan = await _context.DuAns.Include(d => d.duAnImage).FirstOrDefaultAsync(d => d.IdDuAn == request.IdDuAn);
             if (duan == null)
-                throw new DuAnExeption($"Cannot find a duan with id :{request.IdDuAn}");
+                throw new DuAnExeption($"Cannot find a duan with id: {request.IdDuAn}");
 
-            // Cập nhật thông tin dự án
             duan.TenDuAn = request.TenDuAn;
             duan.TrangThai = request.TrangThai;
             duan.SoLuongNhanVien = request.SoLuongNhanVien;
             duan.TenCongNghe = request.TenCongNghe;
             duan.PhienBan = request.PhienBan;
 
-            // Nếu có ảnh thumbnail mới, cập nhật ảnh
             if (request.ThumbnailImage != null)
             {
-                // Xóa ảnh cũ nếu có
-                if (duan.duAnImage != null && duan.duAnImage.Count > 0)
-                {
-                    foreach (var image in duan.duAnImage)
-                    {
-                        await _storageService.DeleteFileAsync(image.ImagePath); // Giả định bạn đã lưu đường dẫn ảnh
-                    }
-                }
-
-                // Lưu ảnh mới
+                await DeleteImages(duan.duAnImage);
                 duan.duAnImage = new List<DuAnImage>
-        {
-            new DuAnImage()
-            {
-                ImagePath = await SaveFile(request.ThumbnailImage),
-            }
-        };
+                {
+                    new DuAnImage
+                    {
+                        ImagePath = await SaveFile(request.ThumbnailImage)
+                    }
+                };
             }
 
-            // Lưu thay đổi vào cơ sở dữ liệu
             return await _context.SaveChangesAsync();
         }
 
-
-        Task<int> IManageDuAnService.Create(DuAnCreateRequest request)
+        public async Task<PagedResult<DuAnViewModel>> GetAllPaging(GetPublicDuAnPagingRequest request)
         {
-            throw new NotImplementedException();
-        }
+            var query = _context.DuAns.AsQueryable();
 
-        Task<int> IManageDuAnService.Delete(int IdDuAn)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<List<DuAnViewModel>> IManageDuAnService.GetAll()
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<QLDuASolution.ViewModels.Catalog.Common.PagedResult<DuAnViewModel>> GetAllPaging(GetPublicDuAnPagingRequest request)
-        {
-            // 1. Select join (join thêm các bảng liên quan nếu cần thiết)
-            var query = from p in _context.DuAns
-                        select new {p};
-                       
-
-            // 2. Filter dữ liệu theo từ khóa nếu có
             if (!string.IsNullOrEmpty(request.Keyword))
             {
-                query = query.Where(x => x.p.TenDuAn.Contains(request.Keyword));
+                query = query.Where(x => x.TenDuAn.Contains(request.Keyword));
             }
 
-            // 3. Paging
             int totalRow = await query.CountAsync();
-
             var data = await query.Skip((request.PageIndex - 1) * request.PageSize)
-                                  .Take(request.PageSize)
-                                  .Select(x=>new DuAnViewModel()
-                                  {
-                                      IdDuAn=x.p.IdDuAn,
-                                      TenDuAn=x.p.TenDuAn,
-                                      TrangThai =   x.p.TrangThai,
-                                      ThoiHan =x.p.ThoiHan,
-                                      SoLuongNhanVien=x.p.SoLuongNhanVien,
-                                      TenCongNghe=x.p.TenCongNghe,
-                                      PhienBan=x.p.PhienBan,
-                                  })
-                                  .ToListAsync();
+                                   .Take(request.PageSize)
+                                   .Select(x => new DuAnViewModel
+                                   {
+                                       IdDuAn = x.IdDuAn,
+                                       TenDuAn = x.TenDuAn,
+                                       TrangThai = x.TrangThai,
+                                       ThoiHan = x.ThoiHan,
+                                       SoLuongNhanVien = x.SoLuongNhanVien,
+                                       TenCongNghe = x.TenCongNghe,
+                                       PhienBan = x.PhienBan
+                                   })
+                                   .ToListAsync();
 
-            // 4. Trả về kết quả phân trang
-            var pagedResult = new QLDuASolution.ViewModels.Catalog.Common.PagedResult<DuAnViewModel>
+            return new PagedResult<DuAnViewModel>
             {
                 TotalRecord = totalRow,
                 Items = data
-               
             };
-
-            return pagedResult;
         }
 
-        private async Task <string> SaveFile(IFormFile file)
+        private async Task<string> SaveFile(IFormFile file)
         {
-            var originalFileName =ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"');
-            var fileName =$"{ Guid.NewGuid()}{Path.GetExtension(originalFileName)}";
-            await  _storageService.SaveFileAsync(file.OpenReadStream(), fileName);
+            var originalFileName = ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"');
+            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(originalFileName)}";
+            await _storageService.SaveFileAsync(file.OpenReadStream(), fileName);
             return fileName;
         }
-        Task<int> IManageDuAnService.Update(DuAnUpdateRequest request)
+
+        private async Task DeleteImages(IEnumerable<DuAnImage> images)
+        {
+            if (images != null)
+            {
+                foreach (var image in images)
+                {
+                    await _storageService.DeleteFileAsync(image.ImagePath);
+                }
+            }
+        }
+
+        // Phần implement interface
+        Task<int> IManageDuAnService.Create(DuAnCreateRequest request) => Create(request);
+        Task<int> IManageDuAnService.Delete(int IdDuAn) => Delete(IdDuAn);
+        Task<int> IManageDuAnService.Update(DuAnUpdateRequest request) => Update(request);
+        Task<List<DuAnViewModel>> IManageDuAnService.GetAll() => throw new NotImplementedException();
+
+        public async Task<int> AddImages(int IdDuAn, DuAnImgCreateRequest request)
+        {
+            var duanImage = new DuAnImage { IdDuAn = IdDuAn };
+            if (request.ImageFile != null)
+            {
+                duanImage.ImagePath = await SaveFile(request.ImageFile);
+            }
+
+            _context.DuAnImages.Add(duanImage);
+            await _context.SaveChangesAsync();
+
+            return duanImage.IdImage;
+        }
+
+        public async Task<int> RemoveImages(int IdImage)
+        {
+            var image = await _context.DuAnImages.FindAsync(IdImage);
+            if (image == null)
+                throw new DuAnExeption($"Cannot find an image with id {IdImage}");
+
+            _context.DuAnImages.Remove(image);
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<int> UpdateImages(int IdImage, DuAnImgUpDateRequest request)
+        {
+            var image = await _context.DuAnImages.FindAsync(IdImage);
+            if (image == null)
+                throw new DuAnExeption($"Cannot find an image with id {IdImage}");
+
+            if (request.ImageFile != null)
+            {
+                image.ImagePath = await SaveFile(request.ImageFile);
+            }
+
+            _context.DuAnImages.Update(image);
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<DuAnImageViewModel> GetImageById(int idImage)
+        {
+            var image = await _context.DuAnImages.FindAsync(idImage);
+            if (image == null)
+                throw new DuAnExeption($"Cannot find an image with id {idImage}");
+
+            return new DuAnImageViewModel
+            {
+                Id = image.IdImage,
+                IdDuAn = image.IdDuAn,
+                FilePath = image.ImagePath
+            };
+        }
+
+        public async Task<List<DuAnImageViewModel>> GetImagesByDuAnId(int idDuAn)
+        {
+            var images = await _context.DuAnImages.Where(img => img.IdDuAn == idDuAn)
+                .Select(img => new DuAnImageViewModel
+                {
+                    Id = img.IdImage,
+                    IdDuAn = img.IdDuAn,
+                    FilePath = img.ImagePath
+                }).ToListAsync();
+
+            return images;
+        }
+
+        public Task<System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> GetAllPaging(GetManageDuAnPagingRequest request)
         {
             throw new NotImplementedException();
         }
 
-        Task<System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> IManageDuAnService.GetAllPaging(GetManageDuAnPagingRequest request)
+        public async Task<DuAnImageViewModel> GetImageById(int IdDuAn, int idImage)
         {
-            throw new NotImplementedException();
-        }
-        
+            // Retrieve the image based on IdDuAn and idImage
+            var imageEntity = await _context.DuAnImages.Where(x=>x.IdDuAn == IdDuAn && x.IdImage==idImage).FirstOrDefaultAsync();
 
+            // Check if the image exists
+            if (imageEntity == null)
+            {
+                throw new DuAnExeption($"Cannot find an image with Id: {idImage} for DuAn Id: {IdDuAn}");
+            }
 
-        public Task<int> AddImages(int IduAn, List<IFormFile> files)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> RemoveImages(int IdImage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> UpdateImages(int IdImage)
-        {
-            throw new NotImplementedException();
+            // Map to DuAnImageViewModel
+            return new DuAnImageViewModel
+            {
+                Id = imageEntity.IdImage,
+                IdDuAn = imageEntity.IdDuAn,
+                FilePath = imageEntity.ImagePath
+            };
         }
 
-        Task<int> IManageDuAnService.AddImages(int IduAn, List<IFormFile> files)
-        {
-            throw new NotImplementedException();
-        }
 
-        Task<int> IManageDuAnService.RemoveImages(int IdImage)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<int> IManageDuAnService.UpdateImages(int IdImage)
-        {
-            throw new NotImplementedException();
-        }
-
-        //Task<List<DuAnImageViewModel>> IManageDuAnService.GetListImage(int IdDuAn)
-        //{
-        //    throw new NotImplementedException();
-        //}
 
         public Task<List<DuAnImageViewModel>> GetDuAnImages(int IdDuAn)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task GetById(int v, object idDuAn)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> AddImages(int IdDuAn, List<IFormFile> files)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ChiPhi> GetChiPhi(int maduan)
         {
             throw new NotImplementedException();
         }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QLDuAnSolution.Application.Catalog.DuAns;
+using QLDuAnSolution.Application.Common;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Utilities.Constans;
 
@@ -8,7 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<QLDuAnDBContext>(options =>
  options.UseSqlServer(builder.Configuration.GetConnectionString(SystemConstans.MainConnectionString)));
+builder.Services.AddScoped<IStorageService, FileStorageService>();
 builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
+builder.Services.AddScoped<IManageDuAnService, ManageDuAnService>();
 builder.Services.AddControllersWithViews();
 // Cấu hình Swagger
 builder.Services.AddSwaggerGen(c =>

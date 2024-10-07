@@ -38,7 +38,7 @@ namespace QLDuAnSolution.Data.EF
         public DbSet<TaiKhoan> TaiKhoans { get; set; }
         
         public DbSet<NhanVien> NhanViens { get; set; }
-   public DbSet<DuAnImage> DuAnImages { get; set; }
+        public DbSet<DuAnImage> DuAnImages { get; set; }
         public DbSet<DuAn> DuAns { get; set; }
         public DbSet<ChiPhi> ChiPhis { get; set; }
         public DbSet<GiaiDoan> GiaiDoans { get; set; }

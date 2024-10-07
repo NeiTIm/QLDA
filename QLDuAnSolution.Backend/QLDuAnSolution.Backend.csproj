@@ -15,4 +15,8 @@
     <ProjectReference Include="..\QLDuAn.Data\QLDuAnSolution.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\user-content\" />
+  </ItemGroup>
+
 </Project>

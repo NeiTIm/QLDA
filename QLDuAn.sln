@@ -5,7 +5,7 @@ VisualStudioVersion = 17.11.35312.102
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QLDuAnSolution.WebApp", "QLDuAnSolution.WebApp\QLDuAnSolution.WebApp.csproj", "{30A6A832-F9C4-4F11-853F-AA98CF4386BF}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{31045CAC-0964-40BB-9384-9B08786C157D}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0.Solution Items", "0.Solution Items", "{31045CAC-0964-40BB-9384-9B08786C157D}"
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
 	EndProjectSection
@@ -19,6 +19,12 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QLDuASolution.ViewModels", "QLDuASolution.ViewModels\QLDuASolution.ViewModels.csproj", "{44470867-BFC2-49CA-8BF5-11C9E9ED9E21}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.Backend", "QLDuAnSolution.Backend\QLDuAnSolution.Backend.csproj", "{0795F2B8-0492-487C-9883-7048F41E91FC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1.Infrastructure", "1.Infrastructure", "{976722D8-2C21-4208-AC47-8EEC24E5D094}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.Domain", "2.Domain", "{1B5AB279-7295-4F75-8B1C-3DD4837D5094}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3.Hosts", "3.Hosts", "{D34071DB-31CB-4AAB-A758-714116DF16E3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -53,6 +59,14 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{30A6A832-F9C4-4F11-853F-AA98CF4386BF} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
+		{C4082838-130E-468F-998E-ACAA491D23E5} = {1B5AB279-7295-4F75-8B1C-3DD4837D5094}
+		{BC2FFCD1-8282-49D4-B009-34F7980CE94D} = {1B5AB279-7295-4F75-8B1C-3DD4837D5094}
+		{8A7D325D-E251-4AC6-B5F1-DB359DE53B16} = {976722D8-2C21-4208-AC47-8EEC24E5D094}
+		{44470867-BFC2-49CA-8BF5-11C9E9ED9E21} = {976722D8-2C21-4208-AC47-8EEC24E5D094}
+		{0795F2B8-0492-487C-9883-7048F41E91FC} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E4425F44-A955-44D2-BA80-8C9A6CCCDB48}
