@@ -1,0 +1,130 @@
+﻿using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Data.EF;
+using QLDuAnSolution.Data.Entities;
+using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+namespace QLDuAnSolution.Application.Catalog.GiaiDoan
+{
+    public class GiaiDoanService : IGiaiDoanService
+    {
+        private readonly QLDuAnDBContext _context;
+        private readonly IGiaiDoanService _service;
+        public GiaiDoanService(QLDuAnDBContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<int> Create(GiaiDoanCreateRequest request)
+        {
+            var giaidoan = new QLDuAnSolution.Data.Entities.GiaiDoan
+            {
+                TenGiaiDoan = request.TenGiaiDoan,
+                TrangThai = request.TrangThai,
+                Note = request.Note,
+                NgayBatDau = request.NgayBatDau,
+                NgayKetThuc = request.NgayKetThuc,
+         
+            };
+
+            // Add the new GiaiDoan to the context
+            _context.GiaiDoans.Add(giaidoan);
+
+            // Save the changes to the database and fetch the result
+            var result = await _context.SaveChangesAsync();
+
+            // Check if SaveChangesAsync was successful and return the newly generated ID
+            return result > 0 ? giaidoan.IdGiaiDoan : 0;
+        }
+
+
+        public async Task<int> Delete(int IdGiaiDoan)
+        {
+            var giaidoan = await _context.GiaiDoans
+                 .Include(g => g.CongViecs).
+                 FirstOrDefaultAsync(d => d.IdGiaiDoan == IdGiaiDoan);
+            if (giaidoan == null)
+                throw new DuAnExeption($"Cannot find a duan with id: {IdGiaiDoan}");
+
+        
+
+            _context.GiaiDoans.Remove(giaidoan);
+            return await _context.SaveChangesAsync();
+        }
+
+       
+
+        public async Task<List<GiaiDoanViewModel>> GetAll()
+        {
+            // Fetch all GiaiDoan entities from the database
+            var giaiDoans = await _context.GiaiDoans
+                                          .Include(d => d.CongViecs)  // Include related entities (e.g., CongViecs) if needed
+                                          .ToListAsync();  // Asynchronously fetch all entities
+
+            // Map the GiaiDoan entities to GiaiDoanViewModel
+            var result = giaiDoans.Select(g => new GiaiDoanViewModel
+            {
+                IdGiaiDoan = g.IdGiaiDoan,
+                TenGiaiDoan = g.TenGiaiDoan,
+                TrangThai = g.TrangThai,
+                Note = g.Note,
+                NgayBatDau = g.NgayBatDau,
+                NgayKetThuc = g.NgayKetThuc
+            }).ToList();
+
+            // Return the mapped list of GiaiDoanViewModel
+            return result;
+        }
+
+
+        public async Task<GiaiDoanViewModel> GetById(int IdGiaiDoan)
+        {
+            var giaidoan = await _context.GiaiDoans
+                .Include(g => g.DuAn)
+                .FirstOrDefaultAsync(g => g.IdGiaiDoan == IdGiaiDoan);
+            if (giaidoan == null) return null;
+
+            return new GiaiDoanViewModel
+            {
+                IdGiaiDoan = giaidoan.IdGiaiDoan,
+                TenGiaiDoan = giaidoan.TenGiaiDoan,
+                TrangThai = giaidoan.TrangThai,
+                Note = giaidoan.Note,
+                NgayBatDau = giaidoan.NgayBatDau,
+                NgayKetThuc = giaidoan.NgayKetThuc,
+              
+            };
+        }
+
+        public async Task<int> Update(GiaiDoanUpdateRequest request)
+        {
+            // Retrieve the GiaiDoan entity based on the provided ID
+            var giaidoan = await _context.GiaiDoans
+                                          .Include(d => d.CongViecs) // Including related 'CongViecs' if needed
+                                          .FirstOrDefaultAsync(d => d.IdGiaiDoan == request.IdGiaiDoan);
+
+            // If the entity is not found, throw a custom exception with the correct ID in the message
+            if (giaidoan == null)
+                throw new DuAnExeption($"Cannot find a giai giaidoan with id: {request.IdGiaiDoan}");
+
+            // Update the properties of the entity with the data from the request
+            giaidoan.TenGiaiDoan = request.TenGiaiDoan;
+            giaidoan.TrangThai = request.TrangThai;
+            giaidoan.Note = request.Note;
+            giaidoan.NgayBatDau = request.NgayBatDau;
+            giaidoan.NgayKetThuc = request.NgayKetThuc;
+
+            // Save changes to the database
+            var result = await _context.SaveChangesAsync();
+
+            // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
+            return result > 0 ? giaidoan.IdGiaiDoan : 0;
+        }
+    }
+    }

@@ -14,5 +14,7 @@ namespace QLDuAnSolution.Data.Entities
 
         public DuAn DuAn { get; set; }
         public List<NhanVien> nhanViens { get; set; }
+
+      
     }
 }
