@@ -277,11 +277,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             throw new NotImplementedException();
         }
 
-        public Task<ChiPhi> GetChiPhi(int maduan)
-        {
-            throw new NotImplementedException();
-        }
-
+       
         Task<global::System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> IManageDuAnService.GetAllPaging(GetManageDuAnPagingRequest request)
         {
             throw new NotImplementedException();

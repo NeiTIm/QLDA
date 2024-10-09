@@ -12,6 +12,8 @@ namespace QLDuAnSolution.Data.Entities
         [Required]
         public string MatKhau { get; set; }
         public int PhanQuyen { get; set; }
+
+
         public NhanVien NhanVien { get; set; }  // Mối quan hệ với lớp NhanVien
     }
 }

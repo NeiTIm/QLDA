@@ -20,7 +20,7 @@ namespace QLDuAnSolution.Data.EF
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new TaiKhoanConfiguration());
-      
+            modelBuilder.Entity<LoginModel>().HasNoKey();
             modelBuilder.ApplyConfiguration(new NhanVienConfiguration());
           
             modelBuilder.ApplyConfiguration(new DuAnCofiguration());
@@ -36,7 +36,7 @@ namespace QLDuAnSolution.Data.EF
         }
 
         public DbSet<TaiKhoan> TaiKhoans { get; set; }
-        
+        public DbSet<LoginModel> Users { get; set; }
         public DbSet<NhanVien> NhanViens { get; set; }
         public DbSet<DuAnImage> DuAnImages { get; set; }
         public DbSet<DuAn> DuAns { get; set; }

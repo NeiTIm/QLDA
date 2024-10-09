@@ -5,9 +5,11 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using QLDuAnSolution.Application.Catalog.DuAnImg;
+using Microsoft.AspNetCore.Authorization;
 
 namespace QLDuAnSolution.Backend.Controllers
 {
+    //[Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class DuAnController : ControllerBase

@@ -38,7 +38,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         Task GetById(int v, object idDuAn);
         Task<int> AddImages(int IdDuAn, List<IFormFile> files);
        
-        Task<ChiPhi> GetChiPhi(int maduan);
+       
 
     }
 }

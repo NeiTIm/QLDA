@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.System.User;
 using QLDuAnSolution.Data.Entities;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Backend.Controllers
 {
+
     [Route("api/[controller]")]
     [ApiController]
     public class UserController : ControllerBase
@@ -17,45 +21,91 @@ namespace QLDuAnSolution.Backend.Controllers
         {
             _userService = userService;
         }
-        [HttpPost]
-        public async Task<IActionResult> CreateUser([FromBody] TaiKhoan taiKhoan)
-        {
-            var newUser = await _userService.CreateUserAsync(taiKhoan);
-            return CreatedAtAction(nameof(GetUserById), new { id = newUser.IdTaiKhoan }, newUser);
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserById(int id)
-        {
-            var user = await _userService.GetUserByIdAsync(id);
-            if (user == null) return NotFound();
-
-            return Ok(user);
-        }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllUsers()
+        public async Task<ActionResult> Get()
         {
-            var users = await _userService.GetAllUsersAsync();
-            return Ok(users);
+            var taikhoan = await _userService.GetAll();
+            return Ok(taikhoan);
         }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdateUser([FromBody] TaiKhoan taiKhoan)
-        {
-            var result = await _userService.UpdateUserAsync(taiKhoan);
-            if (!result) return NotFound();
+        [HttpGet("{IdTaiKhoan}")]
+        public async Task<ActionResult<TaiKhoanViewModel>> GetById(int IdTaiKhoan)
 
-            return NoContent();
+        {
+            try
+            {
+                var taikhoan = await _userService.GetById(IdTaiKhoan);
+                if (taikhoan == null)
+                    return NotFound($"Cannot find TaiKhoan with Id {IdTaiKhoan}");
+                return Ok(taikhoan);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUser(int id)
+        [HttpPost]
+        public async Task<ActionResult> Create([FromBody] TaiKhoanCreateService request)
         {
-            var result = await _userService.DeleteUserAsync(id);
-            if (!result) return NotFound();
+            try
+            {
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
 
-            return NoContent();
+                var idTaiKhoan = await _userService.Create(request);
+
+                if (idTaiKhoan == 0)
+                    return BadRequest("Creation failed.");
+
+                var taiKhoan = await _userService.GetById(idTaiKhoan);
+
+                return CreatedAtAction(nameof(GetById), new { IdTaiKhoan = idTaiKhoan }, taiKhoan);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error creating TaiKhoan: {ex.Message}");
+            }
+        }
+
+
+        [HttpPut("{IdTaiKhoan}")]
+        public async Task<ActionResult> Update([FromBody] TaiKhoanUpdateService request)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
+
+                var affectedResult = await _userService.Update(request);
+                if (affectedResult == 0)
+                    return NotFound($"Cannot update TaiKhoan with Id {request.IdTaiKhoan}");
+
+                return Ok("Update successful");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error updating DuAn: {ex.Message}");
+            }
+        }
+
+        [HttpDelete("{IdTaiKhoan}")]
+        public async Task<ActionResult> Delete(int IdTaiKhoan)
+        {
+            try
+            {
+                var affectedResult = await _userService.Delete(IdTaiKhoan);
+                if (affectedResult == 0)
+                    return NotFound($"Cannot delete TaiKhoan with Id {IdTaiKhoan}");
+
+                return Ok("Delete successful");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting DuAn: {ex.Message}");
+            }
         }
     }
 }
+

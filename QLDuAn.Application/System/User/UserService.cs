@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using QLDuASolution.ViewModels.System.User;
 using System;
 using System.Collections.Generic;
@@ -27,36 +29,97 @@ namespace QLDuAnSolution.Application.System.User
             _context = context;
         }
 
-        public async Task<TaiKhoan> CreateUserAsync(TaiKhoan taiKhoan)
+        public async Task<int> Create(TaiKhoanCreateService request)
         {
-            await _context.TaiKhoans.AddAsync(taiKhoan);
+            var taiKhoan = new TaiKhoan
+            {
+                Email = request.Email,
+                MatKhau = request.MatKhau,
+                PhanQuyen = request.PhanQuyen
+            };
+
+            _context.TaiKhoans.Add(taiKhoan);
             await _context.SaveChangesAsync();
-            return taiKhoan;
+
+            return taiKhoan.IdTaiKhoan; 
         }
 
-        public async Task<TaiKhoan> GetUserByIdAsync(int id)
+        public async Task<int> Delete(int IdTaiKhoan)
         {
-            return await _context.TaiKhoans.FindAsync(id);
+            var taikhoan = await _context.TaiKhoans
+                .FirstOrDefaultAsync(d => d.IdTaiKhoan == IdTaiKhoan);
+
+           
+            if (taikhoan == null)
+                throw new DuAnExeption($"Cannot find a TaiKhoan with id: {IdTaiKhoan}");
+
+            
+            _context.TaiKhoans.Remove(taikhoan);
+
+           
+            return await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<TaiKhoan>> GetAllUsersAsync()
+        public async Task<List<TaiKhoanViewModel>> GetAll()
         {
-            return await _context.TaiKhoans.ToListAsync();
+            
+            var giaiDoans = await _context.TaiKhoans
+                                  
+                                            .ToListAsync();  // Asynchronously fetch all entities
+
+         
+            var result = giaiDoans.Select(g => new TaiKhoanViewModel
+            {
+                IdTaiKhoan = g.IdTaiKhoan,
+                Email = g.Email,
+                MatKhau = g.MatKhau,
+                PhanQuyen = g.PhanQuyen,
+               
+            }).ToList();
+
+     
+            return result;
         }
 
-        public async Task<bool> UpdateUserAsync(TaiKhoan taiKhoan)
+        public async Task<TaiKhoanViewModel> GetById(int IdTaiKhoan)
         {
-            _context.TaiKhoans.Update(taiKhoan);
-            return await _context.SaveChangesAsync() > 0;
+            var taikhoan = await _context.TaiKhoans
+           
+            .FirstOrDefaultAsync(g => g.IdTaiKhoan == IdTaiKhoan);
+            if (taikhoan == null) return null;
+
+            return new TaiKhoanViewModel
+            {
+                IdTaiKhoan = taikhoan.IdTaiKhoan,
+                Email = taikhoan.Email,
+                MatKhau = taikhoan.MatKhau,
+                PhanQuyen = taikhoan.PhanQuyen,
+               
+
+            };
         }
 
-        public async Task<bool> DeleteUserAsync(int id)
+        public async Task<int> Update(TaiKhoanUpdateService request)
         {
-            var taiKhoan = await _context.TaiKhoans.FindAsync(id);
-            if (taiKhoan == null) return false;
+            // Retrieve the GiaiDoan entity based on the provided ID
+            var taikhoan = await _context.TaiKhoans
+                                       
+                                          .FirstOrDefaultAsync(d => d.IdTaiKhoan == request.IdTaiKhoan);
 
-            _context.TaiKhoans.Remove(taiKhoan);
-            return await _context.SaveChangesAsync() > 0;
+          
+            if (taikhoan == null)
+                throw new DuAnExeption($"Cannot find a giai taikhoan with id: {request.IdTaiKhoan}");
+
+            // Update the properties of the entity with the data from the request
+            taikhoan.Email = request.Email;
+            taikhoan.MatKhau = request.MatKhau;
+            taikhoan.PhanQuyen = request.PhanQuyen;
+
+            // Save changes to the database
+            var result = await _context.SaveChangesAsync();
+
+            // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
+            return result > 0 ? taikhoan.IdTaiKhoan : 0;
         }
     }
 }
