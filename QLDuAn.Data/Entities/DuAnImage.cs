@@ -11,3 +11,4 @@ public class DuAnImage
     // Thuộc tính điều hướng
     public DuAn DuAn { get; set; }
 }
+    

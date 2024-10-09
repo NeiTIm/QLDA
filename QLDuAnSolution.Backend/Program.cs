@@ -15,13 +15,17 @@ using QLDuAnSolution.Application.System.User;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Constans;
+using QLDuAnSolution.WebAdmin.Services;
+using System.Net.Http.Headers;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<QLDuAnDBContext>(options =>
- options.UseSqlServer(builder.Configuration.GetConnectionString(SystemConstans.MainConnectionString)));
+    options.UseSqlServer(builder.Configuration.GetConnectionString(SystemConstans.MainConnectionString)));
+
+// Đăng ký các dịch vụ
 builder.Services.AddScoped<IStorageService, FileStorageService>();
 builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
 builder.Services.AddScoped<IManageDuAnService, ManageDuAnService>();
@@ -31,17 +35,21 @@ builder.Services.AddScoped<INhomPhatTrienService, NhomPhatTrienService>();
 builder.Services.AddScoped<IChiPhiService, ChiPhiService>();
 builder.Services.AddScoped<INhanVienService, NhanVienService>();
 builder.Services.AddScoped<IBaoCaoService, BaoCaoService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
-builder.Services.AddScoped<IUserService,UserService>();
 
-builder.Services.AddControllersWithViews();
 
-// Cấu hình token service
+
+
+// Đăng ký HttpClient
+builder.Services.AddHttpClient();  // Đăng ký HttpClient chung cho toàn ứng dụng
+
+
+
+// Cấu hình TokenService
 var issuer = builder.Configuration.GetValue<string>("Tokens:Issuer");
 var signingKey = builder.Configuration.GetValue<string>("Tokens:Key");
 builder.Services.AddSingleton<TokenService>(new TokenService(signingKey));
-
-builder.Services.AddControllersWithViews();
 
 // Cấu hình xác thực JWT
 builder.Services.AddAuthentication(options =>
@@ -92,6 +100,18 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// Cấu hình CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
@@ -99,21 +119,23 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
+app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Swagger UI
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Swagger DuAn Solution V1");
 });
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

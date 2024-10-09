@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.Common;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using QLDuASolution.ViewModels.System.User;
@@ -99,7 +101,10 @@ namespace QLDuAnSolution.Application.System.User
             };
         }
 
-        public async Task<int> Update(TaiKhoanUpdateService request)
+        
+    
+
+    public async Task<int> Update(TaiKhoanUpdateService request)
         {
             // Retrieve the GiaiDoan entity based on the provided ID
             var taikhoan = await _context.TaiKhoans
@@ -121,5 +126,33 @@ namespace QLDuAnSolution.Application.System.User
             // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
             return result > 0 ? taikhoan.IdTaiKhoan : 0;
         }
-    }
+
+        public async Task<QLDuASolution.ViewModels.Catalog.Common.PagedResult<TaiKhoanViewModel>> GetUserPaging(TaiKhoanPagingRequest request)
+        {
+            var query = _context.TaiKhoans.AsQueryable();
+
+            if (!string.IsNullOrEmpty(request.Keyword))
+            {
+                query = query.Where(x => x.Email.Contains(request.Keyword) || x.MatKhau.Contains(request.Keyword));
+            }
+
+            int totalRow = await query.CountAsync();
+            var data = await query.Skip((request.PageIndex - 1) * request.PageSize)
+                                   .Take(request.PageSize)
+                                   .Select(x => new TaiKhoanViewModel
+                                   {
+                                       IdTaiKhoan = x.IdTaiKhoan,
+                                       Email = x.Email,
+                                       MatKhau = x.MatKhau,
+                                       PhanQuyen = x.PhanQuyen,
+                                   })
+                                   .ToListAsync();
+
+            return new PagedResult<TaiKhoanViewModel>
+            {
+                TotalRecord = totalRow,
+                Items = data
+            };
+        }
+        }
 }
