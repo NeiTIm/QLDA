@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using QLDuAnSolution.Data.Entities;
 using System;
@@ -54,3 +54,4 @@ namespace QLDuAnSolution.Data.Configurations
         }
     }
 }
+  
