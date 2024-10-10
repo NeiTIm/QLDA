@@ -42,11 +42,10 @@ namespace QLDuAnSolution.Data.Configurations
                 .HasForeignKey(bc => bc.IdDuAn)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Cấu hình khóa ngoại trỏ đến bảng NhanVien hoặc NhanVien
-            builder.HasOne(bc => bc.NhanVien)
-      .WithMany(nv => nv.baoCaos)
-      .HasForeignKey(bc => bc.IdNhanVien_Leader)
-      .OnDelete(DeleteBehavior.Restrict);
+         builder.HasOne(bc => bc.NhanVien)
+    .WithMany(nv => nv.baoCaos)  // Sử dụng chữ thường
+    .HasForeignKey(bc => bc.IdNhanVien_Leader)
+    .OnDelete(DeleteBehavior.Restrict);
 
 
         }
