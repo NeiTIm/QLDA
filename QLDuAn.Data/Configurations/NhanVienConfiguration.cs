@@ -44,7 +44,7 @@ namespace QLDuAnSolution.Data.Configurations
                   .HasForeignKey<NhanVien>(nv => nv.IdTaiKhoan);
 
             builder.HasOne(cp => cp.NhomPhatTrien)
-                .WithMany(da => da.NhanVien)
+                .WithMany(da => da.nhanViens)
                 .HasForeignKey(cp => cp.IdNhomPhatTrien)
                 .OnDelete(DeleteBehavior.Cascade);
         }

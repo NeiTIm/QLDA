@@ -44,7 +44,7 @@ namespace QLDuAnSolution.Data.Configurations
 
             // Cấu hình khóa ngoại trỏ đến bảng NhanVien hoặc NhanVien
             builder.HasOne(bc => bc.NhanVien)
-      .WithMany(nv => nv.BaoCaos)
+      .WithMany(nv => nv.baoCaos)
       .HasForeignKey(bc => bc.IdNhanVien_Leader)
       .OnDelete(DeleteBehavior.Restrict);
 

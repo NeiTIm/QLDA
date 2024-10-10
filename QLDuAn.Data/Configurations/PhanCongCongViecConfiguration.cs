@@ -22,15 +22,15 @@ namespace QLDuAnSolution.Data.Configurations
                    .HasColumnType("DATETIME");
 
             builder.HasOne(nv => nv.NhanVien)
-                  .WithMany(tk => tk.PhanCongCongViecs)
+                  .WithMany(tk => tk.phanCongCongViecs)
                   .HasForeignKey(nv => nv.IdNV_ThanhVien);
 
             builder.HasOne(nv => nv.NhanVien)
-                  .WithMany(tk => tk.PhanCongCongViecs)
+                  .WithMany(tk => tk.phanCongCongViecs)
                   .HasForeignKey(nv => nv.IdNV_Leader);
 
             builder.HasOne(nv => nv.CongViec)
-                 .WithMany(tk => tk.phanCongCongViecs)
+                 .WithMany(tk => tk.phanCongViec)
                  .HasForeignKey(nv => nv.CongViecId);
         }
     }

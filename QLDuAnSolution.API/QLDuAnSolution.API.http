@@ -1,0 +1,6 @@
+@QLDuAnSolution.API_HostAddress = http://localhost:5183
+
+GET {{QLDuAnSolution.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

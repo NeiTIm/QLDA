@@ -38,7 +38,7 @@ namespace QLDuAnSolution.Data.Configurations
                 .IsRequired();
 
             builder.HasOne(cv => cv.GiaiDoan)
-                .WithMany(gd => gd.congViecs)
+                .WithMany(gd => gd.CongViecs)
                 .HasForeignKey(cv => cv.IdGiaiDoan)
                     .OnDelete(DeleteBehavior.Restrict);
         }
