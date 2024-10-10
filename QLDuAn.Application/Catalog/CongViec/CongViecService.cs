@@ -1,0 +1,139 @@
+﻿using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Data.EF;
+using QLDuAnSolution.Data.Entities;
+using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.CongViecs;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace QLDuAnSolution.Application.Catalog.CongViec
+{
+    public class CongViecService : ICongViecService
+    {
+        private readonly QLDuAnDBContext _context;
+        private readonly ICongViecService _congViecService;
+
+        public CongViecService(QLDuAnDBContext context)
+        {
+            _context = context;
+           
+        }
+        public async Task<int> Create(CongViecCreateRequest request)
+        {
+            // Kiểm tra xem giai đoạn có tồn tại hay không
+            var giaiDoan = await _context.GiaiDoans.FindAsync(request.IdGiaiDoan);
+            if (giaiDoan == null)
+            {
+                // Nếu không tìm thấy giai đoạn, trả về 0 hoặc thông báo lỗi
+                return 0; // Bạn có thể thay đổi giá trị này để phù hợp với logic của bạn
+            }
+
+            // Tạo đối tượng CongViec mới và gán thông tin từ request
+            var congViec = new QLDuAnSolution.Data.Entities.CongViec
+            {
+                TenCongViec = request.TenCongViec,
+                NgayBDCV = request.NgayBDCV,
+                NgayKTCV = request.NgayKTCV,
+                MoTa = request.MoTa,
+                TrangThai = request.TrangThai,
+                IdGiaiDoan = request.IdGiaiDoan // Gán giai đoạn mà công việc thuộc về
+            };
+
+            // Thêm đối tượng CongViec vào context
+            _context.CongViecs.Add(congViec);
+
+            // Lưu thay đổi vào cơ sở dữ liệu
+            var result = await _context.SaveChangesAsync();
+
+            // Trả về ID của công việc mới được tạo nếu lưu thành công
+            return result > 0 ? congViec.IdCongViec : 0;
+        }
+
+
+
+        public async Task<int> Delete(int IdCongViec)
+        {
+            var congViec = await _context.CongViecs
+                  .Include(g => g.GiaiDoan).
+                  FirstOrDefaultAsync(d => d.IdCongViec == IdCongViec);
+            if (congViec == null)
+                throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
+
+
+
+            _context.CongViecs.Remove(congViec);
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<List<CongViecViewModel>> GetAll()
+        {
+      
+            var congViecs = await _context.CongViecs
+                                          .Include(d => d.GiaiDoan)  
+                                          .ToListAsync();  
+
+          
+            var result = congViecs.Select(g => new CongViecViewModel
+            {
+                IdCongViec = g.IdCongViec,
+                TenCongViec = g.TenCongViec,
+                TrangThai = g.TrangThai,
+                NgayBDCV = g.NgayBDCV,
+                NgayKTCV = g.NgayKTCV,
+                MoTa = g.MoTa
+            }).ToList();
+
+            
+            return result;
+        }
+
+
+        public async Task<CongViecViewModel> GetById(int IdCongViec)
+        {
+            var congviec = await _context.CongViecs
+                   .Include(g => g.GiaiDoan)
+                   .FirstOrDefaultAsync(g => g.IdCongViec == IdCongViec);
+            if (congviec == null) return null;
+
+            return new CongViecViewModel
+            {
+                IdCongViec = congviec.IdCongViec,
+                TenCongViec = congviec.TenCongViec,
+                TrangThai = congviec.TrangThai,
+                NgayBDCV = congviec.NgayBDCV,
+                NgayKTCV = congviec.NgayKTCV,
+                MoTa = congviec.MoTa
+
+            };
+        }
+
+        public async Task<int> Update(CongViecUpdateRequest request)
+        {
+            // Retrieve the GiaiDoan entity based on the provided ID
+            var congviec = await _context.CongViecs
+                                          .Include(d => d.GiaiDoan) 
+                                          .FirstOrDefaultAsync(d => d.IdCongViec == request.IdCongViec);
+
+            // If the entity is not found, throw a custom exception with the correct ID in the message
+            if (congviec == null)
+                throw new DuAnExeption($"Cannot find a giai giaidoan with id: {request.IdCongViec}");
+
+
+            congviec.TenCongViec = request.TenCongViec;
+            congviec.TrangThai = request.TrangThai;
+            congviec.NgayBDCV = request.NgayBDCV;
+            congviec.NgayKTCV = request.NgayKTCV;
+            congviec.MoTa = request.MoTa;
+
+            // Save changes to the database
+            var result = await _context.SaveChangesAsync();
+
+            // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
+            return result > 0 ? congviec.IdCongViec : 0;
+        }
+    }
+}

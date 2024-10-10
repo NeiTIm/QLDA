@@ -15,5 +15,11 @@ namespace QLDuAnSolution.Data.Entities
         public int SoLuongNhanVien { get; set; }
         public string TenCongNghe { get; set; }
         public string PhienBan { get; set; }
+
+        public List<NhomPhatTrien>  nhomPhatTriens { get; set; }
+        public List <ChiPhi> chiPhis { get; set; }
+        public List<BaoCao> baoCao { get; set; }
+        public List<GiaiDoan> giaiDoans { get; set; }
+        public List<DuAnImage> duAnImage { get; set; }
     }
 }

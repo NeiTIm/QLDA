@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using QLDuAnSolution.Data.Entities;
 using System;
@@ -43,7 +43,7 @@ namespace QLDuAnSolution.Data.Configurations
                 .HasMaxLength(255);
 
             builder.HasOne(bctd => bctd.NhanVien)
-                .WithMany(nv => nv.BaoCaosTienDo)
+                .WithMany(nv => nv.baoCaosTienDo)
                 .HasForeignKey(bctd => bctd.IdNV_ThanhVien)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -54,3 +54,4 @@ namespace QLDuAnSolution.Data.Configurations
         }
     }
 }
+  
