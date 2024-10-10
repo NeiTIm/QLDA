@@ -13,5 +13,7 @@ namespace QLDuAnSolution.Data.Entities
         public DateTime NgayGioCapNhat { get; set; }
         public int MaDuAn { get; set; }
 
+        public DuAn DuAn { get; set; }
+
     }
 }

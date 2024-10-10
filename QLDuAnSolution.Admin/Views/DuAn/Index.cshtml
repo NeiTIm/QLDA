@@ -1,0 +1,71 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.DuAns.DuAnViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<link href="~/css/duan.css" rel="stylesheet" />
+<h1>Quản lý dự án</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdDuAn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenDuAn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TrangThai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThoiHan)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoLuongNhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenCongNghe)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhienBan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdDuAn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenDuAn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TrangThai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ThoiHan)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoLuongNhanVien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenCongNghe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhienBan)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
