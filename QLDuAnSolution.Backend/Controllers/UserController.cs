@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.JsonPatch.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.System.User;
 using QLDuAnSolution.Data.Entities;
@@ -26,6 +27,12 @@ namespace QLDuAnSolution.Backend.Controllers
         public async Task<ActionResult> Get()
         {
             var taikhoan = await _userService.GetAll();
+            return Ok(taikhoan);
+        }
+        [HttpGet("paging")]
+        public async Task<ActionResult> GetAllPaging([FromQuery]TaiKhoanPagingRequest request)
+        {
+            var taikhoan = await _userService.GetUserPaging(request);
             return Ok(taikhoan);
         }
 
