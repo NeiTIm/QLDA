@@ -1,0 +1,42 @@
+﻿@model QLDuASolution.ViewModels.Catalog.GiaDoans.GiaiDoanCreateRequest
+
+
+@{
+    ViewData["Title"] = "Create Giai Doan";
+    var idDuAn = ViewBag.IdDuAn;
+}
+
+<h1>Create Giai Doan</h1>
+
+
+<form method="post">
+    <div class="form-group">
+        <label for="TenGiaiDoan">Tên Giai Doan</label>
+        <input type="text" class="form-control" id="TenGiaiDoan" name="TenGiaiDoan" required />
+    </div>
+    <div class="form-group">
+        <label for="TrangThai">Trạng Thái</label>
+        <select class="form-control" id="TrangThai" name="TrangThai">
+            <option value="1">Hoạt động</option>
+            <option value="0">Không hoạt động</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="Note">Note</label>
+        <input type="text" class="form-control" id="Note" name="Note" required />
+    </div>
+    <div class="form-group">
+        <label for="NgayBatDau">Ngày Bắt Đầu</label>
+        <input type="date" class="form-control" id="NgayBatDau" name="NgayBatDau" required />
+    </div>
+    <div class="form-group">
+        <label for="NgayKetThuc">Ngày Kết Thúc</label>
+        <input type="date" class="form-control" id="NgayKetThuc" name="NgayKetThuc" required />
+    </div>
+
+    <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
+
+
+
+    <button type="submit" class="btn btn-primary">Tạo Giai Doan</button>
+</form>
