@@ -1,14 +1,17 @@
 ﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.DuAns.DuAnViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý dự án";
 }
+
 <link href="~/css/duan.css" rel="stylesheet" />
+
 <h1>Quản lý dự án</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
 <table class="table">
     <thead>
         <tr>
@@ -37,35 +40,37 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.IdDuAn)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TenDuAn)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TrangThai)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ThoiHan)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.SoLuongNhanVien)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TenCongNghe)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PhienBan)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdDuAn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenDuAn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TrangThai)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ThoiHan)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoLuongNhanVien)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenCongNghe)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PhienBan)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.IdDuAn }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.IdDuAn }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.IdDuAn }) |
+                    @Html.ActionLink("Create Giai Doan", "Create", "GiaiDoan", new { id = item.IdDuAn })
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

@@ -23,23 +23,32 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
 
         public async Task<int> Create(GiaiDoanCreateRequest request)
         {
+            // Kiểm tra xem giai đoạn có tồn tại hay không
+            var duan = await _context.DuAns.FindAsync(request.IdDuAn);
+            if (duan == null)
+            {
+                // Nếu không tìm thấy giai đoạn, trả về 0 hoặc thông báo lỗi
+                return 0; // Bạn có thể thay đổi giá trị này để phù hợp với logic của bạn
+            }
+
+            // Tạo đối tượng CongViec mới và gán thông tin từ request
             var giaidoan = new QLDuAnSolution.Data.Entities.GiaiDoan
             {
                 TenGiaiDoan = request.TenGiaiDoan,
-                TrangThai = request.TrangThai,
                 Note = request.Note,
                 NgayBatDau = request.NgayBatDau,
                 NgayKetThuc = request.NgayKetThuc,
-         
+                TrangThai = request.TrangThai,
+                MaDuAn = request.IdDuAn // Gán giai đoạn mà công việc thuộc về
             };
 
-            // Add the new GiaiDoan to the context
+            // Thêm đối tượng CongViec vào context
             _context.GiaiDoans.Add(giaidoan);
 
-            // Save the changes to the database and fetch the result
+            // Lưu thay đổi vào cơ sở dữ liệu
             var result = await _context.SaveChangesAsync();
 
-            // Check if SaveChangesAsync was successful and return the newly generated ID
+            // Trả về ID của công việc mới được tạo nếu lưu thành công
             return result > 0 ? giaidoan.IdGiaiDoan : 0;
         }
 

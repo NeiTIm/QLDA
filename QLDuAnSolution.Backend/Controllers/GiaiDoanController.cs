@@ -43,7 +43,7 @@ namespace QLDuAnSolution.Backend.Controllers
 
 
         [HttpPost("{IdDuAn}/giaidoans")]
-        public async Task<ActionResult> Create([FromForm] GiaiDoanCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] GiaiDoanCreateRequest request)
         {
             try
             {
