@@ -7,6 +7,7 @@ using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
 using QLDuASolution.ViewModels.Catalog.Common;
 using QLDuASolution.ViewModels.Catalog.DuAns;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -168,6 +169,10 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         Task<int> IManageDuAnService.Delete(int IdDuAn) => Delete(IdDuAn);
         Task<int> IManageDuAnService.Update(DuAnUpdateRequest request) => Update(request);
         Task<List<DuAnViewModel>> IManageDuAnService.GetAll() => throw new NotImplementedException();
+        Task<global::System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> IManageDuAnService.GetAllPaging(GetManageDuAnPagingRequest request)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<int> AddImages(int IdDuAn, DuAnImgCreateRequest request)
         {
@@ -278,9 +283,42 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         }
 
        
-        Task<global::System.Linq.Dynamic.Core.PagedResult<DuAnViewModel>> IManageDuAnService.GetAllPaging(GetManageDuAnPagingRequest request)
+
+        public async Task<List<GiaiDoanViewModel>> GetGiaiDoan(int IdDuAn)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var giaiDoans = await _context.GiaiDoans
+                                               .Where(g => g.MaDuAn == IdDuAn)
+                                               .ToListAsync();
+
+                // Kiểm tra nếu không có dữ liệu và ném ngoại lệ nếu cần
+                if (giaiDoans == null || !giaiDoans.Any())
+                {
+                    throw new DuAnExeption($"Cannot find any GiaiDoan with IdDuAn {IdDuAn}");
+                }
+
+                // Chuyển đổi dữ liệu thành ViewModel
+                return giaiDoans.Select(g => new GiaiDoanViewModel
+                {
+                    IdGiaiDoan = g.IdGiaiDoan,
+                    TenGiaiDoan = g.TenGiaiDoan,
+                    NgayBatDau = g.NgayBatDau,
+                    NgayKetThuc = g.NgayKetThuc,
+                    TrangThai = g.TrangThai
+                }).ToList();
+            }
+            catch (DuAnExeption ex)
+            {
+                // Xử lý riêng lỗi DuAnExeption nếu cần
+                throw new ApplicationException($"Business exception: {ex.Message}", ex);
+            }
+            catch (Exception ex)
+        {
+                // Xử lý các ngoại lệ khác
+                throw new ApplicationException("An unexpected error occurred while retrieving data.", ex);
+            }
         }
+
     }
 }

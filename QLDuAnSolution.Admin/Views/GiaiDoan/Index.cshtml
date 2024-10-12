@@ -2,61 +2,48 @@
 
 @{
     ViewData["Title"] = "Index";
+    var idDuAn = ViewBag.IdDuAn;
 }
 
 <h1>Index</h1>
 
-
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.IdGiaiDoan)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TrangThai)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TenGiaiDoan)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Note)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NgayBatDau)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NgayKetThuc)
-            </th>
-            <th></th>
+            <th>@Html.DisplayNameFor(model => model.IdGiaiDoan)</th>
+            <th>@Html.DisplayNameFor(model => model.TrangThai)</th>
+            <th>@Html.DisplayNameFor(model => model.TenGiaiDoan)</th>
+            <th>@Html.DisplayNameFor(model => model.Note)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayBatDau)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayKetThuc)</th>
+            <th>Edit</th>
+            <th>Delete</th> <!-- Cột Delete mới -->
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+        @foreach (var item in Model)
+        {
         <tr>
+                <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
+                <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenGiaiDoan)</td>
+                <td>@Html.DisplayFor(modelItem => item.Note)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayKetThuc)</td>
             <td>
-                @Html.DisplayFor(modelItem => item.IdGiaiDoan)
+                    <a href="@Url.Action("Index", "CongViec", new { IdGiaiDoan = item.IdGiaiDoan })">Xem Công Việc</a>
+
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.TrangThai)
+                    @Html.ActionLink("Delete", "Delete", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
             </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TenGiaiDoan)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Note)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NgayBatDau)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NgayKetThuc)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-            </td>
+                <td>
+                    @Html.ActionLink("Tạo Công Việc", "Create", "CongViec", new { id = item.IdGiaiDoan })
+                </td>
+
         </tr>
 }
     </tbody>

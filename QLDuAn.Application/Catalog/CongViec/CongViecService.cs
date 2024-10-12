@@ -58,8 +58,8 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
         public async Task<int> Delete(int IdCongViec)
         {
             var congViec = await _context.CongViecs
-                  .Include(g => g.GiaiDoan).
-                  FirstOrDefaultAsync(d => d.IdCongViec == IdCongViec);
+                  .FirstOrDefaultAsync(d => d.IdCongViec == IdCongViec);
+
             if (congViec == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
 
@@ -107,6 +107,49 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 NgayBDCV = congviec.NgayBDCV,
                 NgayKTCV = congviec.NgayKTCV,
                 MoTa = congviec.MoTa
+
+            };
+        }
+        public async Task<CongViecViewModel> GetByIdCongViec(int IdCongViec)
+        {
+            var congviec = await _context.CongViecs
+                   .FirstOrDefaultAsync(g => g.IdCongViec == IdCongViec);
+            if (congviec == null) return null;
+
+            return new CongViecViewModel
+            {
+                IdCongViec = congviec.IdCongViec,
+                TenCongViec = congviec.TenCongViec,
+                TrangThai = congviec.TrangThai,
+                NgayBDCV = congviec.NgayBDCV,
+                NgayKTCV = congviec.NgayKTCV,
+                MoTa = congviec.MoTa,
+                IdGiaiDoan=congviec.IdGiaiDoan,
+            };
+        }
+
+
+        public async Task<List<CongViecViewModel>> GetByIdGiaiDoan(int IdGiaiDoan)
+        {
+            var giaiDoan = await _context.GiaiDoans
+                .Include(g => g.CongViecs) // Bao gồm các công việc thuộc giai đoạn
+                .Where(g => g.IdGiaiDoan == IdGiaiDoan) // Lọc theo IdGiaiDoan
+                .FirstOrDefaultAsync();
+
+            if (giaiDoan == null) return null;
+
+            // Chuyển đổi các công việc thành danh sách ViewModel
+            var congViecViewModels = giaiDoan.CongViecs.Select(cv => new CongViecViewModel
+            {
+                IdCongViec = cv.IdCongViec,
+                TenCongViec = cv.TenCongViec,
+                TrangThai = cv.TrangThai,
+                NgayBDCV = cv.NgayBDCV,
+                NgayKTCV = cv.NgayKTCV,
+                MoTa = cv.MoTa,
+                IdGiaiDoan=cv.IdGiaiDoan
+
+            }).ToList();
 
             };
         }
