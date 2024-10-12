@@ -2,6 +2,7 @@
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using System;
 using System.Collections.Generic;
@@ -92,7 +93,7 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
         }
 
 
-        public async Task<GiaiDoanViewModel> GetById(int IdGiaiDoan)
+        public async Task<GiaiDoanUpdateRequest> GetById(int IdGiaiDoan)
         {
             var giaidoan = await _context.GiaiDoans
                 .Include(g => g.DuAn)
@@ -110,6 +111,50 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
               
             };
         }
+
+        public async Task<List<GiaiDoanViewModel>> GetByIdDuAn(int IdDuAn)
+        {
+            // Tìm dự án với IdDuAn và bao gồm danh sách các giai đoạn
+            var duan = await _context.DuAns
+                .Include(g => g.giaiDoans) // Bao gồm các giai đoạn
+                .FirstOrDefaultAsync(g => g.IdDuAn == IdDuAn);
+
+            // Nếu không tìm thấy dự án
+            if (duan == null) return null;
+
+            // Chuyển đổi các giai đoạn thành danh sách ViewModel
+            var giaiDoansViewModel = duan.giaiDoans.Select(g => new GiaiDoanViewModel
+            {
+                IdGiaiDoan = g.IdGiaiDoan,         // Gán IdGiaiDoan
+                TenGiaiDoan = g.TenGiaiDoan,       // Gán Tên Giai Đoạn
+                TrangThai = g.TrangThai,           // Gán Trạng Thái
+                Note = g.Note,                     // Gán Note
+                NgayBatDau = g.NgayBatDau,         // Gán Ngày Bắt Đầu
+                NgayKetThuc = g.NgayKetThuc,       // Gán Ngày Kết Thúc
+            }).ToList();
+
+            return giaiDoansViewModel;
+        }
+
+        public async Task<GiaiDoanViewModel> GetByIdGiaiDoan(int IdGiaiDoan)
+        {
+            var duan = await _context.GiaiDoans
+         
+              .FirstOrDefaultAsync(d => d.IdGiaiDoan == IdGiaiDoan);
+
+            if (duan == null) return null;
+
+            return new GiaiDoanViewModel
+            {
+                IdGiaiDoan = duan.IdGiaiDoan,         // Gán IdGiaiDoan
+                TenGiaiDoan = duan.TenGiaiDoan,       // Gán Tên Giai Đoạn
+                TrangThai = duan.TrangThai,           // Gán Trạng Thái
+                Note = duan.Note,                     // Gán Note
+                NgayBatDau = duan.NgayBatDau,         // Gán Ngày Bắt Đầu
+                NgayKetThuc = duan.NgayKetThuc,       // Gán Ngày Kết Thúc
+            };
+        }
+
 
         public async Task<int> Update(GiaiDoanUpdateRequest request)
         {

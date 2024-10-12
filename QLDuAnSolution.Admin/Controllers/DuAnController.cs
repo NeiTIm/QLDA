@@ -56,5 +56,43 @@ namespace QLDuAnSolution.Admin.Controllers
             return View();
         }
       
+        //[HttpGet]
+        //public async Task<IActionResult> IndexGiaiDoan(int IdDuAn)
+        //{
+        //    List<GiaiDoanViewModel> giaiDoanViewModels = new List<GiaiDoanViewModel>();
+        //    try
+        //    {
+        //        // Gọi API lấy các giai đoạn của dự án với IdDuAn
+        //        string requestUrl = $"{_httpClient.BaseAddress}/DuAn/{IdDuAn}/giaidoan";
+        //        Console.WriteLine("Request URL: " + requestUrl);  // In ra URL để kiểm tra
+        //        HttpResponseMessage httpResponse = await _httpClient.GetAsync(requestUrl);
+
+        //        if (httpResponse.IsSuccessStatusCode)
+        //        {
+        //            // Đọc dữ liệu JSON từ API
+        //            string data = await httpResponse.Content.ReadAsStringAsync();
+        //            // Chuyển đổi dữ liệu JSON thành List<GiaiDoanViewModel>
+        //            giaiDoanViewModels = JsonConvert.DeserializeObject<List<GiaiDoanViewModel>>(data);
+        //        }
+        //        else
+        //        {
+        //            // Nếu API trả về lỗi
+        //            ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Nếu có ngoại lệ trong quá trình gọi API
+        //        ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+        //    }
+
+        //    // Truyền IdDuAn vào View
+        //    ViewBag.IdDuAn = IdDuAn;
+
+        //    // Truyền dữ liệu vào View
+        //    return View(giaiDoanViewModels);
+        //}
+
+
     }
 }

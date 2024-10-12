@@ -15,8 +15,8 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
         Task <int>Delete(int IdGiaiDoan);
         Task<List<GiaiDoanViewModel>> GetAll();
 
-        Task<GiaiDoanViewModel> GetById(int IdGiaiDoan);
-
-        
+        Task<GiaiDoanUpdateRequest> GetById(int IdGiaiDoan);
+        Task<List<GiaiDoanViewModel>> GetByIdDuAn(int IdDuAn);
+        Task<GiaiDoanViewModel> GetByIdGiaiDoan(int IdGiaiDoan);
     }
 }

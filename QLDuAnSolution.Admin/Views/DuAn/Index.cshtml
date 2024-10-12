@@ -65,6 +65,11 @@
                     @Html.DisplayFor(modelItem => item.PhienBan)
                 </td>
                 <td>
+                    <a href="@Url.Action("Index", "GiaiDoan", new { IdDuAn = item.IdDuAn })">Xem Giai Đoạn</a>
+
+                </td>
+
+                <td>
                     @Html.ActionLink("Edit", "Edit", new { id = item.IdDuAn }) |
                     @Html.ActionLink("Details", "Details", new { id = item.IdDuAn }) |
                     @Html.ActionLink("Delete", "Delete", new { id = item.IdDuAn }) |
