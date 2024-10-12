@@ -15,6 +15,8 @@ namespace QLDuASolution.ViewModels.Catalog.GiaDoans
         public DateTime NgayBatDau { get; set; }
         public DateTime NgayKetThuc { get; set; }
 
+
+
       
 
     }

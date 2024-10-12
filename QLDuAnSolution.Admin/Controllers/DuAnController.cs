@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using QLDuASolution.ViewModels.Catalog.DuAns;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
+using System.Text;
 
 namespace QLDuAnSolution.Admin.Controllers
 {
@@ -18,19 +20,16 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
             List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
             try
             {
-                //HttpResponseMessage httpResponse = _httpClient.GetAsync(_httpClient.BaseAddress + "/api/User").Result;
-                HttpResponseMessage httpResponse = _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn").Result;
-
-
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
 
                 if (httpResponse.IsSuccessStatusCode)
                 {
-                    string data = httpResponse.Content.ReadAsStringAsync().Result;
+                    string data = await httpResponse.Content.ReadAsStringAsync();
                     duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
                 }
                 else
@@ -48,5 +47,14 @@ namespace QLDuAnSolution.Admin.Controllers
             // Truyền dữ liệu vào View
             return View(duAnViewModels);
         }
+
+        [HttpGet]
+        public IActionResult Create(int id)  // Tham số 'id' nhận từ URL
+        {
+            // Logic để tạo GiaiDoan
+            ViewBag.IdDuAn = id;
+            return View();
+        }
+      
     }
 }
