@@ -56,15 +56,14 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
 
         public async Task<int> Delete(int IdGiaiDoan)
         {
-            var giaidoan = await _context.GiaiDoans
-                 .Include(g => g.CongViecs).
-                 FirstOrDefaultAsync(d => d.IdGiaiDoan == IdGiaiDoan);
-            if (giaidoan == null)
+            var giaiDoan = await _context.GiaiDoans.FindAsync(IdGiaiDoan);
+
+            if (giaiDoan == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdGiaiDoan}");
 
         
 
-            _context.GiaiDoans.Remove(giaidoan);
+            _context.GiaiDoans.Remove(giaiDoan);
             return await _context.SaveChangesAsync();
         }
 
@@ -100,7 +99,7 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
                 .FirstOrDefaultAsync(g => g.IdGiaiDoan == IdGiaiDoan);
             if (giaidoan == null) return null;
 
-            return new GiaiDoanViewModel
+            return new GiaiDoanUpdateRequest
             {
                 IdGiaiDoan = giaidoan.IdGiaiDoan,
                 TenGiaiDoan = giaidoan.TenGiaiDoan,

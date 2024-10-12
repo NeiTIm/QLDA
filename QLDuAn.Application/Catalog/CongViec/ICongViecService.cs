@@ -17,5 +17,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 
         Task<CongViecViewModel> GetById(int IdCongViec);
 
+        Task<CongViecViewModel> GetByIdCongViec(int IdCongViec);
+        Task<List<CongViecViewModel>> GetByIdGiaiDoan(int IdGiaiDoan);
     }
 }

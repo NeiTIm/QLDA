@@ -31,11 +31,19 @@
                 <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>
                 <td>@Html.DisplayFor(modelItem => item.NgayKetThuc)</td>
             <td>
-                @Html.DisplayFor(modelItem => item.NgayKetThuc)
+                    <a href="@Url.Action("Index", "CongViec", new { IdGiaiDoan = item.IdGiaiDoan })">Xem Công Việc</a>
+
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
             </td>
             <td>
                     @Html.ActionLink("Delete", "Delete", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
             </td>
+                <td>
+                    @Html.ActionLink("Tạo Công Việc", "Create", "CongViec", new { id = item.IdGiaiDoan })
+                </td>
+
         </tr>
 }
     </tbody>

@@ -41,9 +41,47 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+        [HttpGet("{IdCongViec}/congviecs")]
+        public async Task<ActionResult<CongViecViewModel>> GetByIdCongViec(int IdCongViec)
+
+        {
+            try
+            {
+                var congviec = await _congViecService.GetByIdCongViec(IdCongViec);
+                if (congviec == null)
+                    return NotFound($"Cannot find CongViec with Id {IdCongViec}");
+                return Ok(congviec);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+        [HttpGet("{IdGiaiDoan}/congviec")]
+        public async Task<ActionResult<List<CongViecViewModel>>> GetByIdGiaiDoan(int IdGiaiDoan)
+        {
+            try
+            {
+                // Lấy danh sách công việc từ service theo IdGiaiDoan
+                var congviec = await _congViecService.GetByIdGiaiDoan(IdGiaiDoan);
+
+                // Nếu không tìm thấy công việc nào thuộc giai đoạn
+                if (congviec == null || !congviec.Any())
+                    return NotFound($"No CongViec found for GiaiDoan with Id {IdGiaiDoan}");
+
+                return Ok(congviec);
+            }
+            catch (Exception ex)
+            {
+                // Phản hồi lỗi server
+                return StatusCode(StatusCodes.Status500InternalServerError,
+                    $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
 
         [HttpPost("{IdGiaiDoan}/congviecs")]
-        public async Task<ActionResult> Create([FromForm] CongViecCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] CongViecCreateRequest request)
         {
             try
             {
@@ -85,7 +123,7 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpDelete("{IdGiaiDoan}/congviecs/{IdCongViec}")]
+        [HttpDelete("{IdCongViec}/congviecs")]
         public async Task<ActionResult> Delete(int IdCongViec)
         {
             try

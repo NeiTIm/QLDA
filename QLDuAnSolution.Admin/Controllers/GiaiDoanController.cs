@@ -57,7 +57,13 @@ namespace QLDuAnSolution.Admin.Controllers
             return View(giaiDoanViewModels);
         }
 
-
+        [HttpGet]
+        public IActionResult CreateCongViec(int id)  // Tham số 'id' nhận từ URL
+        {
+            // Logic để tạo GiaiDoan
+            ViewBag.IdGiaiDoan = id;
+            return View();
+        }
 
         [HttpGet]
         public IActionResult Create(int id)
