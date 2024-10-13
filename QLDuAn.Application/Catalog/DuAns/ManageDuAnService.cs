@@ -6,8 +6,10 @@ using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
 using QLDuASolution.ViewModels.Catalog.Common;
+using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -320,5 +322,41 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             }
         }
 
+        public async Task<List<NhomPhatTrienViewModel>> GetNhomPhatTrien(int IdDuAn)
+        {
+            try
+            {
+                var nhomPhatTrien = await _context.NhomPhatTriens
+                                               .Where(g => g.IdDuAn == IdDuAn)
+                                               .ToListAsync();
+
+                // Kiểm tra nếu không có dữ liệu và ném ngoại lệ nếu cần
+                if (nhomPhatTrien == null || !nhomPhatTrien.Any())
+                {
+                    throw new DuAnExeption($"Cannot find any GiaiDoan with IdDuAn {IdDuAn}");
+                }
+
+                // Chuyển đổi dữ liệu thành ViewModel
+                return nhomPhatTrien.Select(g => new NhomPhatTrienViewModel
+                {
+                    IdNhomPhatTrien = g.IdNhomPhatTrien,
+                    TenNhom = g.TenNhom,
+                    IdDuAn = g.IdDuAn,
+                   
+                }).ToList();
+            }
+            catch (DuAnExeption ex)
+            {
+                // Xử lý riêng lỗi DuAnExeption nếu cần
+                throw new ApplicationException($"Business exception: {ex.Message}", ex);
+            }
+            catch (Exception ex)
+            {
+                // Xử lý các ngoại lệ khác
+                throw new ApplicationException("An unexpected error occurred while retrieving data.", ex);
+            }
+        }
+
+       
     }
 }

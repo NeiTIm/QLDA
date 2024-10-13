@@ -107,6 +107,7 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
                 Note = giaidoan.Note,
                 NgayBatDau = giaidoan.NgayBatDau,
                 NgayKetThuc = giaidoan.NgayKetThuc,
+                IdDuAn=giaidoan.MaDuAn,
               
             };
         }
@@ -150,7 +151,9 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
                 TrangThai = duan.TrangThai,           // Gán Trạng Thái
                 Note = duan.Note,                     // Gán Note
                 NgayBatDau = duan.NgayBatDau,         // Gán Ngày Bắt Đầu
-                NgayKetThuc = duan.NgayKetThuc,       // Gán Ngày Kết Thúc
+                NgayKetThuc = duan.NgayKetThuc,   
+                
+                // Gán Ngày Kết Thúc
             };
         }
 
@@ -172,6 +175,7 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
             giaidoan.Note = request.Note;
             giaidoan.NgayBatDau = request.NgayBatDau;
             giaidoan.NgayKetThuc = request.NgayKetThuc;
+
 
             // Save changes to the database
             var result = await _context.SaveChangesAsync();

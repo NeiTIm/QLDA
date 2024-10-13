@@ -40,7 +40,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 NgayKTCV = request.NgayKTCV,
                 MoTa = request.MoTa,
                 TrangThai = request.TrangThai,
-                IdGiaiDoan = request.IdGiaiDoan // Gán giai đoạn mà công việc thuộc về
+                IdGiaiDoan = request.IdGiaiDoan 
             };
 
             // Thêm đối tượng CongViec vào context
@@ -63,11 +63,10 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
             if (congViec == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
 
-
-
             _context.CongViecs.Remove(congViec);
             return await _context.SaveChangesAsync();
         }
+
 
         public async Task<List<CongViecViewModel>> GetAll()
         {
@@ -151,7 +150,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 
             }).ToList();
 
-            };
+            return congViecViewModels;
         }
 
         public async Task<int> Update(CongViecUpdateRequest request)

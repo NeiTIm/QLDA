@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 
@@ -32,6 +33,23 @@ namespace QLDuAnSolution.Backend.Controllers
                 var nhanvien = await _nhanVienService.GetById(IdNhanVien);
                 if (nhanvien == null)
                     return NotFound($"Cannot find NhanVien with Id {IdNhanVien}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{IdTaiKhoan}/nhanviens")]
+        public async Task<ActionResult<NhanVienViewModel>> GetByTaiKhoanId(int IdTaiKhoan)
+
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetById(IdTaiKhoan);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdTaiKhoan}");
                 return Ok(nhanvien);
             }
             catch (Exception ex)
@@ -97,6 +115,28 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting NhanVien: {ex.Message}");
             }
         }
+
+        [HttpGet("{IdTaiKhoan}/duans")]
+        public async Task<ActionResult<List<DuAnViewModel>>> GetDuAnByIdTaiKhoan(int IdTaiKhoan)
+        
+            {
+            try
+            {
+                // Gọi dịch vụ để lấy danh sách dự án theo IdTaiKhoan
+                var duAnList = await _nhanVienService.GetDuAnByIdTaiKhoan(IdTaiKhoan);
+
+                if (duAnList == null || !duAnList.Any())
+                    return NotFound($"Cannot find any DuAn for IdTaiKhoan {IdTaiKhoan}");
+
+                return Ok(duAnList);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
 
     }
 }

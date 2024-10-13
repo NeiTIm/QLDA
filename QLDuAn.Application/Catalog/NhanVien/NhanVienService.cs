@@ -3,6 +3,7 @@ using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using System;
@@ -105,6 +106,64 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
 
             };
         }
+
+        public async Task<NhanVienViewModel> GetByTaiKhoanId(int idTaiKhoan)
+        {
+            var nhanVien = await _context.NhanViens
+                .FirstOrDefaultAsync(g => g.IdTaiKhoan == idTaiKhoan);
+
+            if (nhanVien == null) return null;
+
+            return new NhanVienViewModel
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
+                IdTaiKhoan = nhanVien.IdTaiKhoan
+            };
+        }
+
+        public async Task<List<DuAnViewModel>> GetDuAnByIdTaiKhoan(int idTaiKhoan)
+        {
+            // Kiểm tra xem idTaiKhoan có hợp lệ không
+            if (idTaiKhoan <= 0)
+            {
+                throw new DuAnExeption("Invalid account ID.");
+            }
+
+            // Thực hiện truy vấn để lấy danh sách dự án
+            var duAnList = await (from tk in _context.TaiKhoans 
+                                  join nv in _context.NhanViens on tk.IdTaiKhoan equals nv.IdTaiKhoan
+                                  join np in _context.NhomPhatTriens on nv.IdNhomPhatTrien equals np.IdNhomPhatTrien
+                                  join d in _context.DuAns on np.IdDuAn equals d.IdDuAn
+                                  where tk.IdTaiKhoan == idTaiKhoan
+                                  select new DuAnViewModel
+                                  {
+                                      IdDuAn = d.IdDuAn,
+                                      TenDuAn = d.TenDuAn,
+                                      TrangThai = d.TrangThai,
+                                      ThoiHan = d.ThoiHan,
+                                      SoLuongNhanVien = d.SoLuongNhanVien,
+                                      TenCongNghe = d.TenCongNghe,
+                                      PhienBan = d.PhienBan
+                                  }).ToListAsync();
+
+            // Kiểm tra xem có dự án nào được tìm thấy không
+            if (!duAnList.Any())
+            {
+                throw new DuAnExeption($"No projects found for account ID: {idTaiKhoan}");
+            }
+
+            return duAnList;
+        }
+
+
+
+
 
         public async Task<int> Update(NhanVienUpdateRequest request)
         {

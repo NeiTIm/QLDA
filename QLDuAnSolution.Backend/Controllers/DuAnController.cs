@@ -211,6 +211,8 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpGet("{IdDuAn}/giaidoan")]
+
+
         [HttpGet("GiaiDoan/{IdDuAn}")]
         public async Task<ActionResult> GetGiaiDoanById(int IdDuAn)
         {
@@ -236,6 +238,29 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
 
+        [HttpGet("NhomPhatTrien/{IdDuAn}")]
+        public async Task<ActionResult> GetNhomPhatTrien(int IdDuAn)
+        {
+            try
+            {
+                // Lấy thông tin GiaiDoan từ service
+                var giaiDoan = await _manageDuAnService.GetNhomPhatTrien(IdDuAn);
+
+                // Kiểm tra nếu không có dữ liệu
+                if (giaiDoan == null || !giaiDoan.Any())
+                {
+                    return NotFound($"Cannot find GiaiDoan for DuAn with Id {IdDuAn}");
+                }
+
+                // Trả về dữ liệu nếu có
+                return Ok(giaiDoan);
+            }
+            catch (Exception ex)
+            {
+                // Trả về lỗi server nếu có ngoại lệ
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
 
 
 
