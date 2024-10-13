@@ -79,6 +79,28 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
+        [HttpGet("{IdNhanVien}/phancong")]
+        public async Task<ActionResult<List<CongViecViewModel>>> GetByIdNhanVien(int IdNhanVien)
+        {
+            try
+            {
+                // Lấy danh sách công việc từ service theo IdGiaiDoan
+                var congviec = await _congViecService.GetByIdNhanVien(IdNhanVien);
+
+                // Nếu không tìm thấy công việc nào thuộc giai đoạn
+                if (congviec == null || !congviec.Any())
+                    return NotFound($"No CongViec found for GiaiDoan with Id {IdNhanVien}");
+
+                return Ok(congviec);
+            }
+            catch (Exception ex)
+            {
+                // Phản hồi lỗi server
+                return StatusCode(StatusCodes.Status500InternalServerError,
+                    $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
 
         [HttpPost("{IdGiaiDoan}/congviecs")]
         public async Task<ActionResult> Create([FromBody] CongViecCreateRequest request)
