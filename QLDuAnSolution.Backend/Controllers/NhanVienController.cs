@@ -19,10 +19,10 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult> Get()
+        public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> Get()
         {
-            var nhanvien = await _nhanVienService.GetAll();
-            return Ok(nhanvien);
+            var nhanVienList = await _nhanVienService.GetAll();
+            return Ok(nhanVienList);
         }
         [HttpGet("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
         public async Task<ActionResult<NhanVienViewModel>> GetById(int IdNhanVien)
@@ -58,8 +58,8 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpPost("{IdTaiKhoan}/nhanviens")]
-        public async Task<ActionResult> Create([FromForm] NhanVienCreateRequest request)
+        [HttpPost]
+        public async Task<ActionResult> Create([FromBody] NhanVienCreateRequest request)
         {
             try
             {

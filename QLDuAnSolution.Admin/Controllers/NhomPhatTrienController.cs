@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
+using System.Text;
 
 namespace QLDuAnSolution.Admin.Controllers
 {
@@ -18,35 +20,225 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index(int IdDuAn)
         {
-            List<NhomPhatTrienViewModel> phatTrienViewModels = new List<NhomPhatTrienViewModel>();
+            List<NhomPhatTrienViewModel> nhomPhatTrienViewModels = new List<NhomPhatTrienViewModel>();
+
             try
             {
-                //HttpResponseMessage httpResponse = _httpClient.GetAsync(_httpClient.BaseAddress + "/api/User").Result;
-                HttpResponseMessage httpResponse = _httpClient.GetAsync(_httpClient.BaseAddress + "/NhomPhatTrien").Result;
-
-
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhomPhatTrien/{IdDuAn}/nhoms");
 
                 if (httpResponse.IsSuccessStatusCode)
                 {
-                    string data = httpResponse.Content.ReadAsStringAsync().Result;
-                    phatTrienViewModels = JsonConvert.DeserializeObject<List<NhomPhatTrienViewModel>>(data);
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    nhomPhatTrienViewModels = JsonConvert.DeserializeObject<List<NhomPhatTrienViewModel>>(data);
+
+                    if (nhomPhatTrienViewModels == null || !nhomPhatTrienViewModels.Any())
+                    {
+                        ViewBag.ErrorMessage = "Không có nhóm cho dự án này.";
+                    }
                 }
                 else
                 {
-                    // Nếu API trả về lỗi
-                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                    ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
                 }
             }
             catch (Exception ex)
             {
-                // Nếu có ngoại lệ
-                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+                ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
             }
 
-            // Truyền dữ liệu vào View
-            return View(phatTrienViewModels);
+            return View(nhomPhatTrienViewModels);
         }
+
+
+
+        [HttpGet]
+        public IActionResult Create(int id)
+        {
+            ViewBag.IdDuAn = id;
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Create(NhomPhatTrienCreateRequest model)
+        {
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var id = model.IdDuAn; // Ensure model contains the correct IdDuAn
+                    var jsonContent = JsonConvert.SerializeObject(model);
+                    var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage httpResponse = _httpClient.PostAsync(_httpClient.BaseAddress + $"/NhomPhatTrien/{id}/nhoms", content).Result;
+
+                    if (httpResponse.IsSuccessStatusCode)
+                    {
+                        TempData["successMessage"] = "Giai đoạn đã được tạo thành công.";
+                        return RedirectToAction("Index", "DuAn");
+                    }
+                    else
+                    {
+                        TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode;
+                    }
+                }
+                else
+                {
+                    TempData["errorMessage"] = "Dữ liệu không hợp lệ.";
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
+            }
+
+            return View(model); // Trả lại view với model nếu có lỗi
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int IdDuAn, int IdNhom)
+        {
+            NhomPhatTrienViewModel nhom = new NhomPhatTrienViewModel();
+
+            try
+            {
+                // Gọi API lấy dữ liệu nhóm phát triển bằng IdDuAn và IdNhom
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhomPhatTrien/{IdDuAn}/nhoms/{IdNhom}");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+
+                    // Kiểm tra xem dữ liệu có rỗng không
+                    if (string.IsNullOrEmpty(data))
+                    {
+                        ViewBag.ErrorMessage = "Không tìm thấy nhóm phát triển cho dự án này.";
+                    }
+                    else
+                    {
+                        nhom = JsonConvert.DeserializeObject<NhomPhatTrienViewModel>(data);
+                    }
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
+            }
+
+            return View(nhom);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(NhomPhatTrienUpdateRequest model)
+        {
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    // Sử dụng cả IdDuAn và IdGiaiDoan trong POST request
+                    var idDuAn = model.IdDuAn; // Id dự án
+                    var idNhom = model.IdNhomPhatTrien; // Id giai đoạn
+
+                    // Chuyển model thành JSON
+                    var jsonContent = JsonConvert.SerializeObject(model);
+                    var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                    // Gửi request PUT, sử dụng cả IdDuAn và IdGiaiDoan trong URL
+                    HttpResponseMessage httpResponse = await _httpClient.PutAsync(
+                        _httpClient.BaseAddress + $"/NhomPhatTrien/{idDuAn}/nhoms/{idNhom}", content);
+
+                    // Kiểm tra phản hồi từ API
+                    if (httpResponse.IsSuccessStatusCode)
+                    {
+                        TempData["successMessage"] = "Giai đoạn đã được cập nhật thành công.";
+                        return RedirectToAction("Index", "DuAn");
+                    }
+                    else
+                    {
+                        // Log thêm thông tin phản hồi lỗi để dễ debug
+                        string errorResponse = await httpResponse.Content.ReadAsStringAsync();
+                        TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode + " - " + errorResponse;
+                    }
+                }
+                else
+                {
+                    TempData["errorMessage"] = "Dữ liệu không hợp lệ.";
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
+            }
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int IdNhomPhatTrien)
+        {
+            try
+            {
+                // Gọi API để lấy thông tin giai đoạn cần xóa
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhomPhatTrien/nhoms/{IdNhomPhatTrien}");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    var NHOM = JsonConvert.DeserializeObject<NhomPhatTrienViewModel>(data);
+
+                    if (NHOM == null)
+                    {
+                        ViewBag.ErrorMessage = "Không tìm thấy giai đoạn để xóa.";
+                        return View();
+                    }
+
+                    return View(NHOM); // Trả về view để người dùng xác nhận xóa
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
+                    return View();
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Đã xảy ra lỗi: {ex.Message}";
+                return View();
+            }
+        }
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            try
+            {
+                HttpResponseMessage httpResponse = await _httpClient.DeleteAsync($"{_httpClient.BaseAddress}/NhomPhatTrien/nhoms/{id}");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
+                    return RedirectToAction("Index", "DuAn");
+                }
+                else
+                {
+                    string errorResponse = await httpResponse.Content.ReadAsStringAsync();
+                    TempData["errorMessage"] = $"Lỗi từ API: {httpResponse.StatusCode} - {errorResponse}";
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
+            }
+
+            return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
+        }
+
+
+
+
     }
 }

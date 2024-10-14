@@ -34,7 +34,7 @@ namespace QLDuAnSolution.Backend.Controllers
             return Ok(duan);
         }
 
-        [HttpGet("{IdDuAn}")]
+        [HttpGet("duans/{IdDuAn}")]
         public async Task<ActionResult> GetById(int IdDuAn)
         {
             try
@@ -65,7 +65,7 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Create([FromForm] DuAnCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] DuAnCreateRequest request)
         {
             try
             {
@@ -84,8 +84,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error creating DuAn: {ex.Message}");
             }
         }
-
-        [HttpPut]
+        [HttpPut("{IdDuAn}/duans")]
         public async Task<ActionResult> Update([FromBody] DuAnUpdateRequest request)
         {
             try
@@ -105,7 +104,8 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpDelete("{IdDuAn}")]
+
+        [HttpDelete("duans/{IdDuAn}")]
         public async Task<ActionResult> Delete(int IdDuAn)
         {
             try
