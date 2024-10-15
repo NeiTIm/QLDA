@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.BaoCao;
+using QLDuAnSolution.Application.Catalog.DuAns;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuASolution.ViewModels.Catalog.BaoCao;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
@@ -12,10 +13,12 @@ namespace QLDuAnSolution.Backend.Controllers
     public class BaoCaoController : ControllerBase
     {
         private readonly IBaoCaoService _baoCaoService;
+        private readonly IManageDuAnService _duAnServicce;
 
-        public BaoCaoController(IBaoCaoService baoCaoService)
+        public BaoCaoController(IBaoCaoService baoCaoService, IManageDuAnService duAnService)
         {
             _baoCaoService = baoCaoService;
+            _duAnServicce = duAnService;
         }
 
 
@@ -26,53 +29,66 @@ namespace QLDuAnSolution.Backend.Controllers
             return Ok(baoCaos);
         }
 
-        [HttpGet("{IdDuAn}/baocaos/{IdBaoCao}")]
-        public async Task<ActionResult<BaoCaoViewModel>> GetById(int IdBaoCao,int IdDuAn)
-
+        [HttpGet("DuAn/{IdDuAn}")]
+        public async Task<ActionResult<List<BaoCaoViewModel>>> GetById(int IdDuAn)
         {
             try
             {
-                var baocao = await _baoCaoService.GetById(IdBaoCao,IdDuAn);
-                if (baocao == null)
-                    return NotFound($"Cannot find BaoCao with Id {IdBaoCao}");
-                return Ok(baocao);
+                // Bước 1: Kiểm tra xem dự án DuAn có tồn tại với IdDuAn được cung cấp hay không
+                var duAn = await _duAnServicce.GetById(IdDuAn);
+                if (duAn == null)
+                {
+                    return NotFound(new { Message = $"Không tìm thấy DuAn với Id {IdDuAn}" });
+            }
+
+                // Bước 2: Lấy danh sách BaoCao liên quan đến DuAn
+                var baoCaoList = await _baoCaoService.GetById(IdDuAn);
+                if (baoCaoList == null || baoCaoList.Count == 0)
+                {
+                    return NotFound(new { Message = $"Không tìm thấy báo cáo nào cho DuAn với Id {IdDuAn}" });
+                }
+
+                // Bước 3: Trả về danh sách BaoCao
+                return Ok(baoCaoList);
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+                // Ghi log chi tiết lỗi để dễ dàng debug
+                Console.WriteLine($"Lỗi trong GetById: {ex.Message} \n StackTrace: {ex.StackTrace}");
+
+                // Trả về lỗi 500 với thông báo lỗi từ máy chủ
+                return StatusCode(StatusCodes.Status500InternalServerError, new { Message = $"Lỗi khi lấy dữ liệu từ máy chủ: {ex.Message}" });
             }
         }
 
-        [HttpPost("{IdDuAn}/baocaos")]
-        public async Task<ActionResult> Create([FromForm] BaoCaoCreateRequest request, int IdDuAn)
+
+
+        [HttpPost("{IdDuAn}")]
+        public async Task<IActionResult> Create([FromForm] BaoCaoCreateRequest request, int IdDuAn)
         {
-            // Validate the incoming request model
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Attempt to create the BaoCao (Report)
             var IdBaoCao = await _baoCaoService.Create(request);
 
-            // Check if the creation failed (e.g., return value is 0)
-            if (IdBaoCao == 0)
+            if (IdBaoCao <= 0)
             {
-                return BadRequest("Failed to create BaoCao. Please try again later.");
+                return BadRequest(new { Message = "Failed to create BaoCao. Please try again later." });
             }
 
-            // Retrieve the newly created BaoCao details
-            var giaidoan = await _baoCaoService.GetById(IdBaoCao, IdDuAn);
+            var baoCaoDetails = await _baoCaoService.GetById(IdBaoCao);
 
-            // If the BaoCao was not found, return a 404
-            if (giaidoan == null)
+            if (baoCaoDetails == null)
             {
-                return NotFound($"BaoCao with Id {IdBaoCao} not found.");
+                return NotFound(new { Message = $"BaoCao with Id {IdBaoCao} not found." });
             }
 
-            // Return the Created response with the location and data
-            return CreatedAtAction(nameof(GetById), new { IdBaoCao = IdBaoCao }, giaidoan);
+            return CreatedAtAction(nameof(GetById), new { IdBaoCao }, baoCaoDetails);
         }
-        [HttpPut("{IdDuAn}/baocaos/{IdBaoCao}")]
-        public async Task<ActionResult> Update([FromBody] GiaiDoanUpdateRequest request)
+
+
+        [HttpPut("{IdBaoCao}/duans/{IdDuAn}")]
+        public async Task<ActionResult> Update([FromForm] BaoCaoUpdateRequest request)
         {
             try
             {
@@ -81,7 +97,7 @@ namespace QLDuAnSolution.Backend.Controllers
 
                 var affectedResult = await _baoCaoService.Update(request);
                 if (affectedResult == 0)
-                    return NotFound($"Cannot update BaoCao with Id {request.IdGiaiDoan}");
+                    return NotFound($"Cannot update BaoCao with Id {request.MaBaoCao}");
 
                 return Ok("Update successful");
             }
@@ -92,11 +108,18 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpDelete("{IdDuAn}/baocaos/{IdBaoCao}")]
-        public async Task<ActionResult> Delete(int IdBaoCao,int IdDuAn)
+        public async Task<ActionResult> Delete(int IdBaoCao, int IdDuAn)
         {
             try
             {
-                var affectedResult = await _baoCaoService.Delete(IdBaoCao,IdDuAn);
+                // Kiểm tra sự tồn tại của dự án (DuAn) với IdDuAn
+                var duAn = await _duAnServicce.GetById(IdDuAn);
+                if (duAn == null)
+                {
+                    return NotFound($"Cannot find DuAn with Id {IdDuAn}");
+                }
+
+                var affectedResult = await _baoCaoService.Delete(IdBaoCao, IdDuAn);
                 if (affectedResult == 0)
                     return NotFound($"Cannot delete BaoCao with Id {IdBaoCao}");
 

@@ -64,24 +64,30 @@ namespace QLDuAnSolution.Application.System.User
 
         public async Task<List<TaiKhoanViewModel>> GetAll()
         {
+            var taiKhoans = await _context.TaiKhoans
+                .Select(tk => new
+                {
+                    tk.IdTaiKhoan,
+                    tk.Email,
+                    tk.MatKhau,
+                    tk.PhanQuyen,
+                    HasEmployees = _context.NhanViens.Any(nv => nv.IdTaiKhoan == tk.IdTaiKhoan)
+                })
+                .ToListAsync();
             
-            var giaiDoans = await _context.TaiKhoans
-                                  
-                                            .ToListAsync();  // Asynchronously fetch all entities
-
-         
-            var result = giaiDoans.Select(g => new TaiKhoanViewModel
+            // Chuyển đổi danh sách vào TaiKhoanViewModel
+            var result = taiKhoans.Select(tk => new TaiKhoanViewModel
             {
-                IdTaiKhoan = g.IdTaiKhoan,
-                Email = g.Email,
-                MatKhau = g.MatKhau,
-                PhanQuyen = g.PhanQuyen,
-               
+                IdTaiKhoan = tk.IdTaiKhoan,
+                Email = tk.Email,
+                MatKhau = tk.MatKhau,
+                PhanQuyen = tk.PhanQuyen,
+                HasEmployees = tk.HasEmployees
             }).ToList();
 
-     
             return result;
         }
+
 
         public async Task<TaiKhoanViewModel> GetById(int IdTaiKhoan)
         {

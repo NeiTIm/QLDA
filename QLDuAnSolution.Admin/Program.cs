@@ -1,10 +1,14 @@
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddControllersWithViews()
+    .AddSessionStateTempDataProvider(); // Thêm dòng này
+
+builder.Services.AddSession(); // Thêm dịch vụ Session
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
-
+app.UseSession();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

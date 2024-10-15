@@ -13,7 +13,7 @@ namespace QLDuAnSolution.Data.Entities
         public DateOnly NgaySinh { get; set; }
         public DateOnly NgayGiaNhap { get; set; }
         public int VaiTro { get; set; }
-        public int SoNamKinhNghiem{ get; set; }
+        public int SoNamKinhNghiem { get; set; }
 
         public int IdNhomPhatTrien { get; set; }
         public int IdTaiKhoan { get; set; }

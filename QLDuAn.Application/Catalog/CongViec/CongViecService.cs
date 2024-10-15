@@ -40,7 +40,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 NgayKTCV = request.NgayKTCV,
                 MoTa = request.MoTa,
                 TrangThai = request.TrangThai,
-                IdGiaiDoan = request.IdGiaiDoan // Gán giai đoạn mà công việc thuộc về
+                IdGiaiDoan = request.IdGiaiDoan 
             };
 
             // Thêm đối tượng CongViec vào context
@@ -58,16 +58,15 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
         public async Task<int> Delete(int IdCongViec)
         {
             var congViec = await _context.CongViecs
-                  .Include(g => g.GiaiDoan).
-                  FirstOrDefaultAsync(d => d.IdCongViec == IdCongViec);
+                  .FirstOrDefaultAsync(d => d.IdCongViec == IdCongViec);
+
             if (congViec == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
-
-
 
             _context.CongViecs.Remove(congViec);
             return await _context.SaveChangesAsync();
         }
+
 
         public async Task<List<CongViecViewModel>> GetAll()
         {
@@ -110,6 +109,77 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 
             };
         }
+        public async Task<CongViecViewModel> GetByIdCongViec(int IdCongViec)
+        {
+            var congviec = await _context.CongViecs
+                   .FirstOrDefaultAsync(g => g.IdCongViec == IdCongViec);
+            if (congviec == null) return null;
+
+            return new CongViecViewModel
+            {
+                IdCongViec = congviec.IdCongViec,
+                TenCongViec = congviec.TenCongViec,
+                TrangThai = congviec.TrangThai,
+                NgayBDCV = congviec.NgayBDCV,
+                NgayKTCV = congviec.NgayKTCV,
+                MoTa = congviec.MoTa,
+                IdGiaiDoan=congviec.IdGiaiDoan,
+            };
+        }
+
+
+        public async Task<List<CongViecViewModel>> GetByIdGiaiDoan(int IdGiaiDoan)
+        {
+            var giaiDoan = await _context.GiaiDoans
+                .Include(g => g.CongViecs) // Bao gồm các công việc thuộc giai đoạn
+                .Where(g => g.IdGiaiDoan == IdGiaiDoan) // Lọc theo IdGiaiDoan
+                .FirstOrDefaultAsync();
+
+            if (giaiDoan == null) return null;
+
+            // Chuyển đổi các công việc thành danh sách ViewModel
+            var congViecViewModels = giaiDoan.CongViecs.Select(cv => new CongViecViewModel
+            {
+                IdCongViec = cv.IdCongViec,
+                TenCongViec = cv.TenCongViec,
+                TrangThai = cv.TrangThai,
+                NgayBDCV = cv.NgayBDCV,
+                NgayKTCV = cv.NgayKTCV,
+                MoTa = cv.MoTa,
+                IdGiaiDoan=cv.IdGiaiDoan
+
+            }).ToList();
+
+            return congViecViewModels;
+        }
+
+        public async Task<List<CongViecViewModel>> GetByIdNhanVien(int IdNhanVien)
+        {
+            // Lấy danh sách phân công công việc của nhân viên
+            var phanCongCongViecs = await _context.PhanCongCongViecs
+                .Include(pc => pc.CongViec)           // Bao gồm các công việc liên quan
+                .Where(pc => pc.IdNV_ThanhVien == IdNhanVien) // Lọc theo IdNhanVien để lấy đúng công việc thuộc về nhân viên đó
+                .ToListAsync();
+
+            if (phanCongCongViecs == null || !phanCongCongViecs.Any())
+                return null;
+
+            // Chuyển đổi các công việc thành danh sách ViewModel
+            var congViecViewModels = phanCongCongViecs.Select(pc => new CongViecViewModel
+            {
+                IdCongViec = pc.CongViec.IdCongViec,
+                TenCongViec = pc.CongViec.TenCongViec,
+                TrangThai = pc.CongViec.TrangThai,
+                NgayBDCV = pc.CongViec.NgayBDCV,
+                NgayKTCV = pc.CongViec.NgayKTCV,
+                MoTa = pc.CongViec.MoTa,
+                IdGiaiDoan = pc.CongViec.IdGiaiDoan
+            }).ToList();
+
+            return congViecViewModels;
+        }
+
+
 
         public async Task<int> Update(CongViecUpdateRequest request)
         {

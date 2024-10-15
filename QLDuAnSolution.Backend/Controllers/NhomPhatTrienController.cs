@@ -25,7 +25,7 @@ namespace QLDuAnSolution.Backend.Controllers
             return Ok(giaidoan);
         }
 
-        [HttpGet("{IdDuAn}/nhoms/{IdNhomPhatTrien}")]
+        [HttpGet("nhoms/{IdNhomPhatTrien}")]
         public async Task<ActionResult<NhomPhatTrienViewModel>> GetById(int IdNhomPhatTrien)
 
         {
@@ -42,8 +42,29 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
+        [HttpGet("{IdDuAn}/nhoms")]
+        public async Task<ActionResult<List<NhomPhatTrienViewModel>>> GetByIdDuAn(int IdDuAn)
+        {
+            try
+            {
+                // Giả định rằng bạn có phương thức GetByDuAnId trong dịch vụ
+                var nhoms = await _nhomPhatTrienService.GetByIdDuAn(IdDuAn);
+
+                if (nhoms == null || !nhoms.Any())
+                    return NotFound($"Cannot find any Nhom for DuAn with Id {IdDuAn}");
+
+                return Ok(nhoms);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
+
         [HttpPost("{IdDuAn}/nhoms")]
-        public async Task<ActionResult> Create([FromForm] NhomPhatTrienCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] NhomPhatTrienCreateRequest request)
         {
             try
             {
@@ -83,7 +104,7 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpDelete("{IdDuAn}/nhoms/{IdNhomPhatTrien}")]
+        [HttpDelete("nhoms/{IdNhomPhatTrien}")]
         public async Task<ActionResult> Delete(int IdNhomPhatTrien)
         {
             try

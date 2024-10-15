@@ -2,7 +2,10 @@
 using Microsoft.AspNetCore.Http;
 using QLDuAnSolution.Application.Catalog.DuAnImg;
 using QLDuAnSolution.Data.Entities;
+using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,7 +41,10 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         Task GetById(int v, object idDuAn);
         Task<int> AddImages(int IdDuAn, List<IFormFile> files);
        
-       
+        Task<List<GiaiDoanViewModel>> GetGiaiDoan(int IdDuAn);
 
+        Task<List<NhomPhatTrienViewModel>> GetNhomPhatTrien(int IdDuAn);
+
+   
     }
 }

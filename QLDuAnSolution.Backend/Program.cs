@@ -10,11 +10,13 @@ using QLDuAnSolution.Application.Catalog.DuAns;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhanVien;
 using QLDuAnSolution.Application.Catalog.NhomPhatTrien;
+using QLDuAnSolution.Application.Catalog.PhanCongCongViec;
 using QLDuAnSolution.Application.Common;
 using QLDuAnSolution.Application.System.User;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Constans;
+
 using System.Net.Http.Headers;
 using System.Text;
 
@@ -35,7 +37,7 @@ builder.Services.AddScoped<IChiPhiService, ChiPhiService>();
 builder.Services.AddScoped<INhanVienService, NhanVienService>();
 builder.Services.AddScoped<IBaoCaoService, BaoCaoService>();
 builder.Services.AddScoped<IUserService, UserService>();
-
+builder.Services.AddScoped<IPhanCongCongViecService, PhanCongCongViecService>();
 
 
 

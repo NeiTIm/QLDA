@@ -25,7 +25,7 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpGet("{IdDuAn}/giaidoans/{IdGiaiDoan}")]
-        public async Task<ActionResult<GiaiDoanViewModel>> GetById(int IdGiaiDoan)
+            public async Task<ActionResult<GiaiDoanUpdateRequest>> GetById(int IdGiaiDoan)
 
         {
             try
@@ -40,6 +40,45 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+
+
+
+            [HttpGet("{IdDuAn}/giaidoan")]
+            public async Task<ActionResult<List<GiaiDoanViewModel>>> GetByIdDuAn(int IdDuAn)
+            {
+                try
+                {
+                    var giaiDoans = await _giaiDoanService.GetByIdDuAn(IdDuAn);
+                    if (giaiDoans == null || !giaiDoans.Any())
+                        return NotFound($"Cannot find GiaiDoan(s) for DuAn with Id {IdDuAn}");
+
+                    return Ok(giaiDoans);
+                }
+                catch (Exception ex)
+                {
+                    return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+                }
+            }
+        [HttpGet("giaidoan/{IdGiaiDoan}")]
+        public async Task<ActionResult<GiaiDoanViewModel>> GetByIdGiaiDoan(int IdGiaiDoan)
+        {
+            try
+            {
+                // Gọi phương thức service để lấy dữ liệu theo IdGiaiDoan
+                var giaiDoan = await _giaiDoanService.GetByIdGiaiDoan(IdGiaiDoan);
+                if (giaiDoan == null)
+                    return NotFound($"Cannot find GiaiDoan with Id {IdGiaiDoan}");
+
+                return Ok(giaiDoan);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
+
 
 
         [HttpPost("{IdDuAn}/giaidoans")]
@@ -84,7 +123,7 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpDelete("{IdDuAn}/giaidoans/{IdGiaiDoan}")]
+        [HttpDelete("giaidoan/{IdGiaiDoan}")]
         public async Task<ActionResult> Delete(int IdGiaiDoan)
         {
             try
@@ -97,8 +136,11 @@ namespace QLDuAnSolution.Backend.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting DuAn: {ex.Message}");
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting GiaiDoan: {ex.Message}");
             }
         }
+
+
+
     }
 }

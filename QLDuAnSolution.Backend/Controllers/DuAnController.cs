@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using QLDuAnSolution.Application.Catalog.DuAnImg;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Data.EF;
 
 namespace QLDuAnSolution.Backend.Controllers
 {
@@ -17,10 +19,12 @@ namespace QLDuAnSolution.Backend.Controllers
         private readonly IPublicDuAnService _publicDuAnService;
         private readonly IManageDuAnService _manageDuAnService;
 
-        public DuAnController(IPublicDuAnService publicDuAnService, IManageDuAnService manageDuAnService)
+        private readonly QLDuAnDBContext _dbContext; // Khai báo DbContext
+        public DuAnController(IPublicDuAnService publicDuAnService, IManageDuAnService manageDuAnService, QLDuAnDBContext dbContext)
         {
             _publicDuAnService = publicDuAnService;
             _manageDuAnService = manageDuAnService;
+            _dbContext = dbContext;
         }
 
         [HttpGet]
@@ -30,7 +34,7 @@ namespace QLDuAnSolution.Backend.Controllers
             return Ok(duan);
         }
 
-        [HttpGet("{IdDuAn}")]
+        [HttpGet("duans/{IdDuAn}")]
         public async Task<ActionResult> GetById(int IdDuAn)
         {
             try
@@ -61,7 +65,7 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Create([FromForm] DuAnCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] DuAnCreateRequest request)
         {
             try
             {
@@ -80,8 +84,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error creating DuAn: {ex.Message}");
             }
         }
-
-        [HttpPut]
+        [HttpPut("{IdDuAn}/duans")]
         public async Task<ActionResult> Update([FromBody] DuAnUpdateRequest request)
         {
             try
@@ -101,7 +104,8 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpDelete("{IdDuAn}")]
+
+        [HttpDelete("duans/{IdDuAn}")]
         public async Task<ActionResult> Delete(int IdDuAn)
         {
             try
@@ -205,5 +209,62 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting DuAn: {ex.Message}");
             }
         }
+
+        [HttpGet("{IdDuAn}/giaidoan")]
+
+
+        [HttpGet("GiaiDoan/{IdDuAn}")]
+        public async Task<ActionResult> GetGiaiDoanById(int IdDuAn)
+        {
+            try
+            {
+                // Lấy thông tin GiaiDoan từ service
+                var giaiDoan = await _manageDuAnService.GetGiaiDoan(IdDuAn);
+
+                // Kiểm tra nếu không có dữ liệu
+                if (giaiDoan == null || !giaiDoan.Any())
+                {
+                    return NotFound($"Cannot find GiaiDoan for DuAn with Id {IdDuAn}");
     }
+
+                // Trả về dữ liệu nếu có
+                return Ok(giaiDoan);
+            }
+            catch (Exception ex)
+            {
+                // Trả về lỗi server nếu có ngoại lệ
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
+        [HttpGet("NhomPhatTrien/{IdDuAn}")]
+        public async Task<ActionResult> GetNhomPhatTrien(int IdDuAn)
+        {
+            try
+            {
+                // Lấy thông tin GiaiDoan từ service
+                var giaiDoan = await _manageDuAnService.GetNhomPhatTrien(IdDuAn);
+
+                // Kiểm tra nếu không có dữ liệu
+                if (giaiDoan == null || !giaiDoan.Any())
+                {
+                    return NotFound($"Cannot find GiaiDoan for DuAn with Id {IdDuAn}");
+                }
+
+                // Trả về dữ liệu nếu có
+                return Ok(giaiDoan);
+            }
+            catch (Exception ex)
+            {
+                // Trả về lỗi server nếu có ngoại lệ
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
+
+    }
+
+
 }
