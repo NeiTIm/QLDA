@@ -1,5 +1,5 @@
 ﻿using QLDuASolution.ViewModels.Catalog.DuAns;
-﻿using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
@@ -13,12 +13,22 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
     public interface INhanVienService
     {
         Task<int> Create(NhanVienCreateRequest request);
-        Task<int> Update(NhanVienUpdateRequest request);
+        Task<int> Update(NhanVienViewModel request);
         Task<int> Delete(int IdNhanVien);
-        Task<List<NhanVienViewModel>> GetAll();
+        Task<IEnumerable<NhanVienViewModel>> GetAll();
 
-        Task<NhanVienViewModel> GetById(int IdNhanVien);
+        Task<IEnumerable<NhanVienViewModel>> GetAllNhanVien(int idTaiKhoan);
+
+        Task<NhanVienViewModel> GetByIdNV(int IdNhanVien);
+
+        Task<NhanVienViewModel> GetById(int IdNhanVien, int TaiKhoan);
         Task<NhanVienViewModel> GetByTaiKhoanId(int idTaiKhoan);
         Task<List<DuAnViewModel>> GetDuAnByIdTaiKhoan(int idTaiKhoan);
+        Task<bool> UpdateIdTaiKhoan(int id, int newIdTaiKhoan);
+
+        Task<IEnumerable<NhanVienViewModel>> GetNhanViensWithoutAccount();
+
+
+        Task<NhanVienViewModel> GetByNhanVienCoTaiKhoan(int idTaiKhoan);
     }
 }
