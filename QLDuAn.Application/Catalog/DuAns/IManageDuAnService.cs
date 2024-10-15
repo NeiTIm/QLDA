@@ -25,7 +25,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
 
         Task<int> Delete(int IdDuAn);
 
-        Task<DuAnViewModel> GetById(int IdDuAn);
+        Task<DuAnUpdateRequest> GetById(int IdDuAn);
 
       Task < List<DuAnViewModel>> GetAll();
 
@@ -40,7 +40,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
         Task<List<DuAnImageViewModel>>GetDuAnImages(int IdDuAn);
         Task GetById(int v, object idDuAn);
         Task<int> AddImages(int IdDuAn, List<IFormFile> files);
-       
+
         Task<List<GiaiDoanViewModel>> GetGiaiDoan(int IdDuAn);
 
         Task<List<NhomPhatTrienViewModel>> GetNhomPhatTrien(int IdDuAn);

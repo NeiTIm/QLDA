@@ -15,7 +15,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
         Task<int> Delete(int IdBaoCao,int IdDuAn);
         Task<List<BaoCaoViewModel>> GetAll();
 
-        Task<BaoCaoViewModel> GetById(int IdBaoCao, int IdDuAn);
+        Task<List<BaoCaoViewModel>> GetById(int IdDuAn);
         Task<int> Update(GiaiDoanUpdateRequest request);
     }
 }

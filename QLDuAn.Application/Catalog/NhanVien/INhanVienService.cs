@@ -27,8 +27,11 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
         Task<bool> UpdateIdTaiKhoan(int id, int newIdTaiKhoan);
 
         Task<IEnumerable<NhanVienViewModel>> GetNhanViensWithoutAccount();
-
+        Task<IEnumerable<NhanVienViewModel>> GetAllNhanVienNhom(int idNhom);
 
         Task<NhanVienViewModel> GetByNhanVienCoTaiKhoan(int idTaiKhoan);
+
+
+        Task<NhanVienViewModel> GetByIdNhom(int IdNhanVien, int IdNhom);
     }
 }

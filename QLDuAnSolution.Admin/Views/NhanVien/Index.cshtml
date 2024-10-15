@@ -1,0 +1,68 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoTenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VaiTro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoNamKinhNghiem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTaiKhoan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhanVien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoTenNV)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VaiTro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoNamKinhNghiem)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdTaiKhoan)
+            </td>
+            <td>
+                <td>
+                        @Html.ActionLink("UpdateIdTK", "UpdateIdTK", new { idTaiKhoan = item.IdTaiKhoan, idNhanVien = item.IdNhanVien }) |
+                        @Html.ActionLink("Details", "Details", new { id = item.IdNhanVien }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.IdNhanVien })
+                </td>
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

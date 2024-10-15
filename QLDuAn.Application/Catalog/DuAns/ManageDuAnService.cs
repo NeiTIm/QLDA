@@ -30,15 +30,14 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             _storageService = storageService;
         }
 
-        public async Task<DuAnViewModel> GetById(int IdDuAn)
+        public async Task<DuAnUpdateRequest> GetById(int IdDuAn)
         {
             var duan = await _context.DuAns
-                .Include(d => d.duAnImage)
                 .FirstOrDefaultAsync(d => d.IdDuAn == IdDuAn);
 
             if (duan == null) return null;
 
-            return new DuAnViewModel
+            return new DuAnUpdateRequest
             {
                 IdDuAn = duan.IdDuAn,
                 TenDuAn = duan.TenDuAn,
@@ -46,9 +45,10 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
                 ThoiHan = duan.ThoiHan,
                 SoLuongNhanVien = duan.SoLuongNhanVien,
                 TenCongNghe = duan.TenCongNghe,
-                PhienBan = duan.PhienBan,
+                PhienBan = duan.PhienBan
             };
         }
+
 
         public async Task<int> Create(DuAnCreateRequest request)
         {
@@ -60,16 +60,16 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
                 SoLuongNhanVien = request.SoLuongNhanVien,
                 TenCongNghe = request.TenCongNghe,
                 PhienBan = request.PhienBan,
-                duAnImage = new List<DuAnImage>()
+                //duAnImage = new List<DuAnImage>()
             };
 
-            if (request.ThumbnailImage != null)
-            {
-                duan.duAnImage.Add(new DuAnImage
-                {
-                    ImagePath = await SaveFile(request.ThumbnailImage)
-                });
-            }
+            //if (request.ThumbnailImage != null)
+            //{
+            //    duan.duAnImage.Add(new DuAnImage
+            //    {
+            //        ImagePath = await SaveFile(request.ThumbnailImage)
+            //    });
+            //}
 
             _context.DuAns.Add(duan);
             await _context.SaveChangesAsync();
@@ -91,30 +91,32 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
 
         public async Task<int> Update(DuAnUpdateRequest request)
         {
-            var duan = await _context.DuAns.Include(d => d.duAnImage).FirstOrDefaultAsync(d => d.IdDuAn == request.IdDuAn);
+            // Tìm kiếm dự án theo Id
+            var duan = await _context.DuAns.FirstOrDefaultAsync(d => d.IdDuAn == request.IdDuAn);
+
+            // Kiểm tra nếu dự án không tồn tại
             if (duan == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {request.IdDuAn}");
 
+            // Cập nhật các trường
             duan.TenDuAn = request.TenDuAn;
             duan.TrangThai = request.TrangThai;
             duan.SoLuongNhanVien = request.SoLuongNhanVien;
             duan.TenCongNghe = request.TenCongNghe;
             duan.PhienBan = request.PhienBan;
+            duan.ThoiHan = request.ThoiHan; // Không cần thay đổi IdDuAn
 
-            if (request.ThumbnailImage != null)
+            // Lưu thay đổi và kiểm tra số lượng bản ghi đã được cập nhật
+            int affectedRows = await _context.SaveChangesAsync();
+
+            if (affectedRows == 0)
             {
-                await DeleteImages(duan.duAnImage);
-                duan.duAnImage = new List<DuAnImage>
-                {
-                    new DuAnImage
-                    {
-                        ImagePath = await SaveFile(request.ThumbnailImage)
-                    }
-                };
+                throw new Exception("No changes were made to the database.");
             }
 
-            return await _context.SaveChangesAsync();
+            return affectedRows; // Trả về số bản ghi đã cập nhật
         }
+
 
         public async Task<PagedResult<DuAnViewModel>> GetAllPaging(GetPublicDuAnPagingRequest request)
         {
@@ -284,7 +286,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             throw new NotImplementedException();
         }
 
-       
+
 
         public async Task<List<GiaiDoanViewModel>> GetGiaiDoan(int IdDuAn)
         {
@@ -316,7 +318,7 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
                 throw new ApplicationException($"Business exception: {ex.Message}", ex);
             }
             catch (Exception ex)
-        {
+            {
                 // Xử lý các ngoại lệ khác
                 throw new ApplicationException("An unexpected error occurred while retrieving data.", ex);
             }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using System.Text;
@@ -59,6 +60,7 @@ namespace QLDuAnSolution.Admin.Controllers
             ViewBag.IdDuAn = id;
             return View();
         }
+     
         [HttpPost]
         public IActionResult Create(NhomPhatTrienCreateRequest model)
         {
@@ -238,8 +240,32 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> IndexNhanVienChuaCoNhom(int IdNhomPhatTrien)
+        {
+            List<NhanVienViewModel> nhanVienViewModels = new List<NhanVienViewModel>();
+            ViewBag.IdNhomPhatTrien = IdNhomPhatTrien;
+            try
+            {
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{IdNhomPhatTrien}/nhanvienchuaconhom");
 
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    nhanVienViewModels = JsonConvert.DeserializeObject<List<NhanVienViewModel>>(data);
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode + " - " + await httpResponse.Content.ReadAsStringAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+            }
 
+            return View(nhanVienViewModels);
+        }
 
 
     }

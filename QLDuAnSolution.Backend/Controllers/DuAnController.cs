@@ -225,7 +225,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 if (giaiDoan == null || !giaiDoan.Any())
                 {
                     return NotFound($"Cannot find GiaiDoan for DuAn with Id {IdDuAn}");
-    }
+                }
 
                 // Trả về dữ liệu nếu có
                 return Ok(giaiDoan);

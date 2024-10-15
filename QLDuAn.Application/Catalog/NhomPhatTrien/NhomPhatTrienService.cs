@@ -84,7 +84,6 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
         public  async Task<NhomPhatTrienViewModel> GetById(int IdNhomPhatTrien)
         {
             var nhom = await _context.NhomPhatTriens
-                 .Include(g => g.DuAn)
                  .FirstOrDefaultAsync(g => g.IdNhomPhatTrien == IdNhomPhatTrien);
             if (nhom == null) return null;
 
@@ -96,6 +95,27 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
                
 
             };
+        }
+
+        public async Task<List<NhomPhatTrienViewModel>> GetByIdDuAn(int IdDuAn)
+        {
+            // Tìm dự án với IdDuAn và bao gồm danh sách các giai đoạn
+            var duan = await _context.DuAns
+                .Include(g => g.nhomPhatTriens) // Bao gồm các giai đoạn
+                .FirstOrDefaultAsync(g => g.IdDuAn == IdDuAn);
+
+            // Nếu không tìm thấy dự án
+            if (duan == null) return null;
+
+            // Chuyển đổi các giai đoạn thành danh sách ViewModel
+            var giaiDoansViewModel = duan.nhomPhatTriens.Select(g => new NhomPhatTrienViewModel
+            {
+                IdNhomPhatTrien = g.IdNhomPhatTrien,
+                IdDuAn = g.IdDuAn,
+                TenNhom = g.TenNhom,
+            }).ToList();
+
+            return giaiDoansViewModel;
         }
 
         public async Task<int> Update(NhomPhatTrienUpdateRequest request)

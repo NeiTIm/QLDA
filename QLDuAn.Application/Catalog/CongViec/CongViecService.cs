@@ -63,7 +63,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
             if (congViec == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
 
-            _context.CongViecs.Remove(congViec);
+            _context.CongViecs.Remove(congViec);    
             return await _context.SaveChangesAsync();
         }
 
@@ -198,7 +198,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
             congviec.NgayBDCV = request.NgayBDCV;
             congviec.NgayKTCV = request.NgayKTCV;
             congviec.MoTa = request.MoTa;
-
+  
             // Save changes to the database
             var result = await _context.SaveChangesAsync();
 

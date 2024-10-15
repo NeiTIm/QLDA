@@ -42,7 +42,7 @@ namespace QLDuAnSolution.Admin.Controllers
                     if (giaiDoanViewModels == null || !giaiDoanViewModels.Any())
                     {
                         ViewBag.ErrorMessage = "Không có giai đoạn cho dự án này.";
-                }
+                    }
                 }
                 else
                 {

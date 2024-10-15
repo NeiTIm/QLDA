@@ -41,10 +41,10 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
 
             try
             {
-            _context.NhanViens.Add(nhanvien);
-            var result = await _context.SaveChangesAsync();
-            return result > 0 ? nhanvien.IdNhanVien : 0;
-        }
+                _context.NhanViens.Add(nhanvien);
+                var result = await _context.SaveChangesAsync();
+                return result > 0 ? nhanvien.IdNhanVien : 0;
+            }
             catch (Exception ex)
             {
                 // Log lỗi hoặc đưa ra thông báo lỗi chi tiết
@@ -72,7 +72,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             var nhanViens = await _context.NhanViens.ToListAsync();
 
             return nhanViens.Select(nv => new NhanVienViewModel
-        {
+            {
                 IdNhanVien = nv.IdNhanVien,
                 HoTenNV = nv.HoTenNV , // Nếu NULL thì trả về "Unknown"
                 NgaySinh = nv.NgaySinh, // Nullable DateTime
@@ -84,7 +84,26 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             });
         }
 
+        public async Task<NhanVienViewModel> GetByIdNhom(int IdNhanVien, int IdNhom)
+        {
+            var nhanVien = await _context.NhanViens
 
+                  .Include(g => g.NhomPhatTrien)
+                 .FirstOrDefaultAsync(g => g.IdNhanVien == IdNhanVien);
+            if (nhanVien == null) return null;
+
+            return new NhanVienViewModel
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
+                IdTaiKhoan = nhanVien.IdTaiKhoan
+
+            };
+        }
 
         public async Task<NhanVienViewModel> GetById(int IdNhanVien,int TaiKhoan)
         {
@@ -112,7 +131,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             var nhanVien = await _context.NhanViens
 
                   .Include(g => g.TaiKhoan)
-                 .Include(g => g.NhomPhatTrien)
+                    .Include(g => g.NhomPhatTrien)
                  .FirstOrDefaultAsync(g => g.IdNhanVien == IdNhanVien);
             if (nhanVien == null) return null;
 
@@ -253,6 +272,23 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             });
         }
 
+        public async Task<IEnumerable<NhanVienViewModel>> GetAllNhanVienNhom(int idNhom)
+        {
+            var nhanViens = await _context.NhanViens
+                                 .Where(nv => nv.IdNhomPhatTrien == null)  // Lọc nhân viên có IdTaiKhoan = null
+                                 .ToListAsync();
+            return nhanViens.Select(nv => new NhanVienViewModel
+            {
+                IdNhanVien = nv.IdNhanVien,
+                HoTenNV = nv.HoTenNV, // Nếu NULL thì trả về "Unknown"
+                NgaySinh = nv.NgaySinh, // Nullable DateTime
+                NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
+                SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
+                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
+                IdTaiKhoan = nv.IdTaiKhoan ?? 0, // Nếu NULL thì trả về 0
+                VaiTro = nv.VaiTro  // Nếu NULL thì trả về "No Role"
+            });
+        }
 
         public async Task<IEnumerable<NhanVienViewModel>> GetNhanViensWithoutAccount()
         {

@@ -63,6 +63,23 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+
+        [HttpGet("{IdNhom}/nhanviens/{IdNhanVien}")]
+        public async Task<ActionResult<NhanVienViewModel>> GetByIdNhom(int IdNhanVien, int IdNhom)
+
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetById(IdNhanVien, IdNhom);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdNhanVien}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
         [HttpPut("{id}/update-id-tai-khoan")]
         public async Task<ActionResult> UpdateIdTaiKhoan(int id, [FromBody] int newIdTaiKhoan)
         {
@@ -100,6 +117,8 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
+
+
         [HttpGet("{IdTaiKhoan}/nhanvien")]
         public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> GetAllNhanVien(int IdTaiKhoan)
         {
@@ -108,6 +127,22 @@ namespace QLDuAnSolution.Backend.Controllers
                 var nhanvien = await _nhanVienService.GetAllNhanVien(IdTaiKhoan);
                 if (nhanvien == null)
                     return NotFound($"Cannot find NhanVien with Id {IdTaiKhoan}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{IdNhom}/nhanvienchuaconhom")]
+        public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> GetAllNhanVienNhom(int IdNhom)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetAllNhanVienNhom(IdNhom);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdNhom}");
                 return Ok(nhanvien);
             }
             catch (Exception ex)
