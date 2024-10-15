@@ -2,13 +2,11 @@
 
 @{
     ViewData["Title"] = "Index";
+        var idDuAn = ViewBag.IdDuAn;
 }
 
 <h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
 <table class="table">
     <thead>
         <tr>
@@ -37,9 +35,10 @@
                 @Html.DisplayFor(modelItem => item.IdDuAn)
             </td>
             <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                        @Html.ActionLink("Edit", "Edit", new { IdDuAn = idDuAn, IdNhom = item.IdNhomPhatTrien })
+                    </td>
+                    <td>
+                        @Html.ActionLink("Delete", "Delete", new {  IdNhomPhatTrien = item.IdNhomPhatTrien })
             </td>
         </tr>
 }

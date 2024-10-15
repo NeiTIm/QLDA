@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 
@@ -18,18 +19,25 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult> Get()
+        public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> Get()
         {
-            var nhanvien = await _nhanVienService.GetAll();
-            return Ok(nhanvien);
+            var nhanVienList = await _nhanVienService.GetAll();
+            return Ok(nhanVienList);
         }
-        [HttpGet("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
-        public async Task<ActionResult<NhanVienViewModel>> GetById(int IdNhanVien)
+
+        //[HttpGet("nhanviens")]
+        //public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> GetAllNhanVien()
+        //{
+        //    var nhanVienList = await _nhanVienService.GetAllNhanVien();
+        //    return Ok(nhanVienList);
+        //}
+        [HttpGet("{IdNhanVien}/nhanviens")]
+        public async Task<ActionResult<NhanVienViewModel>> GetByIdNV(int IdNhanVien)
 
         {
             try
             {
-                var nhanvien = await _nhanVienService.GetById(IdNhanVien);
+                var nhanvien = await _nhanVienService.GetByIdNV(IdNhanVien);
                 if (nhanvien == null)
                     return NotFound($"Cannot find NhanVien with Id {IdNhanVien}");
                 return Ok(nhanvien);
@@ -39,9 +47,78 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+        [HttpGet("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
+        public async Task<ActionResult<NhanVienViewModel>> GetById(int IdNhanVien, int TaiKhoan)
 
-        [HttpPost("{IdTaiKhoan}/nhanviens")]
-        public async Task<ActionResult> Create([FromForm] NhanVienCreateRequest request)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetById(IdNhanVien, TaiKhoan);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdNhanVien}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+        [HttpPut("{id}/update-id-tai-khoan")]
+        public async Task<ActionResult> UpdateIdTaiKhoan(int id, [FromBody] int newIdTaiKhoan)
+        {
+            try
+            {
+                // Gọi service để cập nhật IdTaiKhoan cho nhân viên
+                var result = await _nhanVienService.UpdateIdTaiKhoan(id, newIdTaiKhoan);
+
+                if (!result)
+                {
+                    return NotFound($"Cannot find NhanVien with Id {id}");
+                }
+
+                return NoContent(); // Trả về 204 No Content nếu thành công
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error updating data: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{IdTaiKhoan}/nhanviencotaikhoan")]
+        public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> GetByNhanVienCoTaiKhoan(int IdTaiKhoan)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetByNhanVienCoTaiKhoan(IdTaiKhoan);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdTaiKhoan}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{IdTaiKhoan}/nhanvien")]
+        public async Task<ActionResult<IEnumerable<NhanVienViewModel>>> GetAllNhanVien(int IdTaiKhoan)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetAllNhanVien(IdTaiKhoan);
+                if (nhanvien == null)
+                    return NotFound($"Cannot find NhanVien with Id {IdTaiKhoan}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> Create([FromBody] NhanVienCreateRequest request)
         {
             try
             {
@@ -52,7 +129,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 if (IdNhanVien == 0)
                     return BadRequest("Creation failed.");
 
-                var giaidoan = await _nhanVienService.GetById(IdNhanVien);
+                var giaidoan = await _nhanVienService.GetByIdNV(IdNhanVien);
                 return CreatedAtAction(nameof(GetById), new { IdNhanVien = IdNhanVien }, giaidoan);
             }
             catch (Exception ex)
@@ -61,8 +138,8 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpPut("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
-        public async Task<ActionResult> Update([FromBody] NhanVienUpdateRequest request)
+        [HttpPut("nhanviens/{IdNhanVien}")]
+        public async Task<ActionResult> Update([FromBody] NhanVienViewModel request)
         {
             try
             {
@@ -81,6 +158,31 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
+        //[HttpPut("/{IdTaiKhoan}/taikhoans/{IdNhanVien}")]
+        //public async Task<ActionResult> UpdateIdTaiKhoan(int IdTaiKhoan, int IdNhanVien, [FromBody] NhanVienViewModel request)
+        //{
+        //    try
+        //    {
+        //        // Kiểm tra tính hợp lệ của mô hình
+        //        if (!ModelState.IsValid)
+        //            return BadRequest(ModelState);
+
+        //        // Thiết lập IdTaiKhoan cho request
+        //        request.IdTaiKhoan = IdTaiKhoan; // Gán IdTaiKhoan từ tham số vào model
+
+        //        // Gọi dịch vụ để cập nhật IdTaiKhoan
+        //        var affectedResult = await _nhanVienService.UpdateIdTaiKhoan(request);
+        //        if (affectedResult == 0)
+        //            return NotFound($"Cannot update NhanVien with Id {IdNhanVien}");
+
+        //        return Ok("Update successful");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return StatusCode(StatusCodes.Status500InternalServerError, $"Error updating Nhanvien: {ex.Message}");
+        //    }
+        //}
+
         [HttpDelete ("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
         public async Task<ActionResult> Delete(int IdNhanVien)
         {
@@ -97,6 +199,47 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting NhanVien: {ex.Message}");
             }
         }
+
+        [HttpGet("{IdTaiKhoan}/duans")]
+        public async Task<ActionResult<List<DuAnViewModel>>> GetDuAnByIdTaiKhoan(int IdTaiKhoan)
+        
+            {
+            try
+            {
+                // Gọi dịch vụ để lấy danh sách dự án theo IdTaiKhoan
+                var duAnList = await _nhanVienService.GetDuAnByIdTaiKhoan(IdTaiKhoan);
+
+                if (duAnList == null || !duAnList.Any())
+                    return NotFound($"Cannot find any DuAn for IdTaiKhoan {IdTaiKhoan}");
+
+                return Ok(duAnList);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+        [HttpPost("{IdTaiKhoan}/nhanviens/assign/{idNhanVien}")]
+        public async Task<ActionResult> AssignTaiKhoanToNhanVien(int IdTaiKhoan, int idNhanVien)
+        {
+            try
+            {
+                // Cập nhật IdTaiKhoan cho nhân viên được chọn
+                var result = await _nhanVienService.UpdateIdTaiKhoan(idNhanVien, IdTaiKhoan);
+                if (!result)
+                {
+                    return BadRequest($"Không thể cập nhật IdTaiKhoan cho nhân viên có Id {idNhanVien}.");
+                }
+
+                return Ok("Cập nhật IdTaiKhoan cho nhân viên thành công.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Có lỗi xảy ra: {ex.Message}");
+            }
+        }
+
 
     }
 }

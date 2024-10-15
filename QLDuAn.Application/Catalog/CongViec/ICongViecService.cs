@@ -10,7 +10,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 {
     public interface ICongViecService
     {
-        Task<int> Create(CongViecCreateRequest request);
+        Task<int>Create(CongViecCreateRequest request);
         Task<int> Update(CongViecUpdateRequest request);
         Task<int> Delete(int IdCongViec);
         Task<List<CongViecViewModel>> GetAll();
@@ -19,5 +19,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 
         Task<CongViecViewModel> GetByIdCongViec(int IdCongViec);
         Task<List<CongViecViewModel>> GetByIdGiaiDoan(int IdGiaiDoan);
+
+        Task<List<CongViecViewModel>> GetByIdNhanVien(int IdNhanVien);
     }
 }

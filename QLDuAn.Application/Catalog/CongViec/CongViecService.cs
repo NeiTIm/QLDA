@@ -40,7 +40,7 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 NgayKTCV = request.NgayKTCV,
                 MoTa = request.MoTa,
                 TrangThai = request.TrangThai,
-                IdGiaiDoan = request.IdGiaiDoan // Gán giai đoạn mà công việc thuộc về
+                IdGiaiDoan = request.IdGiaiDoan 
             };
 
             // Thêm đối tượng CongViec vào context
@@ -63,11 +63,10 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
             if (congViec == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdCongViec}");
 
-
-
             _context.CongViecs.Remove(congViec);
             return await _context.SaveChangesAsync();
         }
+
 
         public async Task<List<CongViecViewModel>> GetAll()
         {
@@ -151,8 +150,36 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
 
             }).ToList();
 
-            };
+            return congViecViewModels;
         }
+
+        public async Task<List<CongViecViewModel>> GetByIdNhanVien(int IdNhanVien)
+        {
+            // Lấy danh sách phân công công việc của nhân viên
+            var phanCongCongViecs = await _context.PhanCongCongViecs
+                .Include(pc => pc.CongViec)           // Bao gồm các công việc liên quan
+                .Where(pc => pc.IdNV_ThanhVien == IdNhanVien) // Lọc theo IdNhanVien để lấy đúng công việc thuộc về nhân viên đó
+                .ToListAsync();
+
+            if (phanCongCongViecs == null || !phanCongCongViecs.Any())
+                return null;
+
+            // Chuyển đổi các công việc thành danh sách ViewModel
+            var congViecViewModels = phanCongCongViecs.Select(pc => new CongViecViewModel
+            {
+                IdCongViec = pc.CongViec.IdCongViec,
+                TenCongViec = pc.CongViec.TenCongViec,
+                TrangThai = pc.CongViec.TrangThai,
+                NgayBDCV = pc.CongViec.NgayBDCV,
+                NgayKTCV = pc.CongViec.NgayKTCV,
+                MoTa = pc.CongViec.MoTa,
+                IdGiaiDoan = pc.CongViec.IdGiaiDoan
+            }).ToList();
+
+            return congViecViewModels;
+        }
+
+
 
         public async Task<int> Update(CongViecUpdateRequest request)
         {

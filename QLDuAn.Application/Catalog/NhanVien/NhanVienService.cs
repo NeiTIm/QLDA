@@ -1,13 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -31,20 +35,23 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 NgayGiaNhap = request.NgayGiaNhap,
                 VaiTro = request.VaiTro,
                 SoNamKinhNghiem = request.SoNamKinhNghiem,
-                IdNhomPhatTrien = request.IdNhomPhatTrien,
-                IdTaiKhoan = request.IdTaiKhoan,
-
+                IdNhomPhatTrien = request.IdNhomPhatTrien == 0 ? (int?)null : request.IdNhomPhatTrien,
+                IdTaiKhoan = request.IdTaiKhoan == 0 ? (int?)null : request.IdTaiKhoan
             };
 
-            // Add the new GiaiDoan to the context
+            try
+            {
             _context.NhanViens.Add(nhanvien);
-
-            // Save the changes to the database and fetch the result
             var result = await _context.SaveChangesAsync();
-
-            // Check if SaveChangesAsync was successful and return the newly generated ID
             return result > 0 ? nhanvien.IdNhanVien : 0;
         }
+            catch (Exception ex)
+            {
+                // Log lỗi hoặc đưa ra thông báo lỗi chi tiết
+                throw new Exception($"Error creating NhanVien: {ex.InnerException?.Message ?? ex.Message}");
+            }
+        }
+
 
         public async Task<int> Delete(int IdNhanVien)
         {
@@ -60,35 +67,29 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             _context.NhanViens.Remove(nhanvien);
             return await _context.SaveChangesAsync();
         }
-
-        public async Task<List<NhanVienViewModel>> GetAll()
+        public async Task<IEnumerable<NhanVienViewModel>> GetAll()
         {
-            // Fetch all GiaiDoan entities from the database
-            var giaiDoans = await _context.NhanViens
-                  .Include(g => g.NhomPhatTrien)
-                  .Include(d => d.TaiKhoan) 
-                                          .ToListAsync();  
+            var nhanViens = await _context.NhanViens.ToListAsync();
 
-            // Map the GiaiDoan entities to GiaiDoanViewModel
-            var result = giaiDoans.Select(g => new NhanVienViewModel
-            {
-                IdNhanVien = g.IdNhanVien,
-                HoTenNV = g.HoTenNV,
-                NgaySinh = g.NgaySinh,
-                NgayGiaNhap = g.NgayGiaNhap,
-                SoNamKinhNghiem = g.SoNamKinhNghiem,
-                IdNhomPhatTrien = g.IdNhomPhatTrien,
-                IdTaiKhoan = g.IdTaiKhoan
-            }).ToList();
-
-            // Return the mapped list of GiaiDoanViewModel
-            return result;
+            return nhanViens.Select(nv => new NhanVienViewModel
+        {
+                IdNhanVien = nv.IdNhanVien,
+                HoTenNV = nv.HoTenNV , // Nếu NULL thì trả về "Unknown"
+                NgaySinh = nv.NgaySinh, // Nullable DateTime
+                NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
+                SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
+                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
+                IdTaiKhoan = nv.IdTaiKhoan ?? 0, // Nếu NULL thì trả về 0
+                VaiTro = nv.VaiTro  // Nếu NULL thì trả về "No Role"
+            });
         }
 
-        public async Task<NhanVienViewModel> GetById(int IdNhanVien)
+
+
+        public async Task<NhanVienViewModel> GetById(int IdNhanVien,int TaiKhoan)
         {
             var nhanVien = await _context.NhanViens
-                 .Include(g => g.NhomPhatTrien)
+          
                   .Include(g => g.TaiKhoan)
                  .FirstOrDefaultAsync(g => g.IdNhanVien == IdNhanVien);
             if (nhanVien == null) return null;
@@ -106,7 +107,107 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             };
         }
 
-        public async Task<int> Update(NhanVienUpdateRequest request)
+        public async Task<NhanVienViewModel> GetByIdNV(int IdNhanVien)
+        {
+            var nhanVien = await _context.NhanViens
+
+                  .Include(g => g.TaiKhoan)
+                 .Include(g => g.NhomPhatTrien)
+                 .FirstOrDefaultAsync(g => g.IdNhanVien == IdNhanVien);
+            if (nhanVien == null) return null;
+
+            return new NhanVienViewModel
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
+                IdTaiKhoan = nhanVien.IdTaiKhoan
+
+            };
+        }
+
+        public async Task<NhanVienViewModel> GetByTaiKhoanId(int idTaiKhoan)
+        {
+            var nhanVien = await _context.NhanViens
+                .FirstOrDefaultAsync(g => g.IdTaiKhoan == idTaiKhoan);
+
+            if (nhanVien == null) return null;
+
+            return new NhanVienViewModel
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
+                IdTaiKhoan = nhanVien.IdTaiKhoan
+            };
+        }
+
+        public async Task<List<DuAnViewModel>> GetDuAnByIdTaiKhoan(int idTaiKhoan)
+        {
+            // Kiểm tra xem idTaiKhoan có hợp lệ không
+            if (idTaiKhoan <= 0)
+            {
+                throw new DuAnExeption("Invalid account ID.");
+            }
+
+            // Thực hiện truy vấn để lấy danh sách dự án
+            var duAnList = await (from tk in _context.TaiKhoans 
+                                  join nv in _context.NhanViens on tk.IdTaiKhoan equals nv.IdTaiKhoan
+                                  join np in _context.NhomPhatTriens on nv.IdNhomPhatTrien equals np.IdNhomPhatTrien
+                                  join d in _context.DuAns on np.IdDuAn equals d.IdDuAn
+                                  where tk.IdTaiKhoan == idTaiKhoan
+                                  select new DuAnViewModel
+                                  {
+                                      IdDuAn = d.IdDuAn,
+                                      TenDuAn = d.TenDuAn,
+                                      TrangThai = d.TrangThai,
+                                      ThoiHan = d.ThoiHan,
+                                      SoLuongNhanVien = d.SoLuongNhanVien,
+                                      TenCongNghe = d.TenCongNghe,
+                                      PhienBan = d.PhienBan
+                                  }).ToListAsync();
+
+            // Kiểm tra xem có dự án nào được tìm thấy không
+            if (!duAnList.Any())
+            {
+                throw new DuAnExeption($"No projects found for account ID: {idTaiKhoan}");
+            }
+
+            return duAnList;
+        }
+
+        public async Task<bool> UpdateIdTaiKhoan(int IdNhanVien, int IdTaiKhoan)
+        {
+            // Tìm nhân viên dựa trên IdNhanVien
+            var nhanVien = await _context.NhanViens
+                                          .Include(d => d.TaiKhoan)
+                                          .FirstOrDefaultAsync(d => d.IdNhanVien == IdNhanVien);
+
+            // Nếu không tìm thấy nhân viên, trả về false
+            if (nhanVien == null)
+            {
+                return false;
+            }
+
+            // Cập nhật IdTaiKhoan cho nhân viên
+            nhanVien.IdTaiKhoan = IdTaiKhoan;
+
+            // Lưu thay đổi vào cơ sở dữ liệu
+            var result = await _context.SaveChangesAsync();
+
+            // Trả về true nếu cập nhật thành công
+            return result > 0;
+        }
+
+
+        public async Task<int> Update(NhanVienViewModel request)
         {
             // Retrieve the GiaiDoan entity based on the provided ID
             var nhanVien = await _context.NhanViens
@@ -133,5 +234,63 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
             return result > 0 ? nhanVien.IdNhanVien : 0;
         }
+
+        public async Task<IEnumerable<NhanVienViewModel>> GetAllNhanVien(int idTaiKhoan)
+        {
+            var nhanViens = await _context.NhanViens
+                                 .Where(nv => nv.IdTaiKhoan == null)  // Lọc nhân viên có IdTaiKhoan = null
+                                 .ToListAsync();
+            return nhanViens.Select(nv => new NhanVienViewModel
+            {
+                IdNhanVien = nv.IdNhanVien,
+                HoTenNV = nv.HoTenNV, // Nếu NULL thì trả về "Unknown"
+                NgaySinh = nv.NgaySinh, // Nullable DateTime
+                NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
+                SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
+                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
+                IdTaiKhoan = nv.IdTaiKhoan ?? 0, // Nếu NULL thì trả về 0
+                VaiTro = nv.VaiTro  // Nếu NULL thì trả về "No Role"
+            });
+        }
+
+
+        public async Task<IEnumerable<NhanVienViewModel>> GetNhanViensWithoutAccount()
+        {
+            return await _context.NhanViens
+                .Where(nv => nv.IdTaiKhoan == null) // Giả định rằng IdTaiKhoan là nullable
+                .Select(nv => new NhanVienViewModel
+                {
+                    IdNhanVien = nv.IdNhanVien,
+                    HoTenNV = nv.HoTenNV, // Nếu NULL thì trả về "Unknown"
+                    NgaySinh = nv.NgaySinh, // Nullable DateTime
+                    NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
+                    SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
+                    IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
+                    IdTaiKhoan = nv.IdTaiKhoan ?? 0, // Nếu NULL thì trả về 0
+                    VaiTro = nv.VaiTro  // Nếu NULL thì trả về "No Role"
+                }).ToListAsync();
+        }
+
+        public async Task<NhanVienViewModel> GetByNhanVienCoTaiKhoan(int idTaiKhoan)
+        {
+            var nhanVien = await _context.NhanViens
+                 .FirstOrDefaultAsync(g => g.IdTaiKhoan == idTaiKhoan);
+
+            if (nhanVien == null) return null;
+
+            return new NhanVienViewModel
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro = nhanVien.VaiTro,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
+                IdTaiKhoan = nhanVien.IdTaiKhoan
+            };
+        }
     }
+
 }
+
