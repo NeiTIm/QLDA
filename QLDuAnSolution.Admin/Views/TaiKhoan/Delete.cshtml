@@ -1,4 +1,4 @@
-﻿@model QLDuASolution.ViewModels.Catalog.TaiKhoan.TaiKhoanViewModel
+﻿@* @model QLDuASolution.ViewModels.Catalog.TaiKhoan.TaiKhoanViewModel
 
 @{
     ViewData["Title"] = "Delete";
@@ -44,3 +44,57 @@
         <a asp-action="Index">Quay lại danh sách</a>
     </form>
 </div>
+ *@
+ @model QLDuASolution.ViewModels.Catalog.TaiKhoan.TaiKhoanViewModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Xóa</h1>
+
+@if (Model == null)
+{
+    <p>Tài khoản đã được gán cho nhân viên xin hãy kiểm tra nhân viên.</p>
+}
+else
+{
+    <h3>Bạn có chắc chắn muốn xóa điều này không?</h3>
+    <div>
+        <h4>TaiKhoanViewModel</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.IdTaiKhoan)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.IdTaiKhoan)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.MatKhau)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.MatKhau)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.PhanQuyen)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.PhanQuyen)
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken() <!-- Thêm mã thông báo chống giả mạo -->
+            <input type="hidden" name="id" value="@Model.IdTaiKhoan" /> <!-- Gửi ID của tài khoản để xóa -->
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            <a asp-action="Index">Quay lại danh sách</a>
+        </form>
+    </div>
+}

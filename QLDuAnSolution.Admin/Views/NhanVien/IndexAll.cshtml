@@ -39,8 +39,9 @@
                 <td>@Html.DisplayFor(modelItem => item.IdTaiKhoan)</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.IdNhanVien" class="btn btn-warning btn-sm">Sửa</a>
-                    <a asp-action="EditTK" asp-route-idTaiKhoan="@IdTaiKhoan" asp-route-idNhanVien="@item.IdNhanVien" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="EditTK" asp-route-idTaiKhoan="@IdTaiKhoan" asp-route-idNhanVien="@item.IdNhanVien" class="btn btn-info btn-sm">Add Tài khoản cho nhân viên</a> @* cái chỗ này hình như lộn *@
                     <a asp-action="Delete" asp-route-id="@item.IdNhanVien" class="btn btn-danger btn-sm">Xóa</a>
+                  
                 </td>
             </tr>
         }

@@ -51,9 +51,6 @@ namespace QLDuAnSolution.Admin.Controllers
 
             return View(nhomPhatTrienViewModels);
         }
-
-
-
         [HttpGet]
         public IActionResult Create(int id)
         {

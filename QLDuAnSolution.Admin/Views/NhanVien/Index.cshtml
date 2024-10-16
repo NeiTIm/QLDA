@@ -57,8 +57,17 @@
             <td>
                 <td>
                         @Html.ActionLink("UpdateIdTK", "UpdateIdTK", new { idTaiKhoan = item.IdTaiKhoan, idNhanVien = item.IdNhanVien }) |
-                        @Html.ActionLink("Details", "Details", new { id = item.IdNhanVien }) |
-                        @Html.ActionLink("Delete", "Delete", new { id = item.IdNhanVien })
+                        @Html.ActionLink("Details", "Details", new { idNhanVien = item.IdNhanVien }) |
+                    @* <a href="@Url.Action("Details", "NhanVien", new { idNhanVien = item.IdNhanVien })">Xem chi tiết</a>| *@
+                        @Html.ActionLink("cập nhật thông tin nhân viên", "Edit_NhanVien", new { id = item.IdNhanVien }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.IdNhanVien })|
+                  @*       @Html.ActionLink("Xóa", "Delete", new { idTaiKhoan = item.IdTaiKhoan, idNhanVien = item.IdNhanVien }) | *@
+                    <!-- Điều chỉnh button Xóa -->
+                    <a asp-controller="NhanVien" asp-action="Delete" asp-route-idNhanVien="@item.IdNhanVien" asp-route-idTaiKhoan="@item.IdTaiKhoan" class="btn btn-danger btn-sm">
+                        Xóa
+                    </a>
+
+
                 </td>
 
             </td>
