@@ -1,5 +1,5 @@
 {
   "ConnectionStrings": {
-    "QLDuAnDatabase": "Server=Ngoee\\SQLEXPRESS;Database=QuanLyDuAnDb;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;"
+    "QLDuAnDatabase": "Server=TEINS;Database=QuanLyDuAnDb;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;"
   }
 }

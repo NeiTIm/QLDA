@@ -49,9 +49,6 @@ namespace QLDuAnSolution.Admin.Controllers
             ViewBag.IdNhomPhatTrien=IdNhomPhatTrien;
             return View(nhomPhatTrienViewModels);
         }
-
-
-
         [HttpGet]
         public IActionResult Create(int id)
         {

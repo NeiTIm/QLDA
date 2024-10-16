@@ -86,12 +86,7 @@ using System.Text;
                 return View(taiKhoan); // Trả về view với thông tin tài khoản để chỉnh sửa
             }
 
-            [HttpGet]
-            public IActionResult CreateTaiKhoan(int id)
-            {
-                ViewBag.IdTaiKhoan = id;
-                return View();
-            }
+          
             [HttpPost]
             public async Task<IActionResult> Edit(TaiKhoanViewModel model)
             {
@@ -137,29 +132,50 @@ using System.Text;
 
                 return View(taiKhoan); // Trả về view với thông tin tài khoản để chỉnh sửa
             }
-            [HttpGet]
-            public async Task<IActionResult> Delete(int id)
+        //[HttpGet]
+        //public async Task<IActionResult> Delete(int id)
+        //{
+        //    TaiKhoanViewModel taiKhoan = null;
+
+        //    // Gọi API để lấy thông tin tài khoản theo ID
+        //    HttpResponseMessage response = await _client.GetAsync($"/api/User/{id}");
+        //    if (response.IsSuccessStatusCode)
+        //    {
+        //        string data = await response.Content.ReadAsStringAsync();
+        //        taiKhoan = JsonConvert.DeserializeObject<TaiKhoanViewModel>(data);
+        //    }
+
+        //    if (taiKhoan == null)
+        //    {
+        //        TempData["ErrorMessage"] = "TaiKhoan not found.";
+        //        return RedirectToAction("Index"); // Chuyển hướng về trang danh sách nếu không tìm thấy tài khoản
+        //    }
+
+        //    return View(taiKhoan); // Trả về view với thông tin tài khoản để chỉnh sửa
+        //}
+        public async Task<IActionResult> Delete(int id)
+        {
+            TaiKhoanViewModel taiKhoan = null;
+
+            // Gọi API để lấy thông tin tài khoản theo ID
+            HttpResponseMessage response = await _client.GetAsync($"/api/User/{id}");
+            if (response.IsSuccessStatusCode)
             {
-                TaiKhoanViewModel taiKhoan = null;
-
-                // Gọi API để lấy thông tin tài khoản theo ID
-                HttpResponseMessage response = await _client.GetAsync($"/api/User/{id}");
-                if (response.IsSuccessStatusCode)
-                {
-                    string data = await response.Content.ReadAsStringAsync();
-                    taiKhoan = JsonConvert.DeserializeObject<TaiKhoanViewModel>(data);
-                }
-
-                if (taiKhoan == null)
-                {
-                    TempData["ErrorMessage"] = "TaiKhoan not found.";
-                    return RedirectToAction("Index"); // Chuyển hướng về trang danh sách nếu không tìm thấy tài khoản
-                }
-
-                return View(taiKhoan); // Trả về view với thông tin tài khoản để chỉnh sửa
+                string data = await response.Content.ReadAsStringAsync();
+                taiKhoan = JsonConvert.DeserializeObject<TaiKhoanViewModel>(data);
             }
 
-            [HttpPost, ActionName("Delete")]
+            if (taiKhoan == null)
+            {
+                TempData["ErrorMessage"] = "Không tìm thấy tài khoản.";
+                return RedirectToAction("Index");
+            }
+
+            return View(taiKhoan); // Trả về view với thông tin tài khoản để hiển thị xác nhận xóa
+        }
+
+
+        [HttpPost, ActionName("Delete")]
             public IActionResult DeleteConfirmed(int id)
             {
                 try
@@ -187,7 +203,12 @@ using System.Text;
 
                 return View(); // Trả về view nếu có lỗi hoặc không thành công
             }
-
+          [HttpGet]
+            public IActionResult CreateTaiKhoan(int id)
+            {
+                ViewBag.IdTaiKhoan = id;
+                return View();
+            }
 
             [HttpGet]
             public async Task<IActionResult> NhanVienThuocTK(int id)
@@ -210,7 +231,7 @@ using System.Text;
 
                 return View(taiKhoan); // Trả về view với thông tin tài khoản để chỉnh sửa
             }
-
+            
 
 
 
