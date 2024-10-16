@@ -69,7 +69,12 @@
             </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.IdNhanVien" class="btn btn-warning btn-sm">Sửa</a>
-                    <a asp-action="EditNhom" asp-controller="NhanVien" asp-route-idTaiKhoan="@IdNhomPhatTrien" asp-route-idNhanVien="@item.IdNhanVien" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="EditNhom"
+                     
+                       asp-route-idNhomPhatTrien="@IdNhomPhatTrien"
+                       asp-route-idNhanVien="@item.IdNhanVien"
+                       class="btn btn-info btn-sm">Chi tiết</a>
+
                     <a asp-action="Delete" asp-route-id="@item.IdNhanVien" class="btn btn-danger btn-sm">Xóa</a>
                 </td>
         </tr>

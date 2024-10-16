@@ -1,9 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
-using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using System.Text;
 
 namespace QLDuAnSolution.Admin.Controllers
@@ -21,7 +19,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int IdDuAn)
+        public async Task<IActionResult> Index(int IdDuAn,int IdNhomPhatTrien)
         {
             List<NhomPhatTrienViewModel> nhomPhatTrienViewModels = new List<NhomPhatTrienViewModel>();
 
@@ -48,7 +46,7 @@ namespace QLDuAnSolution.Admin.Controllers
             {
                 ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
             }
-
+            ViewBag.IdNhomPhatTrien=IdNhomPhatTrien;
             return View(nhomPhatTrienViewModels);
         }
 
@@ -58,9 +56,10 @@ namespace QLDuAnSolution.Admin.Controllers
         public IActionResult Create(int id)
         {
             ViewBag.IdDuAn = id;
+            ViewBag.IdNhomPhatTrien = id;
             return View();
         }
-     
+
         [HttpPost]
         public IActionResult Create(NhomPhatTrienCreateRequest model)
         {
@@ -102,7 +101,7 @@ namespace QLDuAnSolution.Admin.Controllers
         public async Task<IActionResult> Edit(int IdDuAn, int IdNhom)
         {
             NhomPhatTrienViewModel nhom = new NhomPhatTrienViewModel();
-
+            ViewBag.IdNhomPhatTrien = IdNhom;
             try
             {
                 // Gọi API lấy dữ liệu nhóm phát triển bằng IdDuAn và IdNhom
@@ -267,6 +266,68 @@ namespace QLDuAnSolution.Admin.Controllers
             return View(nhanVienViewModels);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> EditNhom(int IdNhanVien, int IdNhomPhatTrien)
+        {
+            // Tạo một đối tượng ViewModel rỗng
+            NhanVienViewModel nhanVienViewModel = new NhanVienViewModel();
 
+            try
+            {
+                // Gửi yêu cầu GET tới API để lấy thông tin nhân viên
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{IdNhanVien}/nhanviens");
+
+                // Kiểm tra nếu API trả về thành công
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    // Đọc dữ liệu từ phản hồi API
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+
+                    // Deserialize chuỗi JSON thành đối tượng NhanVienViewModel
+                    nhanVienViewModel = JsonConvert.DeserializeObject<NhanVienViewModel>(data);
+                }
+                else
+                {
+                    // Nếu API trả về lỗi, gán thông báo lỗi vào ViewBag
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Nếu có ngoại lệ khi gọi API, gán thông báo lỗi vào ViewBag
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+            }
+
+
+            ViewBag.IdNhomPhatTrien = IdNhomPhatTrien;
+            // Truyền NhanVienViewModel vào View
+            return View(nhanVienViewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditNhom(NhanVienViewModel model)
+        {
+
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Model data is invalid";
+                return View(model);
+            }
+
+            // Chuyển đổi model thành JSON
+            var json = JsonConvert.SerializeObject(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            // Gọi API để cập nhật tài khoản với ID của tài khoản
+            HttpResponseMessage response = await _httpClient.PutAsync($"/api/NhanVien/nhanviens/{model.IdNhanVien}", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index", "TaiKhoan");
+            }
+
+            TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
+            return View(model);
+        }
     }
 }

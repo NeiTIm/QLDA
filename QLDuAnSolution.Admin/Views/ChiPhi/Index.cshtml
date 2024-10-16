@@ -1,0 +1,37 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.ChiPhis.ChiPhiViewModel>
+@{
+    ViewData["Title"] = "Index";
+    var idDuAn = ViewBag.IdDuAn;
+}
+
+<h1>Index</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdChiPhi)</th>
+            <th>@Html.DisplayNameFor(model => model.SoTienDuAn)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayGioCapNhat)</th>
+            <th>@Html.DisplayNameFor(model => model.MaDuAn)</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr id="row_@item.IdChiPhi">
+                <td>@Html.DisplayFor(modelItem => item.IdChiPhi)</td>
+                <td>@Html.DisplayFor(modelItem => item.SoTienDuAn)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayGioCapNhat)</td>
+                <td>@Html.DisplayFor(modelItem => item.MaDuAn)</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { IdDuAn = idDuAn, IdChiPhi = item.IdChiPhi })
+                </td>
+                <td>
+                    @Html.ActionLink("Delete", "Delete", new { IdDuAn = idDuAn, IdChiPhi = item.IdChiPhi })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

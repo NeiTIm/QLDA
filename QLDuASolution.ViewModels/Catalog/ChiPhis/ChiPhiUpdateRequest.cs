@@ -8,9 +8,10 @@ namespace QLDuASolution.ViewModels.Catalog.ChiPhis
 {
     public class ChiPhiUpdateRequest
     {
-       
+
         public decimal SoTienDuAn { get; set; }
         public DateTime NgayGioCapNhat { get; set; }
         public int IdChiPhi { get; set; }
+        public int IdDuAn { get; set; }
     }
 }

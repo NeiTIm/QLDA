@@ -13,4 +13,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\QLDuAn.Application\QLDuAnSolution.Application.csproj" />
+    <ProjectReference Include="..\QLDuAn.Data\QLDuAnSolution.Data.csproj" />
+    <ProjectReference Include="..\QLDuASolution.ViewModels\QLDuASolution.ViewModels.csproj" />
+  </ItemGroup>
+
 </Project>

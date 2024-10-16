@@ -89,6 +89,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             var nhanVien = await _context.NhanViens
 
                   .Include(g => g.NhomPhatTrien)
+
                  .FirstOrDefaultAsync(g => g.IdNhanVien == IdNhanVien);
             if (nhanVien == null) return null;
 
