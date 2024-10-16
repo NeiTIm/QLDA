@@ -175,7 +175,7 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
             giaidoan.Note = request.Note;
             giaidoan.NgayBatDau = request.NgayBatDau;
             giaidoan.NgayKetThuc = request.NgayKetThuc;
-
+            
 
             // Save changes to the database
             var result = await _context.SaveChangesAsync();

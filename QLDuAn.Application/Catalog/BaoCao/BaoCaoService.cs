@@ -12,6 +12,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+
 
 namespace QLDuAnSolution.Application.Catalog.BaoCao
 {
@@ -24,23 +26,6 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
         {
             _context = context;
         }
-        //public async Task<int> CreateBaoCaoAsync(string filePath, BaoCaoCreateRequest request)
-        //{
-        //    // Convert the file to a byte array
-        //    byte[] fileBytes = await File.ReadAllBytesAsync(filePath);
-
-        //    // Add the file content to the request object
-        //    request.FileBaoCao = fileBytes;
-        //    request.FileNameBaoCao = Path.GetFileName(filePath);  // Set the file name
-
-        //    // Send the request to the server
-        //    // Assuming you have a method to send this request
-        //    var response = await _apiClient.PostAsync("/api/baocao", request);
-
-        //    // Handle the response and return the result
-        //    return response.IsSuccessStatusCode ? 1 : 0;
-        //}
-
         public async Task<int> Create(BaoCaoCreateRequest request)
         {
             // Assuming `request.FileBaoCao` already contains the file as byte[]
@@ -49,11 +34,19 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
                 TieuDe = request.TieuDe,
                 NoiDung = request.NoiDung,
                 NgayGioTao = request.NgayGioTao,
-                FileBaoCao = request.FileBaoCao,  // No need to read the file again
                 FileNameBaoCao = request.FileNameBaoCao,
                 IdDuAn = request.IdDuAn,
                 IdNhanVien_Leader = request.IdNhanVien_Leader
             };
+
+            if (request.FileBaoCao != null)
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    await request.FileBaoCao.CopyToAsync(memoryStream);
+                    baocao.FileBaoCao = memoryStream.ToArray();
+                }
+            }
 
             // Add the new BaoCao to the context
             _context.BaoCaos.Add(baocao);
@@ -132,6 +125,29 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
             };
         }
 
+        public async Task<List<BaoCaoViewModel>> GetById(int IdDuAn)
+        {
+            // Lấy báo cáo liên quan đến DuAn (IdDuAn) từ cơ sở dữ liệu
+            return await _context.BaoCaos
+                                 .Where(bc => bc.IdDuAn == IdDuAn)
+                                 .Select(bc => new BaoCaoViewModel
+                                 {
+                                     IdBaoCao = bc.IdBaoCao,
+                                     TieuDe = bc.TieuDe,
+                                     NoiDung = bc.NoiDung,
+                                     NgayGioTao = bc.NgayGioTao,
+                                     FileBaoCao = bc.FileBaoCao,
+
+                                     FileNameBaoCao = bc.FileNameBaoCao,
+                                     IdDuAn = bc.IdDuAn,
+                                     IdNhanVien_Leader = bc.IdNhanVien_Leader,
+                                     // Map thêm các trường cần thiết
+                                 })
+                                 .ToListAsync();
+        }
+
+
+
         public async Task<int> Update(BaoCaoUpdateRequest request)
         {
             var baocao = await _context.BaoCaos
@@ -145,17 +161,18 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
             baocao.TieuDe = request.TieuDe;
             baocao.NoiDung = request.NoiDung;
             baocao.NgayGioTao = request.NgayGioTao;
-            // No need for Convert.ToBase64String if FileBaoCao is byte[]
-            baocao.FileBaoCao = request.FileBaoCao;
+            //baocao.FileBaoCao = request.FileBaoCao;
             baocao.FileNameBaoCao = request.FileNameBaoCao;
 
             var result = await _context.SaveChangesAsync();
-            return result > 0 ? baocao.IdBaoCao : 0;
+            return result > 0 ? baocao.IdBaoCao : 0;                    
         }
 
         public Task<int> Update(GiaiDoanUpdateRequest request)
         {
             throw new NotImplementedException();
         }
+
+        
     }
 }

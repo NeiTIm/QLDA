@@ -39,7 +39,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 if (duAn == null)
                 {
                     return NotFound(new { Message = $"Không tìm thấy DuAn với Id {IdDuAn}" });
-            }
+                }
 
                 // Bước 2: Lấy danh sách BaoCao liên quan đến DuAn
                 var baoCaoList = await _baoCaoService.GetById(IdDuAn);

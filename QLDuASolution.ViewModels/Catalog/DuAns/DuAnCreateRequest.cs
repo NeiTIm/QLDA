@@ -17,7 +17,7 @@ namespace QLDuASolution.ViewModels.Catalog.DuAns
         public string TenCongNghe { get; set; }
         public string PhienBan { get; set; }
 
-        public IFormFile ThumbnailImage { get; set; }
+        //public IFormFile ThumbnailImage { get; set; }
 
     }
 }

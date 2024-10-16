@@ -1,0 +1,85 @@
+﻿/* Định dạng tiêu đề chính */
+h1 {
+    font-size: 2.5rem; /* Kích thước chữ lớn */
+    color: #343a40; /* Màu chữ tối */
+    text-align: center; /* Căn giữa */
+    margin-bottom: 20px; /* Khoảng cách phía dưới */
+}
+
+/* Định dạng tiêu đề phụ */
+h3 {
+    font-size: 1.75rem; /* Kích thước chữ vừa */
+    color: #dc3545; /* Màu chữ đỏ để nhấn mạnh */
+    text-align: center; /* Căn giữa */
+    margin-bottom: 20px; /* Khoảng cách phía dưới */
+}
+
+/* Định dạng tiêu đề cho thông tin dự án */
+h4 {
+    font-size: 1.5rem; /* Kích thước chữ nhỏ hơn */
+    color: #495057; /* Màu chữ sáng hơn */
+    margin-top: 20px; /* Khoảng cách phía trên */
+}
+
+/* Đường phân cách */
+hr {
+    border-top: 2px solid #343a40; /* Màu đường phân cách */
+    margin: 20px 0; /* Khoảng cách trên và dưới */
+}
+
+/* Định dạng cho danh sách thông tin dự án */
+.dl.row {
+    background-color: #f8f9fa; /* Nền sáng cho danh sách */
+    padding: 15px; /* Khoảng cách bên trong */
+    border-radius: 8px; /* Bo tròn các góc */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng nhẹ */
+}
+
+/* Định dạng cho các phần tử danh sách */
+dt {
+    font-weight: bold; /* Đậm chữ cho tiêu đề */
+    color: #6c757d; /* Màu chữ nhạt cho tiêu đề */
+}
+
+dd {
+    margin-bottom: 15px; /* Khoảng cách dưới mỗi phần tử */
+}
+
+/* Nút xóa */
+.btn-danger {
+    margin-right: 10px; /* Khoảng cách bên phải */
+    background-color: #dc3545; /* Màu nền đỏ */
+    border: none; /* Không viền */
+    padding: 10px 15px; /* Khoảng cách bên trong */
+    color: white; /* Màu chữ trắng */
+    border-radius: 5px; /* Bo tròn các góc */
+    font-size: 1rem; /* Kích thước chữ */
+    cursor: pointer; /* Con trỏ chuột khi hover */
+    transition: background-color 0.3s; /* Hiệu ứng chuyển màu */
+}
+
+    .btn-danger:hover {
+        background-color: #c82333; /* Màu nền khi hover */
+    }
+
+/* Liên kết quay lại */
+a {
+    color: #007bff; /* Màu chữ xanh */
+    text-decoration: none; /* Không gạch chân */
+    font-weight: bold; /* Đậm chữ */
+}
+
+    a:hover {
+        text-decoration: underline; /* Gạch chân khi hover */
+        color: #0056b3; /* Màu chữ khi hover */
+    }
+
+/* Định dạng tổng thể cho div chứa nội dung */
+div {
+    max-width: 600px; /* Giới hạn chiều rộng */
+    margin: 0 auto; /* Căn giữa */
+    padding: 20px; /* Khoảng cách bên trong */
+    background-color: #ffffff; /* Nền trắng */
+    border-radius: 8px; /* Bo tròn các góc */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng */
+}

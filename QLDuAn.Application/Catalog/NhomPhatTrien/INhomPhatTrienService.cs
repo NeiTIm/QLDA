@@ -15,7 +15,7 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
         Task<int> Update(NhomPhatTrienUpdateRequest request);
         Task<int> Delete(int IdNhomPhatTrien);
         Task<List<NhomPhatTrienViewModel>> GetAll();
-
+        Task<List<NhomPhatTrienViewModel>> GetByIdDuAn(int IdDuAn);
         Task<NhomPhatTrienViewModel> GetById(int IdNhomPhatTrien);
     }
 }

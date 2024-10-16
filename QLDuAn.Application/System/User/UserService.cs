@@ -74,7 +74,7 @@ namespace QLDuAnSolution.Application.System.User
                     HasEmployees = _context.NhanViens.Any(nv => nv.IdTaiKhoan == tk.IdTaiKhoan)
                 })
                 .ToListAsync();
-            
+
             // Chuyển đổi danh sách vào TaiKhoanViewModel
             var result = taiKhoans.Select(tk => new TaiKhoanViewModel
             {

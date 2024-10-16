@@ -1,0 +1,69 @@
+﻿@model QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel
+
+@{
+    ViewData["Title"] = "EditTK";
+    var IdTaiKhoan = ViewBag.IdTaiKhoan;
+}
+
+<h1>EditTK</h1>
+
+<h4>NhanVienViewModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="IdNhanVien" class="control-label"></label>
+                <input asp-for="IdNhanVien" class="form-control" />
+                <span asp-validation-for="IdNhanVien" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HoTenNV" class="control-label"></label>
+                <input asp-for="HoTenNV" class="form-control" />
+                <span asp-validation-for="HoTenNV" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgaySinh" class="control-label"></label>
+                <input asp-for="NgaySinh" class="form-control" />
+                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayGiaNhap" class="control-label"></label>
+                <input asp-for="NgayGiaNhap" class="form-control" />
+                <span asp-validation-for="NgayGiaNhap" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VaiTro" class="control-label"></label>
+                <input asp-for="VaiTro" class="form-control" />
+                <span asp-validation-for="VaiTro" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoNamKinhNghiem" class="control-label"></label>
+                <input asp-for="SoNamKinhNghiem" class="form-control" />
+                <span asp-validation-for="SoNamKinhNghiem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdNhomPhatTrien" class="control-label"></label>
+                <input asp-for="IdNhomPhatTrien" class="form-control" />
+                <span asp-validation-for="IdNhomPhatTrien" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="IdTaiKhoan" class="control-label">Id Tài Khoản</label>
+                <input type="text" class="form-control" id="IdTaiKhoan" name="IdTaiKhoan" value="@ViewBag.IdTaiKhoan" />
+                <span class="text-danger"></span>
+            </div>
+
+
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

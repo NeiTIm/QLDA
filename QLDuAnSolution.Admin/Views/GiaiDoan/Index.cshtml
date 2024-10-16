@@ -23,28 +23,28 @@
     <tbody>
         @foreach (var item in Model)
         {
-        <tr>
+            <tr>
                 <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
                 <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
                 <td>@Html.DisplayFor(modelItem => item.TenGiaiDoan)</td>
                 <td>@Html.DisplayFor(modelItem => item.Note)</td>
                 <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>
                 <td>@Html.DisplayFor(modelItem => item.NgayKetThuc)</td>
-            <td>
+                <td>
                     <a href="@Url.Action("Index", "CongViec", new { IdGiaiDoan = item.IdGiaiDoan })">Xem Công Việc</a>
 
                 </td>
                 <td>
                     @Html.ActionLink("Edit", "Edit", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
-            </td>
-            <td>
+                </td>
+                <td>
                     @Html.ActionLink("Delete", "Delete", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan })
-            </td>
+                </td>
                 <td>
                     @Html.ActionLink("Tạo Công Việc", "Create", "CongViec", new { id = item.IdGiaiDoan })
                 </td>
 
-        </tr>
-}
+            </tr>
+        }
     </tbody>
 </table>

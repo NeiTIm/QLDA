@@ -10,13 +10,13 @@ namespace QLDuAnSolution.Data.Entities
     {
         public int IdNhanVien { get; set; }
         public string HoTenNV { get; set; }
-        public DateOnly NgaySinh { get; set; }
-        public DateOnly NgayGiaNhap { get; set; }
+        public DateTime NgaySinh { get; set; }
+        public DateTime NgayGiaNhap { get; set; }
         public int VaiTro { get; set; }
         public int SoNamKinhNghiem { get; set; }
 
-        public int IdNhomPhatTrien { get; set; }
-        public int IdTaiKhoan { get; set; }
+        public int ?IdNhomPhatTrien { get; set; }
+        public int ?IdTaiKhoan { get; set; }
         public TaiKhoan TaiKhoan { get; set; }
         public NhomPhatTrien NhomPhatTrien { get;  set; }
 

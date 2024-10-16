@@ -66,6 +66,21 @@
                                 <a class="dropdown-item" href="@Url.Action("Edit", "DuAn", new { IdDuAn = item.IdDuAn })">Sửa</a>
                                 <a class="dropdown-item" href="@Url.Action("Delete", "DuAn", new { IdDuAn = item.IdDuAn })" onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">Xóa</a>
                             </div>
+                                        <td>
+                        <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdDuAn" onclick="redirectWithId(this);">
+                            Xem Báo cáo
+                        </a>
+                    </td>
+
+                    <script type="text/javascript">
+                        function redirectWithId(element) {
+                            var idDuAn = element.getAttribute('data-id');
+
+                            // Điều hướng tới trang đích kèm theo idDuAn
+                            window.location.href = "/BaoCaoo/Index?idDuAn=" + idDuAn;
+                        }
+                    </script>
+
                         </div>
                     </div>
                 </td>

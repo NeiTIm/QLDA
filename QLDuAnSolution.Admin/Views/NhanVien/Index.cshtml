@@ -1,0 +1,77 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoTenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VaiTro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoNamKinhNghiem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTaiKhoan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhanVien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoTenNV)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VaiTro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoNamKinhNghiem)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdTaiKhoan)
+            </td>
+            <td>
+                <td>
+                        @Html.ActionLink("UpdateIdTK", "UpdateIdTK", new { idTaiKhoan = item.IdTaiKhoan, idNhanVien = item.IdNhanVien }) |
+                        @Html.ActionLink("Details", "Details", new { idNhanVien = item.IdNhanVien }) |
+                    @* <a href="@Url.Action("Details", "NhanVien", new { idNhanVien = item.IdNhanVien })">Xem chi tiết</a>| *@
+                        @Html.ActionLink("cập nhật thông tin nhân viên", "Edit_NhanVien", new { id = item.IdNhanVien }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.IdNhanVien })|
+                  @*       @Html.ActionLink("Xóa", "Delete", new { idTaiKhoan = item.IdTaiKhoan, idNhanVien = item.IdNhanVien }) | *@
+                    <!-- Điều chỉnh button Xóa -->
+                    <a asp-controller="NhanVien" asp-action="Delete" asp-route-idNhanVien="@item.IdNhanVien" asp-route-idTaiKhoan="@item.IdTaiKhoan" class="btn btn-danger btn-sm">
+                        Xóa
+                    </a>
+
+
+                </td>
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
