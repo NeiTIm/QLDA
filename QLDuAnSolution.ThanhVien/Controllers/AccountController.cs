@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using QLDuAnSolution.Data.EF;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.System.User; // Đảm bảo sử dụng lớp LoginRequest từ đây
 using System.Net.Http;
@@ -10,6 +12,8 @@ namespace QLDuAnSolution.ThanhVien.Controllers
 {
     public class AccountController : Controller
     {
+        private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
+       
         private readonly HttpClient _httpClient;
 
         private readonly QLDuAnDBContext _context; // DbContext để truy cập dữ liệu
@@ -53,14 +57,15 @@ namespace QLDuAnSolution.ThanhVien.Controllers
             }
             else if (user.PhanQuyen == 2) // Trưởng nhóm
             {
-                return RedirectToAction("Index", "TeamLeader"); // Trang trưởng nhóm
+                return RedirectToAction("Profile", "Account"); // Trang trưởng nhóm
             }
             else if (user.PhanQuyen == 3) // Nhân viên
             {
-                return RedirectToAction("Profile", "Account"); // Trang nhân viên
+                return RedirectToAction("Index", "DuAnThanhVien"); // Trang nhân viên
             }
             return View(request);
         }
+        
 
         public async Task<IActionResult> Profile()
         {
