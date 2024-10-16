@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using QLDuAnSolution.Application.Catalog.BaoCao;
-using QLDuAnSolution.Application.Catalog.BaoCaoTienDo;
+
 using QLDuAnSolution.Application.Catalog.ChiPhi;
 using QLDuAnSolution.Application.Catalog.CongViec;
 using QLDuAnSolution.Application.Catalog.DuAns;
@@ -39,7 +39,7 @@ builder.Services.AddScoped<INhanVienService, NhanVienService>();
 builder.Services.AddScoped<IBaoCaoService, BaoCaoService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IPhanCongCongViecService, PhanCongCongViecService>();
-builder.Services.AddScoped<IBaoCaoTienDoService, BaoCaoTienDoService>();
+
 
 
 

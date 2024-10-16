@@ -327,6 +327,41 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 IdTaiKhoan = nhanVien.IdTaiKhoan
             };
         }
+
+        public async Task<List<NhanVienViewModel>> GetIdNVChungNhomChuaCoCongViec(int IdNhanVienLeader, int IdCongViec)
+        {
+            // Lấy thông tin nhóm phát triển của nhân viên leader
+            var nhanVienLeader = await _context.NhanViens
+                                       .FirstOrDefaultAsync(nv => nv.IdNhanVien == IdNhanVienLeader);
+
+            if (nhanVienLeader == null || nhanVienLeader.IdNhomPhatTrien == null)
+            {
+                // Trả về danh sách rỗng nếu không tìm thấy leader hoặc leader không thuộc nhóm nào
+                return new List<NhanVienViewModel>();
+            }
+
+            // Lấy danh sách các nhân viên cùng nhóm với leader, nhưng chưa được phân công vào công việc cụ thể
+            var nhanViens = await _context.NhanViens
+       .Where(nv => nv.IdNhomPhatTrien == nhanVienLeader.IdNhomPhatTrien &&
+                    !_context.PhanCongCongViecs.Any(cv => cv.IdNV_ThanhVien == nv.IdNhanVien && cv.CongViecId == IdCongViec))
+       .ToListAsync();
+
+            // Trả về danh sách các nhân viên thỏa mãn điều kiện dưới dạng view model
+            return nhanViens.Select(nv => new NhanVienViewModel
+            {
+                IdNhanVien = nv.IdNhanVien,
+                HoTenNV = nv.HoTenNV ,  // Nếu NULL thì trả về "Unknown"
+                NgaySinh = nv.NgaySinh,             // Nullable DateTime
+                NgayGiaNhap = nv.NgayGiaNhap,       // Nullable DateTime
+                SoNamKinhNghiem = nv.SoNamKinhNghiem,  // Không xử lý nếu NULL vì không thấy có nullable
+                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0,  // Nếu NULL thì trả về 0
+                IdTaiKhoan = nv.IdTaiKhoan ?? 0,   // Nếu NULL thì trả về 0
+                VaiTro = nv.VaiTro   // Nếu NULL thì trả về "No Role"
+            }).ToList();
+        }
+
+
+
     }
 
 }

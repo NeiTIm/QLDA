@@ -320,7 +320,7 @@ namespace QLDuAnSolution.Admin.Controllers
 
             if (response.IsSuccessStatusCode)
             {
-                return RedirectToAction("Index", "TaiKhoan");
+                return RedirectToAction("Index", "NhomPhatTrien");
             }
 
             TempData["ErrorMessage"] = "Unable to update TaiKhoan.";

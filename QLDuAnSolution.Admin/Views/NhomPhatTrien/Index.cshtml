@@ -2,12 +2,11 @@
 
 @{
     ViewData["Title"] = "Index";
-    var IdNhomPhatTrien = ViewBag.IdNhomPhatTrien; // Lấy IdNhomPhatTrien từ ViewBag
 }
 
 <h1>Index</h1>
 
-<table class="table">
+<table class="table table-hover table-bordered">
     <thead>
         <tr>
             <th>
@@ -25,7 +24,9 @@
     <tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            var rowClass = item.HasMembers ? "table-success" : ""; // Đổi màu nếu có nhân viên
+
+            <tr class="@rowClass">
                 <td>
                     @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
                 </td>

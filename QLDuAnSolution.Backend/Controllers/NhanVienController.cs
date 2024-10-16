@@ -150,6 +150,22 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+        [HttpGet("{IdCongViec}/congviec/{IdLeader}/nhanvien")]
+        public async Task<ActionResult<List<NhanVienViewModel>>> GetIdNVChungNhomChuaCoCongViec(int IdCongViec, int IdLeader)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetIdNVChungNhomChuaCoCongViec(IdLeader, IdCongViec);
+                if (nhanvien == null || nhanvien.Count == 0)
+                    return NotFound($"Cannot find any NhanVien in the same group as leader with Id {IdLeader} who hasn't been assigned to job {IdCongViec}");
+
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
 
 
         [HttpPost]
