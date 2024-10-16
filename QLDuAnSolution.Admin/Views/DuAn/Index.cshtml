@@ -43,6 +43,7 @@
                             </button>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="@Url.Action("Create", "DuAn")">Tạo Dự Án Mới</a>
+                                <a class="dropdown-item" href="@Url.Action("Create", "ChiPhi", new { id = item.IdDuAn })">Tạo Chi Phí</a>
                                 <a class="dropdown-item" href="@Url.Action("Create", "GiaiDoan", new { id = item.IdDuAn })">Tạo Giai Đoạn</a>
                                 <a class="dropdown-item" href="@Url.Action("Create", "NhomPhatTrien", new { id = item.IdDuAn })">Tạo Nhóm</a>
                             </div>
@@ -53,6 +54,7 @@
                                 Xem
                             </button>
                             <div class="dropdown-menu">
+                                <a class="dropdown-item"  href="@Url.Action("Index", "ChiPhi", new { IdDuAn = item.IdDuAn })">Xem Chi Phi</a>
                                 <a class="dropdown-item" href="@Url.Action("Index", "GiaiDoan", new { IdDuAn = item.IdDuAn })">Xem Giai Đoạn</a>
                                 <a class="dropdown-item" href="@Url.Action("Index", "NhomPhatTrien", new { IdDuAn = item.IdDuAn })">Xem Nhóm</a>
                             </div>
@@ -70,16 +72,20 @@
                         <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdDuAn" onclick="redirectWithId(this);">
                             Xem Báo cáo
                         </a>
+                       
                     </td>
 
-                    <script type="text/javascript">
-                        function redirectWithId(element) {
-                            var idDuAn = element.getAttribute('data-id');
+                <script type="text/javascript">
+                    $(document).ready(function () {
+                        $('.dropdown-toggle').dropdown();
+                    });
 
-                            // Điều hướng tới trang đích kèm theo idDuAn
-                            window.location.href = "/BaoCaoo/Index?idDuAn=" + idDuAn;
-                        }
-                    </script>
+                    function redirectWithId(element) {
+                        var idDuAn = element.getAttribute('data-id');
+                        window.location.href = "/BaoCaoo/Index?idDuAn=" + idDuAn;
+                    }
+                </script>
+
 
                         </div>
                     </div>

@@ -16,6 +16,6 @@ namespace QLDuAnSolution.Application.Catalog.ChiPhi
         Task<List<ChiPhiViewModel>> GetAll();
 
         Task<ChiPhiViewModel> GetById(int IdChiPhi);
+        Task<List<ChiPhiViewModel>> GetByIdDuAn(int IdDuAn);
     }
-    }
-
+}

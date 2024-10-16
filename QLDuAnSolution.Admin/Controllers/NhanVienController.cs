@@ -219,69 +219,7 @@ namespace QLDuAnSolution.Admin.Controllers
 
 
 
-        [HttpGet]
-        public async Task<IActionResult> EditNhom(int IdNhanVien, int IdNhomPhatTrien)
-        {
-            // Tạo một đối tượng ViewModel rỗng
-            NhanVienViewModel nhanVienViewModel = new NhanVienViewModel();
-         
-            try
-            {
-                // Gửi yêu cầu GET tới API để lấy thông tin nhân viên
-                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{IdNhanVien}/nhanviens");
-
-                // Kiểm tra nếu API trả về thành công
-                if (httpResponse.IsSuccessStatusCode)
-                {
-                    // Đọc dữ liệu từ phản hồi API
-                    string data = await httpResponse.Content.ReadAsStringAsync();
-
-                    // Deserialize chuỗi JSON thành đối tượng NhanVienViewModel
-                    nhanVienViewModel = JsonConvert.DeserializeObject<NhanVienViewModel>(data);
-                }
-                else
-                {
-                    // Nếu API trả về lỗi, gán thông báo lỗi vào ViewBag
-                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
-                }
-            }
-            catch (Exception ex)
-            {
-                // Nếu có ngoại lệ khi gọi API, gán thông báo lỗi vào ViewBag
-                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
-            }
-
-          
-            ViewBag.IdNhomPhatTrien = IdNhomPhatTrien;
-            // Truyền NhanVienViewModel vào View
-            return View(nhanVienViewModel);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> EditNhom(NhanVienViewModel model)
-        {
-
-            if (!ModelState.IsValid)
-            {
-                TempData["ErrorMessage"] = "Model data is invalid";
-                return View(model);
-            }
-
-            // Chuyển đổi model thành JSON
-            var json = JsonConvert.SerializeObject(model);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            // Gọi API để cập nhật tài khoản với ID của tài khoản
-            HttpResponseMessage response = await _httpClient.PutAsync($"/api/NhanVien/nhanviens/{model.IdNhanVien}", content);
-
-            if (response.IsSuccessStatusCode)
-            {
-                return RedirectToAction("Index", "TaiKhoan");
-            }
-
-            TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
-            return View(model);
-        }
+      
 
         //[HttpGet]
         //public  IActionResult Edit_NhanVien(int idNhanVien)

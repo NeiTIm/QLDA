@@ -11,5 +11,6 @@ namespace QLDuASolution.ViewModels.Catalog.NhomPhatTrien
         public int IdNhomPhatTrien { get; set; }
         public string TenNhom { get; set; }
         public int IdDuAn { get; set; }
+        public bool HasMembers { get; set; }
     }
 }

@@ -113,6 +113,7 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
                 IdNhomPhatTrien = g.IdNhomPhatTrien,
                 IdDuAn = g.IdDuAn,
                 TenNhom = g.TenNhom,
+                HasMembers = _context.NhanViens.Any(nv => nv.IdNhomPhatTrien == g.IdNhomPhatTrien) // Kiểm tra nếu có nhân viên liên kết
             }).ToList();
 
             return giaiDoansViewModel;

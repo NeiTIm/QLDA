@@ -1,31 +1,32 @@
-﻿    @model IEnumerable<QLDuASolution.ViewModels.Catalog.NhomPhatTrien.NhomPhatTrienViewModel>
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhomPhatTrien.NhomPhatTrienViewModel>
 
-    @{
-        ViewData["Title"] = "Index";
-       
-    var IdNhomPhatTrien = ViewBag.IdNhomPhatTrien;
-    }
+@{
+    ViewData["Title"] = "Index";
+}
 
-    <h1>Index</h1>
+<h1>Index</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.TenNhom)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.IdDuAn)
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-    @foreach (var item in Model) {
-            <tr>
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenNhom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdDuAn)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var rowClass = item.HasMembers ? "table-success" : ""; // Đổi màu nếu có nhân viên
+
+            <tr class="@rowClass">
                 <td>
                     @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
                 </td>
@@ -36,12 +37,9 @@
                     @Html.DisplayFor(modelItem => item.IdDuAn)
                 </td>
                 <td>
-
-
-                    <a asp-action="IndexNhanVienChuaCoNhom" asp-route-IdNhom="@item.IdNhomPhatTrien" class="btn btn-secondary btn-sm mx-1" title="Xem nhân viên liên kết">Xem nhân viên</a>
-
+                    <a asp-action="IndexNhanVienChuaCoNhom" asp-route-IdNhomPhatTrien="@item.IdNhomPhatTrien" class="btn btn-secondary btn-sm mx-1" title="Xem nhân viên liên kết">Xem nhân viên</a>
                 </td>
             </tr>
-    }
-        </tbody>
-    </table>
+        }
+    </tbody>
+</table>

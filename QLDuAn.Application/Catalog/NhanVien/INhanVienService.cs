@@ -1,4 +1,5 @@
-﻿using QLDuASolution.ViewModels.Catalog.DuAns;
+﻿using QLDuASolution.ViewModels.Catalog.CongViecs;
+using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
@@ -31,7 +32,10 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
 
         Task<NhanVienViewModel> GetByNhanVienCoTaiKhoan(int idTaiKhoan);
 
-
         Task<NhanVienViewModel> GetByIdNhom(int IdNhanVien, int IdNhom);
+
+        Task<List<NhanVienViewModel>> GetIdNVChungNhomChuaCoCongViec(int IdNhanVienLeader, int IdCongViec);
+
+        Task<List<CongViecViewModel>> GetIdCongViecCuaNV(int IdNhanVien, int IdGiaiDoan);
     }
 }

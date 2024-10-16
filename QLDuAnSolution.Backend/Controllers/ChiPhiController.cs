@@ -44,26 +44,69 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
+        [HttpGet("{IdDuAn}/chiphi")]
+        public async Task<ActionResult<List<ChiPhiViewModel>>> GetByIdDuAn(int IdDuAn)
+        {
+            try
+            {
+                // Call the service to get the list of ChiPhi by project ID (IdDuAn)
+                var chiPhis = await _chiPhiService.GetByIdDuAn(IdDuAn);
+
+                // Check if the result is null or empty
+                if (chiPhis == null || !chiPhis.Any())
+                    return NotFound($"Cannot find ChiPhi(s) for DuAn with Id {IdDuAn}");
+
+                // Return the list of ChiPhi
+                return Ok(chiPhis);
+            }
+            catch (Exception ex)
+            {
+                // In case of an error, return a 500 status code and the error message
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+
         [HttpPost("{IdDuAn}/chiphis")]
-        public async Task<ActionResult> Create([FromForm] ChiPhiCreateRequest request)
+        public async Task<ActionResult> Create([FromBody] ChiPhiCreateRequest request)
         {
             try
             {
                 if (!ModelState.IsValid)
+                {
+                    // Log or inspect the ModelState for debugging purposes
                     return BadRequest(ModelState);
+                }
 
+                // Make sure that the IdDuAn is correctly set in the request
+                if (request.IdDuAn == 0)
+                {
+                    return BadRequest("Invalid project Id (IdDuAn).");
+                }
+
+
+                // Create the ChiPhi in the service layer
                 var IdChiPhi = await _chiPhiService.Create(request);
-                if (IdChiPhi == 0)
-                    return BadRequest("Creation failed.");
 
+                if (IdChiPhi == 0)
+                {
+                    // Something went wrong during creation
+                    return BadRequest("Chi phí creation failed. Check service layer for issues.");
+                }
+
+                // Retrieve the newly created ChiPhi
                 var chiphi = await _chiPhiService.GetById(IdChiPhi);
+
+                // Return the created ChiPhi with a status 201 Created response
                 return CreatedAtAction(nameof(GetById), new { IdChiPhi = IdChiPhi }, chiphi);
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, $"Error creating DuAn: {ex.Message}");
+                // Provide a more detailed error message
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error creating ChiPhi: {ex.Message}");
             }
         }
+
 
         [HttpPut("{IdDuAn}/chiphis/{IdChiPhi}")]
         public async Task<ActionResult> Update([FromBody] ChiPhiUpdateRequest request)

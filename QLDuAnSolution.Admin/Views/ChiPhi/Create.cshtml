@@ -1,0 +1,27 @@
+﻿@model QLDuASolution.ViewModels.Catalog.ChiPhis.ChiPhiCreateRequest
+
+@{
+    ViewData["Title"] = "Create Chi Phí";
+    var idDuAn = ViewBag.IdDuAn;
+}
+
+<h1>Create Chi Phí</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label for="SoTienDuAn">Số Tiền Dự Án</label>
+        <input type="number" class="form-control" id="SoTienDuAn" name="SoTienDuAn" required />
+    </div>
+    <div class="form-group">
+        <label for="NgayGioCapNhat">Ngày Giờ Cập Nhật</label>
+        <input type="date" class="form-control" id="NgayGioCapNhat" name="NgayGioCapNhat" required />
+    </div>
+    <div class="form-group">
+        <label for="MaDuAn">Mã Dự Án</label>
+        <input type="text" class="form-control" id="MaDuAn" name="MaDuAn" value="@ViewBag.IdDuAn" readonly />
+    </div>
+
+    <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
+
+    <button type="submit" class="btn btn-primary">Tạo Chi Phí</button>
+</form>

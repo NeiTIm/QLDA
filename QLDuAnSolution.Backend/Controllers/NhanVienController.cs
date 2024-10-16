@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
@@ -143,6 +144,38 @@ namespace QLDuAnSolution.Backend.Controllers
                 var nhanvien = await _nhanVienService.GetAllNhanVienNhom(IdNhom);
                 if (nhanvien == null)
                     return NotFound($"Cannot find NhanVien with Id {IdNhom}");
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+        [HttpGet("{IdCongViec}/congviec/{IdLeader}/nhanvien")]
+        public async Task<ActionResult<List<NhanVienViewModel>>> GetIdNVChungNhomChuaCoCongViec(int IdCongViec, int IdLeader)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetIdNVChungNhomChuaCoCongViec(IdLeader, IdCongViec);
+                if (nhanvien == null || nhanvien.Count == 0)
+                    return NotFound($"Cannot find any NhanVien in the same group as leader with Id {IdLeader} who hasn't been assigned to job {IdCongViec}");
+
+                return Ok(nhanvien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+        [HttpGet("{IdNhanVien}/giaidoan/{IdGiaiDoan}/congviec")]
+        public async Task<ActionResult<List<CongViecViewModel>>> GetIdCongViecCuaNV(int IdNhanVien, int IdGiaiDoan)
+        {
+            try
+            {
+                var nhanvien = await _nhanVienService.GetIdCongViecCuaNV(IdNhanVien, IdGiaiDoan);
+                if (nhanvien == null || nhanvien.Count == 0)
+                    return NotFound($"Cannot find any NhanVien in the same group as leader with Id {IdNhanVien} who hasn't been assigned to job {IdNhanVien}");
+
                 return Ok(nhanvien);
             }
             catch (Exception ex)
