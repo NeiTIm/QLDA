@@ -13,5 +13,7 @@ namespace QLDuASolution.ViewModels.Catalog.PhanCongCongViec
         public DateTime NgayPhanCong { get; set; }
 
         public int CongViecId { get; set; }
+        public string TenNV_Leader { get; set; }
+        public string TenNV_ThanhVien { get; set; }
     }
 }

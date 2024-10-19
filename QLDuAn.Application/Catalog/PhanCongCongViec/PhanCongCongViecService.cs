@@ -70,7 +70,7 @@ namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
             throw new NotImplementedException();
         }
 
-        public async Task<PhanCongCongViecViewModel> GetByIdPhanCongCongViec(int IdCongViec)
+        public async Task<List<PhanCongCongViecViewModel>> GetByIdPhanCongCongViec(int IdCongViec)
         {
             // Truy vấn công việc dựa trên IdCongViec
             var congviec = await _context.CongViecs
@@ -81,17 +81,36 @@ namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
             // Kiểm tra nếu không tìm thấy công việc
             if (congviec == null) return null;
 
-            // Lấy thông tin phân công đầu tiên (nếu có nhiều phân công, bạn có thể điều chỉnh logic này)
-            var phanCong = congviec.phanCongViec.FirstOrDefault();
+            // Tạo danh sách để chứa kết quả trả về
+            var listPhanCongViewModel = new List<PhanCongCongViecViewModel>();
 
-            // Chuyển đổi đối tượng công việc sang PhanCongCongViecViewModel
-            return new PhanCongCongViecViewModel
+            // Duyệt qua tất cả các phân công liên quan đến công việc này
+            foreach (var phanCong in congviec.phanCongViec)
             {
-                CongViecId = congviec.IdCongViec,
-                IdNV_Leader = phanCong.IdNV_Leader, // Kiểm tra null trước khi truy cập
-                IdNV_ThanhVien = phanCong.IdNV_ThanhVien, // Kiểm tra null trước khi truy cập
-                NgayPhanCong = phanCong.NgayPhanCong // Kiểm tra null trước khi truy cập
-            };
+                // Truy vấn tên của Leader
+                var tenNV_Leader = phanCong.IdNV_Leader != null
+                    ? (await _context.NhanViens.FindAsync(phanCong.IdNV_Leader))?.HoTenNV
+                    : null;
+
+                // Truy vấn tên của Thành viên
+                var tenNV_ThanhVien = phanCong.IdNV_ThanhVien != null
+                    ? (await _context.NhanViens.FindAsync(phanCong.IdNV_ThanhVien))?.HoTenNV
+                    : null;
+
+                // Chuyển đổi từng phân công sang PhanCongCongViecViewModel và thêm vào danh sách
+                listPhanCongViewModel.Add(new PhanCongCongViecViewModel
+                {
+                    CongViecId = congviec.IdCongViec,
+                    IdNV_Leader = phanCong.IdNV_Leader,
+                    IdNV_ThanhVien = phanCong.IdNV_ThanhVien,
+                    NgayPhanCong = phanCong.NgayPhanCong,
+                    TenNV_Leader = tenNV_Leader,
+                    TenNV_ThanhVien = tenNV_ThanhVien
+                });
+            }
+
+            // Trả về danh sách kết quả
+            return listPhanCongViewModel;
         }
 
 
