@@ -7,10 +7,25 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\QLDuAn.Data\QLDuAnSolution.Data.csproj" />
     <ProjectReference Include="..\QLDuAnSolution.Backend\QLDuAnSolution.Backend.csproj" />
     <ProjectReference Include="..\QLDuAnSolution.Utilities\QLDuAnSolution.Utilities.csproj" />
     <ProjectReference Include="..\QLDuASolution.ViewModels\QLDuASolution.ViewModels.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\css\site.css">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="wwwroot\css\styles.css">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

@@ -15,9 +15,9 @@ namespace QLDuAnSolution.Data.Configurations
         {
             builder.ToTable("BaoCaoTienDo");
 
-            builder.HasKey(x => x.Id);
+            builder.HasKey(x => x.IdBaoCaoTienDo);
 
-            builder.Property(x => x.Id)
+            builder.Property(x => x.IdBaoCaoTienDo)
                 .HasColumnType("INT")
                 .ValueGeneratedOnAdd();
 

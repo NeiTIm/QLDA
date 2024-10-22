@@ -1,28 +1,33 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
+using QLDuAnSolution.Application.Catalog.NhanVien;
 using QLDuAnSolution.Data.EF;
+using QLDuAnSolution.Data.Entities;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.System.User; // Đảm bảo sử dụng lớp LoginRequest từ đây
 using System.Net.Http;
 using System.Threading.Tasks;
 
-namespace QLDuAnSolution.ThanhVien.Controllers
+namespace QLDuAnSolution.WebApp.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
-       
         private readonly HttpClient _httpClient;
 
         private readonly QLDuAnDBContext _context; // DbContext để truy cập dữ liệu
+        private readonly INhanVienService _nhanVienService;
 
-        public AccountController(QLDuAnDBContext context, HttpClient httpClient)
+        public AccountController(QLDuAnDBContext context, HttpClient httpClient, INhanVienService nhanVienService)
         {
             _context = context;
             _httpClient = httpClient;
+            _nhanVienService = nhanVienService;
         }
+
+
+ 
 
         public IActionResult Login()
         {
@@ -53,19 +58,18 @@ namespace QLDuAnSolution.ThanhVien.Controllers
             // Chuyển hướng dựa trên quyền người dùng
             if (user.PhanQuyen == 1) // Admin
             {
-                return RedirectToAction("Index", "Home"); // Trang admin
+                return Redirect("https://localhost:7257"); // URL của trang admin bên ngoài // Trang admin
             }
             else if (user.PhanQuyen == 2) // Trưởng nhóm
             {
-                return RedirectToAction("Profile", "Account"); // Trang trưởng nhóm
+                return RedirectToAction("Index", "Project"); // Trang trưởng nhóm
             }
             else if (user.PhanQuyen == 3) // Nhân viên
             {
-                return RedirectToAction("Index", "DuAnThanhVien"); // Trang nhân viên
+                return Redirect("https://localhost:7070"); // Trang nhân viên 
             }
             return View(request);
         }
-        
 
         public async Task<IActionResult> Profile()
         {
@@ -85,7 +89,7 @@ namespace QLDuAnSolution.ThanhVien.Controllers
             }
 
             // Gọi API để lấy thông tin nhân viên dựa trên IdNhanVien
-            var response = await _httpClient.GetAsync($"https://localhost:7186/api/NhanVien/{IdTaiKhoan}/nhanviens/{nhanVien.IdNhanVien}");
+            var response = await _httpClient.GetAsync($"https://localhost:7186/api/NhanVien/{IdTaiKhoan}/nhanvien/{nhanVien.IdNhanVien}");
 
             if (!response.IsSuccessStatusCode)
             {
@@ -105,9 +109,65 @@ namespace QLDuAnSolution.ThanhVien.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> UpdateProfile(int IdNhanVien)
+        {
+            var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdNhanVien == IdNhanVien);
+
+            if (nhanVien == null)
+            {
+                return StatusCode(StatusCodes.Status404NotFound, "Không tìm thấy nhân viên.");
+            }
+
+            var nhanVienUpdateRequest = new NhanVienUpdateRequest
+            {
+                IdNhanVien = nhanVien.IdNhanVien,
+                HoTenNV = nhanVien.HoTenNV,
+                NgaySinh = nhanVien.NgaySinh,
+                NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro = nhanVien.VaiTro,
+                SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
+                IdNhomPhatTrien = nhanVien.IdNhomPhatTrien ??0
+            };
+
+            return View(nhanVienUpdateRequest);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateProfile(NhanVienUpdateRequest model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdNhanVien == model.IdNhanVien);
+
+            if (nhanVien == null)
+            {
+                return StatusCode(StatusCodes.Status404NotFound, "Không tìm thấy nhân viên.");
+            }
+
+            // Cập nhật thông tin nhân viên
+            nhanVien.HoTenNV = model.HoTenNV;
+            nhanVien.NgaySinh = model.NgaySinh;
+            nhanVien.NgayGiaNhap = model.NgayGiaNhap;
+            nhanVien.VaiTro = model.VaiTro;
+            nhanVien.SoNamKinhNghiem = model.SoNamKinhNghiem;
+            nhanVien.IdNhomPhatTrien = model.IdNhomPhatTrien;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Profile");
+        }
+
+
         public IActionResult Logout()
         {
-            return RedirectToAction("Index", "Page");
+            // Xóa toàn bộ dữ liệu phiên (session) để đăng xuất người dùng
+            HttpContext.Session.Clear();
+
+            return RedirectToAction("Login", "Account");
         }
     }
 }

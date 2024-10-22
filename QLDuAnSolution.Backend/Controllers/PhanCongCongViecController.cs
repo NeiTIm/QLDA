@@ -25,7 +25,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 var congviec = await _phanCongCongViecService.GetByIdPhanCongCongViec(IdCongViec);
 
                 // Kiểm tra nếu không có phân công công việc nào
-                if (congviec == null || congviec.Count == 0)
+                if (congviec == null)
                     return NotFound($"Cannot find any PhanCong for CongViec with Id {IdCongViec}");
 
                 return Ok(congviec); // Trả về danh sách phân công công việc

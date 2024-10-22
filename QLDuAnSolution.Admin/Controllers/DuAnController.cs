@@ -94,80 +94,52 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
             }
 
 
-            [HttpGet]
-            public async Task<IActionResult> Edit(int IdDuAn)
+        [HttpGet]
+        public async Task<IActionResult> Edit(int IdDuAn)
+        {
+            DuAnUpdateRequest duan = null;
+
+            // Gọi API để lấy thông tin tài khoản theo ID
+            HttpResponseMessage response = await _httpClient.GetAsync($"/api/DuAn/duans/{IdDuAn}");
+            if (response.IsSuccessStatusCode)
             {
-                DuAnUpdateRequest giaidoan = new DuAnUpdateRequest();
-
-                try
-                {
-                    // Gọi API lấy dữ liệu giai đoạn
-                    HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/DuAn/duans/{IdDuAn}");
-
-
-                    if (httpResponse.IsSuccessStatusCode)
-                    {
-                        string data = await httpResponse.Content.ReadAsStringAsync();
-
-                        // Kiểm tra xem dữ liệu có rỗng không
-                        if (string.IsNullOrEmpty(data))
-                        {
-                            ViewBag.ErrorMessage = "Không có giai đoạn cho dự án này.";
-                        }
-                        else
-                        {
-                            giaidoan = JsonConvert.DeserializeObject<DuAnUpdateRequest>(data);
-                        }
-                    }
-                    else
-                    {
-                        ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
-                }
-
-                return View(giaidoan);
+                string data = await response.Content.ReadAsStringAsync();
+                duan = JsonConvert.DeserializeObject<DuAnUpdateRequest>(data);
             }
+
+            if (duan == null)
+            {
+                TempData["ErrorMessage"] = "TaiKhoan not found.";
+                return RedirectToAction("Index"); // Chuyển hướng về trang danh sách nếu không tìm thấy tài khoản
+            }
+
+            return View(duan); // Trả về view với thông tin tài khoản để chỉnh sửa
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> Edit(DuAnUpdateRequest model)
         {
-            try
+            if (!ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    var idDuAn = model.IdDuAn;
-
-                    var jsonContent = JsonConvert.SerializeObject(model);
-                    var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-                    HttpResponseMessage httpResponse = await _httpClient.PutAsync(
-                        _httpClient.BaseAddress + $"/DuAn/{idDuAn}/duans", content);
-
-                    if (httpResponse.IsSuccessStatusCode)
-                    {
-                        TempData["successMessage"] = "Giai đoạn đã được cập nhật thành công.";
-                        return RedirectToAction("Index", "DuAn");
-                    }
-                    else
-                    {
-                        string errorResponse = await httpResponse.Content.ReadAsStringAsync();
-                        TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode + " - " + errorResponse;
-                    }
-                }
-                else
-                {
-                    TempData["errorMessage"] = "Dữ liệu không hợp lệ.";
-                }
-            }
-            catch (Exception ex)
-            {
-                TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
+                TempData["ErrorMessage"] = "Model data is invalid";
+                return View(model);
             }
 
+            // Chuyển đổi model thành JSON
+            var json = JsonConvert.SerializeObject(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            // Gọi API để cập nhật tài khoản với ID của tài khoản
+            HttpResponseMessage response = await _httpClient.PutAsync($"/api/DuAn/{model.IdDuAn}/duans", content);
+
+
+            if (response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index");
+            }
+
+            TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
             return View(model);
         }
 

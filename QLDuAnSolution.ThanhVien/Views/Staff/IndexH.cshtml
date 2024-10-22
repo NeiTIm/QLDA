@@ -1,0 +1,84 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý Nhân viên";
+    var idNhomPhatTrien = ViewBag.IdNhomPhatTrien;
+}
+
+<link href="~/css/duan.css" rel="stylesheet" />
+
+<h1 class="text-center">Quản lý thành viên</h1>
+
+<div class="mb-3">
+    <button type="button" class="btn btn-secondary" onclick="window.history.back();">Quay lại</button>
+</div>
+
+<p>Số lượng báo cáo: <strong>@ViewBag.ReportCount</strong></p>
+
+<table class="table table-hover table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Mã nhân viên</th>
+            <th>Họ và tên</th>
+            <th>Ngày sinh</th>
+            <th>Ngày gia nhập</th>
+            <th>Vai trò</th>
+            <th>Số năm kinh nghiệm</th>
+            <th>Báo cáo tiến độ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-center">Không có nhân viên nào được tìm thấy.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                if (item.IdNhomPhatTrien == @idNhomPhatTrien)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.IdNhanVien)</td>
+                        <td>@Html.DisplayFor(modelItem => item.HoTenNV)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NgaySinh)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NgayGiaNhap)</td>
+                        <td>
+                            @* @Html.DisplayFor(modelItem => item.VaiTro) *@
+                            @if (item.VaiTro == 1)
+                            {
+                                <span>Admin</span>
+                            }
+                            @if (item.VaiTro == 2)
+                            {
+                                <span>Team Leader</span>
+                            }
+                            @if (item.VaiTro == 3)
+                            {
+                                <span>Staff</span>
+                            }
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.SoNamKinhNghiem)</td>
+                        <td>
+                            @* @Html.ActionLink("Xem", "Index", "BaoCaoTienDo", new { idNhanVien = item.IdNhanVien }, new { @class = "btn btn-primary" }) *@
+                            <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdNhanVien" onclick="moveToBaoCaoTienDo(this);">
+                                Xem
+                            </a>
+                        </td>
+                        <script type="text/javascript">
+                            function moveToBaoCaoTienDo(element) {
+                                var idNhanVien = element.getAttribute('data-id');
+
+                                // Điều hướng tới trang đích kèm theo idDuAn
+                                window.location.href = "/Progress/Index?idNhanVien=" + idNhanVien
+                            }
+                        </script>
+
+                    </tr>
+                }
+            }
+        }
+    </tbody>
+</table>

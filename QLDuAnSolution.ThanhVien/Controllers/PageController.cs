@@ -1,14 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
-using QLDuAnSolution.WenApp.Models;
+using QLDuAnSolution.Admin.Models;
 using System.Diagnostics;
 
-namespace QLDuAnSolution.WenApp.Controllers
+namespace QLDuAnSolution.WebApp.Controllers
 {
-    public class HomeController : Controller
+    public class PageController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ILogger<PageController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public PageController(ILogger<PageController> logger)
         {
             _logger = logger;
         }

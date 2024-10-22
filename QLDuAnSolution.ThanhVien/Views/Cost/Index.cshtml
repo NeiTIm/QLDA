@@ -1,0 +1,28 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.ChiPhis.ChiPhiViewModel>
+@{
+    ViewData["Title"] = "Index";
+    var idDuAn = ViewBag.IdDuAn;
+}
+<h1 class="text-center">Chi phí cho dự án này</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã chi phí</th>
+            <th>Số tiền cho dự án</th>
+            <th>Ngày giờ cập nhật</th>
+            <th>Mã dự án</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr id="row_@item.IdChiPhi">
+                <td>@Html.DisplayFor(modelItem => item.IdChiPhi)</td>
+                <td>@Html.DisplayFor(modelItem => item.SoTienDuAn)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayGioCapNhat)</td>
+                <td>@Html.DisplayFor(modelItem => item.MaDuAn)</td>
+            </tr>
+        }
+    </tbody>
+</table>

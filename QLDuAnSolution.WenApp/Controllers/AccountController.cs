@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using QLDuAnSolution.Application.Catalog.NhanVien;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;

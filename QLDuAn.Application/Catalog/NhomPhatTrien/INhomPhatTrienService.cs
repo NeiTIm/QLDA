@@ -1,4 +1,5 @@
 ﻿using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
 using System.Collections.Generic;
@@ -17,5 +18,7 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
         Task<List<NhomPhatTrienViewModel>> GetAll();
         Task<List<NhomPhatTrienViewModel>> GetByIdDuAn(int IdDuAn);
         Task<NhomPhatTrienViewModel> GetById(int IdNhomPhatTrien);
+
+        Task<List<NhanVienViewModel>> GetByIdNhom(int IdNhom);
     }
 }

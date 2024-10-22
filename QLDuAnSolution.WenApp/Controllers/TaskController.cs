@@ -1,25 +1,31 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
+using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhanVien;
 using System.Text;
 
 namespace QLDuAnSolution.WebApp.Controllers
 {
     public class TaskController : Controller
     {
+        private readonly QLDuAnDBContext _context;
         private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
         private readonly HttpClient _httpClient;
-        public TaskController()
+        public TaskController(QLDuAnDBContext context)
         {
+            _context = context;
             _httpClient = new HttpClient
             {
                 BaseAddress = baseAddress
             };
         }
+
         [HttpGet]
-        public async Task<IActionResult> Index(int IdGiaiDoan)
+        public async Task<IActionResult> Index(int IdGiaiDoan, int IdLeader, int IdCongViec)
         {
             List<CongViecViewModel> congViecViewModels = new List<CongViecViewModel>();
 
@@ -51,7 +57,8 @@ namespace QLDuAnSolution.WebApp.Controllers
             {
                 ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
             }
-
+            ViewBag.IdLeader = IdLeader;
+            ViewBag.IdCongViec = IdCongViec;
             return View(congViecViewModels);
         }
 
@@ -183,8 +190,6 @@ namespace QLDuAnSolution.WebApp.Controllers
         }
 
 
-
-
         [HttpGet]
         public async Task<IActionResult> Delete(int IdCongViec)
         {
@@ -243,6 +248,54 @@ namespace QLDuAnSolution.WebApp.Controllers
             }
 
             return RedirectToAction("Index", "Task", new { IdGiaiDoan = id }); // Redirect even if there's an error to keep the flow.
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetIdNVChungNhomChuaCoCongViec(int IdLeader, int IdCongViec)
+        {
+            var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
+
+            // Kiểm tra nếu idTaiKhoan không có thì xử lý
+            if (idTaiKhoan == null)
+            {
+                ViewBag.ErrorMessage = "IdTaiKhoan không hợp lệ.";
+                return View(new List<NhanVienViewModel>());
+            }
+
+            var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdTaiKhoan == idTaiKhoan);
+
+            if (nhanVien != null)
+            {
+                ViewBag.IdLeader = nhanVien.IdNhanVien; // Lưu IdLeader vào ViewBag
+            }
+
+            ViewBag.IdCongViec = IdCongViec;
+            List<NhanVienViewModel> nhanVienViewModels = new List<NhanVienViewModel>();
+
+            try
+            {
+                // Truyền IdLeader từ ViewBag vào API
+                int idLeaderFromViewBag = (int)ViewBag.IdLeader; // Ép kiểu từ ViewBag
+
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{IdCongViec}/congviec/{idLeaderFromViewBag}/nhanvien");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    nhanVienViewModels = JsonConvert.DeserializeObject<List<NhanVienViewModel>>(data);
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode + " - " + await httpResponse.Content.ReadAsStringAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+            }
+
+            return View(nhanVienViewModels);
         }
 
 

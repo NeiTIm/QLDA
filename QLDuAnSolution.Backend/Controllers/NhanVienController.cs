@@ -6,6 +6,7 @@ using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
+using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 
 namespace QLDuAnSolution.Backend.Controllers
 {
@@ -48,7 +49,7 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
-        [HttpGet("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
+        [HttpGet("{IdTaiKhoan}/nhanvien/{IdNhanVien}")]
         public async Task<ActionResult<NhanVienViewModel>> GetById(int IdNhanVien, int TaiKhoan)
 
         {
@@ -305,6 +306,24 @@ namespace QLDuAnSolution.Backend.Controllers
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Có lỗi xảy ra: {ex.Message}");
+            }
+        }
+        [HttpGet("{IdNhanVien}/nhomthuocnhanvien")]
+        public async Task<ActionResult<List<NhomPhatTrienViewModel>>> GetByIdNhomPT(int IdNhanVien)
+        {
+            try
+            {
+                var nhomPhatTrien = await _nhanVienService.GetByIdNhomPT(IdNhanVien);
+
+                // Kiểm tra xem danh sách có rỗng không
+                if (nhomPhatTrien == null || !nhomPhatTrien.Any())
+                    return NotFound($"Không tìm thấy nhóm phát triển cho nhân viên với Id {IdNhanVien}");
+
+                return Ok(nhomPhatTrien);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Lỗi khi lấy dữ liệu từ máy chủ: {ex.Message}");
             }
         }
 

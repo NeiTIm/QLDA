@@ -11,16 +11,13 @@
 
 <link href="~/css/duan.css" rel="stylesheet" />
 
-<h1 class="text-center">Danh sách báo cáo tiến độ của @ViewBag.IdNhanVien</h1>
+<h1 class="text-center">Danh sách báo cáo tiến độ</h1>
 
 <div class="d-flex  align-items-center justify-content-centers">
-    <div class="mb-3 p-2">
-        <a asp-action="XemCongViec" asp-controller="XemGiaiDoan" asp-route-IdNhanVien="@ViewBag.IdNhanVien" asp-route-IdGiaiDoan="@ViewBag.IdGiaiDoan" class="btn btn-secondary">Quay lại</a>  @* còn đang chưa bắt được IdGiaiDoan *@
-    </div>
-    <div class="mb-3 p-2">
-        <a href="@Url.Action("Create", "BaoCaoTienDo", new {idNhanVien = @idNhanVien})" class="btn btn-primary">Tạo</a>
-    </div>
-    
+    <button type="button" class="btn btn-secondary m-3" onclick="window.history.back();">Quay lại</button>
+    <a href="@Url.Action("Create", "Progress", new {idNhanVien = @idNhanVien})" class="btn btn-primary">
+        Tạo
+    </a>
 </div>
 
 
@@ -29,14 +26,12 @@
 <table class="table table-bordered">
     <thead class="thead-dark">
         <tr>
-            <th>Id</th>
             <th>Thời gian nộp</th>
             <th>Ngày bắt đầu</th>
             <th>Ngày kết thúc</th>
             <th>Trạng thái</th>
             <th>Note</th>
             <th>File báo cáo</th>
-            <th colspan="2">Action</th>
         </tr>
     </thead>
     <tbody>
@@ -55,7 +50,6 @@
                 if (baoCao.IdNV_ThanhVien == @idNhanVien)
                 {
                     <tr>
-                        <td>@baoCao.Id</td>
                         <td>@baoCao.TGNop</td>
                         <td>@baoCao.NgayBD.ToString("dd/MM/yyyy")</td>
                         <td>@baoCao.NgayKT.ToString("dd/MM/yyyy")</td>
@@ -66,7 +60,7 @@
                                 <span>@Html.DisplayFor(modelItem => baoCao.FileNameTienDo)</span>
                                 @if (!string.IsNullOrEmpty(baoCao.FileNameTienDo))
                                 {
-                                    <a href="@Url.Action("DownloadFile", "BaoCaoTienDo", new { id = baoCao.Id })" class="btn btn-success">
+                                    <a href="@Url.Action("DownloadFile", "Progress", new { tgNop = baoCao.TGNop })" class="btn btn-success">
                                         Tải xuống
                                     </a>
                                 }
@@ -75,21 +69,6 @@
                                     <span class="text-muted">Không có file</span>
                                 }
                             </div>
-                        </td>
-                        <td colspan="1" class="m-auto">
-                            <a class="btn btn-primary" href="@Url.Action("Edit", "BaoCaoTienDo", new { id = baoCao.Id, idNhanVien = idNhanVien })">
-                                Sửa
-                            </a>
-                        </td>
-                        <td colspan="1">
-                            
-                            <form asp-action="Delete" asp-controller="BaoCaoTienDo" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa không?');">
-                                <input type="hidden" name="id" value="@baoCao.Id" />
-                                <input type="hidden" name="idNhanVien" value="@idNhanVien" />  <!-- Thêm đầu vào idNhanVien -->
-                                <button type="submit" class="btn btn-danger">
-                                    <i class="fas fa-trash-alt"></i> Xóa
-                                </button>
-                            </form>
                         </td>
                     </tr>
                 }

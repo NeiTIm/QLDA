@@ -1,13 +1,26 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using QLDuAnSolution.Application.Catalog.NhanVien;
 using QLDuAnSolution.Data.EF;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuAnSolution.Application.Catalog.DuAns;
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+// Thêm d?ch v? DbContext
 builder.Services.AddDbContext<QLDuAnDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("QLDuAnDatabase")));
 
+// Thêm các d?ch v? khác
+builder.Services.AddControllersWithViews();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+// Thêm d?ch v? PublicDuAnService
+builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
+
 // Thêm d?ch v? NhanVienService
 builder.Services.AddScoped<INhanVienService, NhanVienService>();
 
@@ -19,9 +32,10 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true; // Ch? cho phép truy c?p cookie qua HTTP
     options.Cookie.IsEssential = true; // Cookie là c?n thi?t cho ?ng d?ng
 });
+
+
 builder.Services.AddHttpClient(); // Thêm d?ch v? HttpClient
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+
 
 var app = builder.Build();
 
@@ -32,7 +46,11 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// S? d?ng session middleware
 app.UseSession();
+
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -42,6 +60,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-   pattern: "{controller=Account}/{action=Login}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using QLDuAnSolution.Data.Entities;
 using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
@@ -47,7 +48,7 @@ namespace QLDuAnSolution.WebApp.Controllers
                 // Nếu có ngoại lệ
                 ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
             }
-
+          
             // Truyền dữ liệu vào View
             return View(nhanVienViewModels);
         }

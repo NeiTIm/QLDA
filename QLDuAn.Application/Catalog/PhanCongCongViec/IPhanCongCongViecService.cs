@@ -15,6 +15,7 @@ namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
         Task<int> Delete(int Id);
         Task<List<PhanCongCongViecViewModel>> GetAll();
 
-        Task<List<PhanCongCongViecViewModel>> GetByIdPhanCongCongViec(int IdCongViec);
-      }
+        Task<PhanCongCongViecViewModel> GetByIdPhanCongCongViec(int IdCongViec);
+
+    }
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhomPhatTrien;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 
 namespace QLDuAnSolution.Backend.Controllers
@@ -32,6 +33,22 @@ namespace QLDuAnSolution.Backend.Controllers
             try
             {
                 var nhom = await _nhomPhatTrienService.GetById(IdNhomPhatTrien);
+                if (nhom == null)
+                    return NotFound($"Cannot find Nhom with Id {IdNhomPhatTrien}");
+                return Ok(nhom);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+        [HttpGet("{IdNhomPhatTrien}/nhanvienthuocnhom")]
+        public async Task<ActionResult<List<NhanVienViewModel>>> GetByIdNhom(int IdNhomPhatTrien)
+
+        {
+            try
+            {
+                var nhom = await _nhomPhatTrienService.GetByIdNhom(IdNhomPhatTrien);
                 if (nhom == null)
                     return NotFound($"Cannot find Nhom with Id {IdNhomPhatTrien}");
                 return Ok(nhom);

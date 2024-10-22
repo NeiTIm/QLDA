@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "Index";
     var idGiaiDoan = ViewBag.IdGiaiDoan;
+    var idCongViec = ViewBag.IdCongViec;
+    var idLeader = (int?)ViewBag.IdLeader;
 }
 
 <h1 class="text-center mb-4">Danh sách công việc</h1>
@@ -29,7 +31,8 @@ else
         <tbody>
             @foreach (var item in Model)
             {
-                var rowClass = item.IsAssigned ? "table-success" : "";
+                // Kiểm tra xem công việc đã được phân công chưa
+                var rowClass = item.IsAssigned ? "table-success" : ""; // Thêm class nếu đã được phân công
 
                 <tr class="@rowClass">
                     <td>@Html.DisplayFor(modelItem => item.IdCongViec)</td>
@@ -42,11 +45,13 @@ else
                     <td>
                         @Html.ActionLink("Sửa", "Edit", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec }, new { @class = "btn btn-primary btn-sm" })
                         @Html.ActionLink("Xóa", "Delete", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec }, new { @class = "btn btn-danger btn-sm" })
-                        @Html.ActionLink("Phân công", "Create", "Assign", new { IdCongViec = item.IdCongViec }, new { @class = "btn btn-success btn-sm" })
                         @Html.ActionLink("Xem phân công", "Details", "Assign", new { IdCongViec = item.IdCongViec }, new { @class = "btn btn-info btn-sm" })
+                        @Html.ActionLink("Xem nhân viên chưa có việc", "GetIdNVChungNhomChuaCoCongViec", "Task", new { IdCongViec = item.IdCongViec }, new { @class = "btn btn-success btn-sm" })
                     </td>
                 </tr>
             }
         </tbody>
     </table>
 }
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" />
+

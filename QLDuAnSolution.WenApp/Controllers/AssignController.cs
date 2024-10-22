@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using QLDuAnSolution.Data.EF;
@@ -30,20 +31,25 @@ namespace QLDuAnSolution.WebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Create(int idCongViec)
+        public async Task<IActionResult> Create(int idCongViec, int idThanhVien)
         {
             var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
             var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdTaiKhoan == idTaiKhoan);
+
             if (nhanVien == null)
             {
                 return StatusCode(StatusCodes.Status404NotFound, "Không tìm thấy nhân viên tương ứng.");
             }
+
             var idLeader = nhanVien.IdNhanVien;
 
             ViewBag.IdLeader = idLeader;
             ViewBag.IdCongViec = idCongViec;
+            ViewBag.IdThanhVien = idThanhVien; // Lưu IdThanhVien vào ViewBag
+
             return View();
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Create(PhanCongCongViecCreateRequest model)
@@ -56,6 +62,8 @@ namespace QLDuAnSolution.WebApp.Controllers
                     var idCongViec = model.CongViecId;
 
                     var idLeader = model.IdNV_Leader;
+                 
+                    var idThanhVien = model.IdNV_ThanhVien;
 
                     // Lấy IdNhanVien từ model
                     var idNhanVien = model.IdNV_ThanhVien;

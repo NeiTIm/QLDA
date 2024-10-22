@@ -1,0 +1,58 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhomPhatTrien.NhomPhatTrienViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    var idNhanVien = ViewBag.IdNhanVien;
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenNhom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdDuAn)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenNhom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdDuAn)
+            </td>
+           
+            <td>
+                    <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdNhomPhatTrien" onclick="moveToNhanVien(this);">
+                        Xem thành viên
+                    </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<script type="text/javascript">
+    function moveToNhanVien(element) {
+        var idNhomPhatTrien = element.getAttribute('data-id');
+
+        // Điều hướng tới trang đích kèm theo idDuAn
+        window.location.href = "/Staff/Index?idNhomPhatTrien=" + idNhomPhatTrien;
+    }
+</script>

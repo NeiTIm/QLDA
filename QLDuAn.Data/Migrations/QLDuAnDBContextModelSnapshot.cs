@@ -287,7 +287,7 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>

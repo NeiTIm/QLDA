@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Chi Tiết Báo Cáo";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center">Chi Tiết Báo Cáo</h1>
+    <hr />
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Thông Tin Báo Cáo</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">ID</dt>
+                <dd class="col-sm-9">@ViewBag.Id</dd>
+
+                <dt class="col-sm-3">ID Leader</dt>
+                <dd class="col-sm-9">@ViewBag.IdNhanVien_Leader</dd>
+
+                <dt class="col-sm-3">ID Dự án</dt>
+                <dd class="col-sm-9">@ViewBag.IdDuAn</dd>
+
+                <dt class="col-sm-3">Tên Báo Cáo</dt>
+                <dd class="col-sm-9">@ViewBag.TenBaoCao</dd>
+
+                <dt class="col-sm-3">Nội Dung</dt>
+                <dd class="col-sm-9">@ViewBag.NoiDung</dd>
+
+                <dt class="col-sm-3">Ngày Tạo</dt>
+                <dd class="col-sm-9">@ViewBag.NgayTao</dd>
+
+                <dt class="col-sm-3">File Báo Cáo</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(ViewBag.FileNameBaoCao))
+                    {
+                        <a href="@Url.Action("DownloadFile", "BaoCaoo", new { id = ViewBag.Id })" class="btn btn-success">
+                            Tải xuống @ViewBag.FileNameBaoCao
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có file</span>
+                    }
+                </dd>
+
+            </dl>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <a asp-action="Index" asp-route-idDuAn="@ViewBag.IdDuAn" class="btn btn-primary">Quay lại danh sách báo cáo</a>
+
+            <!-- Nút chỉnh sửa -->
+            <a asp-action="Update" asp-route-idBaoCao="@ViewBag.Id" class="btn btn-warning">Chỉnh sửa</a>
+        </div>
+    </div>
+</div>
+
+<!-- Thêm CSS tùy chỉnh nếu cần -->
+<style>
+    body {
+        background-color: #f8f9fa; /* Màu nền sáng */
+    }
+
+    h1 {
+        color: #007bff; /* Màu tiêu đề */
+    }
+
+    .card {
+        border-radius: 10px; /* Bo tròn góc card */
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Đổ bóng */
+    }
+
+    .btn {
+        border-radius: 20px; /* Bo tròn nút */
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>

@@ -1,0 +1,79 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel>
+
+@{
+    ViewData["Title"] = "IndexStaffWithoutTeam";
+    var IdNhomPhatTrien = ViewBag.IdNhomPhatTrien;
+}
+
+<h1>IndexNhanVienChuaCoNhom</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoTenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgaySinh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayGiaNhap)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VaiTro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoNamKinhNghiem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTaiKhoan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdNhanVien)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.HoTenNV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NgaySinh)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NgayGiaNhap)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.VaiTro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoNamKinhNghiem)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdTaiKhoan)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdNhanVien" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="EditNhom" asp-controller="NhanVien" asp-route-idTaiKhoan="@IdNhomPhatTrien" asp-route-idNhanVien="@item.IdNhanVien" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdNhanVien" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

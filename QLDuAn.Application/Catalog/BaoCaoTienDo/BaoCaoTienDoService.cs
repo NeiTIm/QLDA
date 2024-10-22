@@ -28,7 +28,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
         {
             var baocaotiendo = new QLDuAnSolution.Data.Entities.BaoCaoTienDo
             {
-                Id = request.Id,
+                IdBaoCaoTienDo = request.IdBaoCaoTienDo,
                 NgayBD = request.NgayBD,
                 NgayKT = request.NgayKT,
                 TrangThai = request.TrangThai,
@@ -56,7 +56,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 
             // Return the newly generated ID (if SaveChangesAsync was successful)
             //return result > 0 ? baocaotiendo : 0;
-            return result > 0 ? baocaotiendo.Id : 0;
+            return result > 0 ? baocaotiendo.IdBaoCaoTienDo : 0;
         }
 
         public async Task<List<BaoCaoTienDoViewModel>> GetBaoCaoTienDoByIdDuAn(int IdDuAn)
@@ -68,7 +68,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
                 .SelectMany(cv => cv.baoCaos)
                 .Select(bc => new BaoCaoTienDoViewModel
                 {
-                    Id = bc.Id,
+                    IdBaoCaoTienDo = bc.IdBaoCaoTienDo,
                     TGNop = bc.TGNop,
                     NgayBD = bc.NgayBD,
                     NgayKT = bc.NgayKT,
@@ -89,7 +89,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
                 .SelectMany(nv => nv.baoCaosTienDo)
                 .Select(bc => new BaoCaoTienDoViewModel
                 {
-                    Id = bc.Id,
+                    IdBaoCaoTienDo = bc.IdBaoCaoTienDo,
                     TGNop = bc.TGNop,
                     NgayBD = bc.NgayBD,
                     NgayKT = bc.NgayKT,
@@ -112,7 +112,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 
             var result = baoCaoTienDos.Select(td => new BaoCaoTienDoViewModel
             {
-                Id = td.Id,
+                IdBaoCaoTienDo = td.IdBaoCaoTienDo,
                 TGNop = td.TGNop,
                 NgayBD = td.NgayBD,
                 NgayKT = td.NgayKT,
@@ -134,12 +134,12 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
             var baocaotiendo = await _context.BaoCaoTienDos
                  .Include(g => g.CongViec)
                  .Include(g => g.NhanVien)
-                 .FirstOrDefaultAsync(g => g.Id == IdBaoCaoTienDo);
+                 .FirstOrDefaultAsync(g => g.IdBaoCaoTienDo == IdBaoCaoTienDo);
             if (baocaotiendo == null) return null;
 
             return new BaoCaoTienDoViewModel
             {
-                Id = baocaotiendo.Id,
+                IdBaoCaoTienDo = baocaotiendo.IdBaoCaoTienDo,
                 TGNop = baocaotiendo.TGNop,
                 NgayBD = baocaotiendo.NgayBD,
                 NgayKT = baocaotiendo.NgayKT,

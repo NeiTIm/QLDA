@@ -6,7 +6,8 @@ using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
 using System.Text;
-using Microsoft.Extensions.Logging; // Thêm dòng này để sử dụng ILogger
+using Microsoft.Extensions.Logging; // Thêm dòng này để sử dụng ILogger\
+using QLDuAnSolution.Data.EF;
 
 namespace QLDuAnSolution.WebApp.Controllers
 {
@@ -15,9 +16,11 @@ namespace QLDuAnSolution.WebApp.Controllers
         private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
         private readonly HttpClient _httpClient;
         private readonly ILogger<ProjectController> _logger; // Thêm logger vào field
+        private readonly QLDuAnDBContext _context;
 
-        public ProjectController(ILogger<ProjectController> logger)
+        public ProjectController(QLDuAnDBContext context, ILogger<ProjectController> logger)
         {
+            _context = context;
             _logger = logger;
             _httpClient = new HttpClient
             {
@@ -28,44 +31,46 @@ namespace QLDuAnSolution.WebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            List<DuAnViewModel> duAnList = new List<DuAnViewModel>();
-            List<GiaiDoanViewModel> giaiDoanList = new List<GiaiDoanViewModel>();
-            List<NhomPhatTrienViewModel> nhomPhatTrienList = new List<NhomPhatTrienViewModel>();
-            List<BaoCaoViewModel> baoCaoList = new List<BaoCaoViewModel>();
+            // Lấy IdTaiKhoan từ session
+            var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
+
+            if (idTaiKhoan == null)
+            {
+                ViewBag.ErrorMessage = "Không tìm thấy Id tài khoản. Vui lòng đăng nhập lại.";
+                return View(new List<DuAnViewModel>());
+            }
+
+            List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
 
             try
             {
-                // Lấy dữ liệu dự án
-                HttpResponseMessage duAnResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
-                if (duAnResponse.IsSuccessStatusCode)
+                var tenNhanVien = _context.NhanViens
+                                    .Where(nv => nv.IdTaiKhoan == idTaiKhoan)
+                                    .Select(nv => nv.HoTenNV)  // Giả sử HoTenNV là cột chứa tên nhân viên
+                                    .FirstOrDefault();
+
+                // Gán giá trị vào TempData
+                TempData["TenNhanVien"] = tenNhanVien;
+                var idNhanVien = _context.NhanViens
+                                      .Where(nv => nv.IdTaiKhoan == idTaiKhoan)
+                                      .Select(nv => nv.IdNhanVien)  // Giả sử IdNhanVien là cột chứa tên nhân viên
+                                      .FirstOrDefault();
+
+
+                ViewBag.IdNhanVien = idNhanVien;
+
+
+                // Gọi API để lấy danh sách dự án của nhân viên theo IdTaiKhoan
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"api/NhanVien/{idTaiKhoan}/duans");
+
+                if (httpResponse.IsSuccessStatusCode)
                 {
-                    string duAnData = await duAnResponse.Content.ReadAsStringAsync();
-                    duAnList = JsonConvert.DeserializeObject<List<DuAnViewModel>>(duAnData);
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
                 }
-
-
-                // Lấy dữ liệu giai đoạn
-                HttpResponseMessage giaiDoanResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/GiaiDoan");
-                if (giaiDoanResponse.IsSuccessStatusCode)
+                else
                 {
-                    string giaiDoanData = await giaiDoanResponse.Content.ReadAsStringAsync();
-                    giaiDoanList = JsonConvert.DeserializeObject<List<GiaiDoanViewModel>>(giaiDoanData);
-                }
-
-                // Lấy dữ liệu nhóm phát triển
-                HttpResponseMessage nhomResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/NhomPhatTrien");
-                if (nhomResponse.IsSuccessStatusCode)
-                {
-                    string nhomData = await nhomResponse.Content.ReadAsStringAsync();
-                    nhomPhatTrienList = JsonConvert.DeserializeObject<List<NhomPhatTrienViewModel>>(nhomData);
-                }
-
-                // Lấy dữ liệu báo cáo
-                HttpResponseMessage baoCaoResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/BaoCao");
-                if (baoCaoResponse.IsSuccessStatusCode)
-                {
-                    string baoCaoData = await baoCaoResponse.Content.ReadAsStringAsync();
-                    baoCaoList = JsonConvert.DeserializeObject<List<BaoCaoViewModel>>(baoCaoData);
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
                 }
             }
             catch (Exception ex)
@@ -73,14 +78,8 @@ namespace QLDuAnSolution.WebApp.Controllers
                 ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
             }
 
-
-
-            // Truyền tất cả danh sách vào ViewBag
-            ViewBag.GiaiDoanList = giaiDoanList;
-            ViewBag.NhomPhatTrienList = nhomPhatTrienList;
-            ViewBag.BaoCaoList = baoCaoList;
-
-            return View(duAnList);
+            // Truyền dữ liệu vào View
+            return View(duAnViewModels);
         }
 
 

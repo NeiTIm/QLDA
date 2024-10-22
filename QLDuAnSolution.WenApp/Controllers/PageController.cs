@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using QLDuAnSolution.WenApp.Models;
+using QLDuAnSolution.Admin.Models;
 using System.Diagnostics;
 
 namespace QLDuAnSolution.WebApp.Controllers

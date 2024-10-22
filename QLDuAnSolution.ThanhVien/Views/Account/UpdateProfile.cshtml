@@ -1,0 +1,55 @@
+﻿@model QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienUpdateRequest
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2>Cập Nhật Thông Tin Nhân Viên</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="UpdateProfile" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="IdNhanVien" type="hidden" />
+
+                <div class="mb-3">
+                    <label asp-for="HoTenNV" class="form-label"> Họ và Tên Nhân Viên</label>
+                    <input asp-for="HoTenNV" class="form-control" />
+                    <span asp-validation-for="HoTenNV" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NgaySinh" class="form-label"></label>
+                    <input asp-for="NgaySinh" type="date" class="form-control" />
+                    <span asp-validation-for="NgaySinh" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NgayGiaNhap" class="form-label"></label>
+                    <input asp-for="NgayGiaNhap" type="date" class="form-control" />
+                    <span asp-validation-for="NgayGiaNhap" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="VaiTro" class="form-label"></label>
+                    <input asp-for="VaiTro" class="form-control" />
+                    <span asp-validation-for="VaiTro" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SoNamKinhNghiem" class="form-label"></label>
+                    <input asp-for="SoNamKinhNghiem" class="form-control" />
+                    <span asp-validation-for="SoNamKinhNghiem" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IdNhomPhatTrien" class="form-label"></label>
+                    <input asp-for="IdNhomPhatTrien" class="form-control" />
+                    <span asp-validation-for="IdNhomPhatTrien" class="text-danger"></span>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

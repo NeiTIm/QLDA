@@ -4,19 +4,21 @@
     ViewData["Title"] = "Edit";
 }
 <link href="~/css/DuAn/edit.css" rel="stylesheet" />
+<h1>Edit</h1>
 
-<div style="display: inline; align-items: center; justify-content: space-between; margin-top: 20px;">
-    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
-    <h1 style="text-align:center; margin: 0;">Sửa dự án</h1>
-</div>
-
+<h4>DuAnUpdateRequest</h4>
 <hr />
-<div class="row" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
-    <!-- Căn giữa theo chiều dọc và ngang -->
+
+<!-- Container để căn giữa form -->
+<div class="container">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
+            <div class="form-group">
+                <label asp-for="IdDuAn" class="control-label"></label>
+                <input asp-for="IdDuAn" class="form-control" />
+                <span asp-validation-for="IdDuAn" class="text-danger"></span>
+            </div>
             <div class="form-group">
                 <label asp-for="TenDuAn" class="control-label"></label>
                 <input asp-for="TenDuAn" class="form-control" />
@@ -27,10 +29,9 @@
                 <input asp-for="TrangThai" class="form-control" />
                 <span asp-validation-for="TrangThai" class="text-danger"></span>
             </div>
-
             <div class="form-group">
                 <label asp-for="ThoiHan" class="control-label"></label>
-                <input asp-for="ThoiHan" class="form-control" type="date" />
+                <input asp-for="ThoiHan" class="form-control" />
                 <span asp-validation-for="ThoiHan" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -53,4 +54,8 @@
             </div>
         </form>
     </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
 </div>
