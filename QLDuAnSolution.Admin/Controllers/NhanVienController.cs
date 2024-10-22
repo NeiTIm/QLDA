@@ -225,12 +225,12 @@ namespace QLDuAnSolution.Admin.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Delete(int IdNhanVien)
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
                 // Gọi API để lấy thông tin giai đoạn cần xóa
-                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{IdNhanVien}/nhanviens");
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{id}/nhanviens");
 
                 if (httpResponse.IsSuccessStatusCode)
                 {
@@ -262,11 +262,11 @@ namespace QLDuAnSolution.Admin.Controllers
 
 
         [HttpPost, ActionName("Delete")]
-        public async Task<IActionResult> DeleteConfirmed(int IdNhanVien)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
             try
             {
-                HttpResponseMessage httpResponse = await _httpClient.DeleteAsync($"{_httpClient.BaseAddress}/NhanVien/delete/{IdNhanVien}");
+                HttpResponseMessage httpResponse = await _httpClient.DeleteAsync($"{_httpClient.BaseAddress}/NhanVien/delete/{id}");
 
                 if (httpResponse.IsSuccessStatusCode)
                 {
