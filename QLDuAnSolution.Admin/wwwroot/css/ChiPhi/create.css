@@ -1,0 +1,40 @@
+﻿/* Thiết lập nền trang và kiểu chữ cho body */
+body {
+    background-color: #ffffff; /* Màu nền trắng */
+    font-family: 'Baloo Paaji 2', sans-serif; /* Thay đổi kiểu chữ ở đây */
+    color: #333333; /* Màu chữ tối để nổi bật trên nền trắng */
+}
+
+/* Định dạng tiêu đề */
+h1 {
+    color: #000000; /* Màu đen cho tiêu đề */
+    text-align: center;
+    margin-top: 40px;
+    font-size: 36px;
+}
+
+/* Định dạng form */
+.container {
+    max-width: 600px; /* Giới hạn chiều rộng */
+    margin: auto; /* Căn giữa trong trang */
+    padding: 20px; /* Khoảng cách bên trong */
+    border-radius: 8px; /* Bo tròn góc */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+    background-color: transparent; /* Không có nền trắng cho form */
+}
+
+/* Định dạng các nút */
+.btn {
+    width: 20%; /* Nút chiếm toàn bộ chiều rộng */
+    padding: 10px; /* Khoảng cách bên trong nút */
+}
+
+/* Định dạng cho các trường input */
+.form-control {
+    border-radius: 4px; /* Bo tròn góc cho input */
+}
+
+/* Định dạng nhãn */
+label {
+    font-weight: bold; /* Chữ đậm cho nhãn */
+}

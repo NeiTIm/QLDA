@@ -1,0 +1,36 @@
+﻿@model QLDuASolution.ViewModels.Catalog.PhanCongCongViec.PhanCongCongViecViewModel
+
+@{
+    ViewBag.Title = "Chi Tiết Phân Công Công Việc";
+}
+
+<h2>Chi Tiết Phân Công Công Việc</h2>
+
+@if (Model != null)
+{
+    <div>
+        <h4>Thông tin phân công công việc:</h4>
+        <dl class="row">
+            <dt class="col-sm-2">Leader (ID):</dt>
+            <dd class="col-sm-10">@Model.TenNV_Leader (@Model.IdNV_Leader)</dd>
+
+            <dt class="col-sm-2">Thành viên (ID):</dt>
+            <dd class="col-sm-10">@Model.TenNV_ThanhVien (@Model.IdNV_ThanhVien)</dd>
+
+            <dt class="col-sm-2">Ngày phân công:</dt>
+            <dd class="col-sm-10">@Model.NgayPhanCong.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-2">Công việc (ID):</dt>
+            <dd class="col-sm-10">@Model.CongViecId</dd>
+        </dl>
+    </div>
+
+    <div>
+        <a href="@Url.Action("Index", "Project")" class="btn btn-primary">Quay lại danh sách</a>
+    </div>
+}
+else
+{
+    <p class="text-danger">Không có thông tin phân công công việc.</p>
+}
+

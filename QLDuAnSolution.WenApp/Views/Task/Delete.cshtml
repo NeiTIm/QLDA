@@ -1,0 +1,65 @@
+﻿@model QLDuASolution.ViewModels.Catalog.CongViecs.CongViecViewModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>CongViecViewModel</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IdCongViec)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IdCongViec)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TenCongViec)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TenCongViec)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NgayBDCV)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NgayBDCV)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NgayKTCV)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NgayKTCV)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MoTa)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MoTa)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TrangThai)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IdGiaiDoan)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IdGiaiDoan)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken() <!-- Thêm mã thông báo chống giả mạo -->
+        <input type="hidden" name="id" value="@Model.IdCongViec" /> <!-- Gửi ID của tài khoản để xóa -->
+        <input type="submit" value="Xóa" class="btn btn-danger" /> |
+        <a asp-action="Index" asp-controller="Task" asp-route-IdGiaiDoan="@Model.IdGiaiDoan">Quay lại danh sách</a>
+
+    </form>
+</div>

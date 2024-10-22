@@ -5,36 +5,38 @@
     var idDuAn = ViewBag.IdDuAn;
 }
 
-<h1>Create</h1>
+<link href="~/css/NhomPhatTrien/create.css" rel="stylesheet" /> <!-- Đường dẫn đến file CSS -->
 
-<h4>NhomPhatTrienCreateRequest</h4>
-<hr />
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div style="display: inline; align-items: center; justify-content: space-between; margin-top: 20px;">
+    <a asp-action="Index" asp-controller="DuAn" class="btn btn-secondary">Quay lại</a> <!-- Nút quay lại -->
+    <h1 style="text-align:center; margin: 0;">Tạo nhóm phát triển</h1> <!-- Tiêu đề -->
+</div>
+    <form asp-action="Create" class="mt-4">
+        <!-- Thêm margin-top cho form -->
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label asp-for="TenNhom" class="control-label"></label>
-                <input asp-for="TenNhom" class="form-control" />
-                <span asp-validation-for="TenNhom" class="text-danger"></span>
-            </div>
+        <div class="form-group">
+            <label asp-for="TenNhom" class="control-label"></label>
+            <input asp-for="TenNhom" class="form-control" required />
+            <span asp-validation-for="TenNhom" class="text-danger"></span>
+        </div>
 
-            <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
+        <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
 
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+    <div class="text-center">
+        <!-- Căn giữa nút -->
+        <button style="    color: #fff;
+    background-color: #0f131a;
+    margin-top: 15px;" type="submit" class="btn btn-primary">
+            Create
+        </button>
     </div>
-</div>
+    </form>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+   
 
 <!-- Thêm các script jQuery và Bootstrap nếu chưa có -->
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.2/jquery.validate.min.js"></script>
-<script src="https://cdn.jsdelivr.net/jquery.validati
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.19.2/additional-methods.min.js"></script>

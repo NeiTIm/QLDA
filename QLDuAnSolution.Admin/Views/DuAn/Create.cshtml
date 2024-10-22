@@ -3,13 +3,15 @@
 @{
     ViewData["Title"] = "Create";
 }
+<link href="~/css/DuAn/create.css" rel="stylesheet" />
+<div style="display: inline; align-items: center; justify-content: space-between; margin-top: 20px;">
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a> <!-- Nút quay lại -->
+    <h1 style="text-align:center; margin: 0;">Tạo dự án mới</h1> <!-- Tiêu đề -->
+</div>
 
-<h1>Create</h1>
-
-<h4>DuAnCreateRequest</h4>
 <hr />
-<div class="row">
-    <div class="col-md-4">
+<div class="row justify-content-center">
+    <div class="col-md-6">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
@@ -19,12 +21,20 @@
             </div>
             <div class="form-group">
                 <label asp-for="TrangThai" class="control-label"></label>
-                <input asp-for="TrangThai" class="form-control" />
+                <select asp-for="TrangThai" class="form-control">
+                    <option value="1">Khảo sát và phân tích yêu cầu</option>
+                    <option value="2">Lập kế hoạch</option>
+                    <option value="3">Thiết kế hệ thống</option>
+                    <option value="4">Phát triển</option>
+                    <option value="5">Kiểm thử</option>
+                    <option value="6">Triển khai</option>
+                    <option value="7">Bảo trì</option>
+                </select>
                 <span asp-validation-for="TrangThai" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="ThoiHan" class="control-label"></label>
-                <input asp-for="ThoiHan" class="form-control" />
+                <input asp-for="ThoiHan" class="form-control" type="date" />
                 <span asp-validation-for="ThoiHan" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -42,13 +52,9 @@
                 <input asp-for="PhienBan" class="form-control" />
                 <span asp-validation-for="PhienBan" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="form-group text-center mt-3">
+                <input type="submit" value="Create" class="btn btn-dark" /> <!-- Đổi màu thành đen -->
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>

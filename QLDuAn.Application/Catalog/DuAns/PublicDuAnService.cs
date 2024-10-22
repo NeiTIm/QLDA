@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QLDuAnSolution.Data.EF;
+using QLDuAnSolution.Data.Entities;
 using QLDuASolution.ViewModels.Catalog.Common;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using System.Collections.Generic;
@@ -24,17 +25,20 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
                         select new { p };
 
             var data = await query
-                              .Select(x => new DuAnViewModel()
-                              {
-                                  IdDuAn = x.p.IdDuAn,
-                                  TenDuAn = x.p.TenDuAn,
-                                  TrangThai = x.p.TrangThai,
-                                  ThoiHan = x.p.ThoiHan,
-                                  SoLuongNhanVien = x.p.SoLuongNhanVien,
-                                  TenCongNghe = x.p.TenCongNghe,
-                                  PhienBan = x.p.PhienBan,
-                              })
-                              .ToListAsync();
+                .Select(x => new DuAnViewModel()
+                {
+                    IdDuAn = x.p.IdDuAn,
+                    TenDuAn = x.p.TenDuAn,
+                    TrangThai = x.p.TrangThai,
+                    ThoiHan = x.p.ThoiHan,
+                    // Đếm tổng số nhân viên của tất cả nhóm phát triển trong dự án
+                    SoLuongNhanVien = x.p.nhomPhatTriens
+                                        .SelectMany(nhom => nhom.nhanViens)
+                                        .Count(), // Sử dụng SelectMany để lấy tất cả nhân viên từ các nhóm
+                    TenCongNghe = x.p.TenCongNghe,
+                    PhienBan = x.p.PhienBan,
+                })
+                .ToListAsync();
 
             return data;
         }

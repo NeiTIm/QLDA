@@ -251,7 +251,7 @@ namespace QLDuAnSolution.Backend.Controllers
         //    }
         //}
 
-        [HttpDelete ("{IdTaiKhoan}/nhanviens/{IdNhanVien}")]
+        [HttpDelete ("delete/{IdNhanVien}")]
         public async Task<ActionResult> Delete(int IdNhanVien)
         {
             try

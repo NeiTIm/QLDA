@@ -1,0 +1,41 @@
+﻿@model QLDuASolution.ViewModels.Catalog.BaoCao.BaoCaoViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Báo Cáo";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center">Chỉnh Sửa Báo Cáo</h1>
+    <hr />
+
+    <form asp-action="Update" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="TenBaoCao">Tiêu đề</label>
+            <input type="text" class="form-control" id="TenBaoCao" name="TenBaoCao" value="@Model.TieuDe" />
+        </div>
+
+        <div class="form-group">
+            <label for="NoiDung">Nội Dung</label>
+            <textarea class="form-control" id="NoiDung" name="NoiDung" rows="5">@Model.NoiDung</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="NgayTao">Ngày Giờ Tạo</label>
+            <input type="datetime-local" class="form-control" id="NgayTao" name="NgayTao"
+                   value="@Model.NgayGioTao.ToString("yyyy-MM-ddTHH:mm")" />
+        </div>
+
+        <div class="form-group">
+            <label for="fileBaoCaos">Chọn File Báo Cáo (nếu có)</label>
+            <input type="file" class="form-control-file" id="fileBaoCaos" name="fileBaoCaos" />
+        </div>
+
+        <input type="text" class="form-control" id="IdBaoCao" name="IdBaoCao" value="@Model.IdBaoCao" />
+        <input type="text" class="form-control" id="IdDuAn" name="IdDuAn" value="@Model.IdDuAn" />
+        <input type="text" class="form-control" id="IdNhanVien_Leader" name="IdNhanVien_Leader" value="@Model.IdNhanVien_Leader" />
+
+        <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+        @* <a asp-action="Index" asp-route-idDuAn="@Model.IdDuAn" class="btn btn-secondary">Hủy</a> *@
+        <button type="button" class="btn btn-secondary" onclick="window.history.back();">Hủy</button>
+    </form>
+</div>

@@ -10,7 +10,8 @@ namespace QLDuASolution.ViewModels.Catalog.BaoCaoTienDo
 {
     public class BaoCaoTienDoCreateRequest
     {
-        //public DateTime TGNop { get; set; }
+        public int Id { get; set; }
+        public DateTime TGNop { get; set; }
         public DateOnly NgayBD { get; set; }
         public DateOnly NgayKT { get; set; }
         public string TrangThai { get; set; }

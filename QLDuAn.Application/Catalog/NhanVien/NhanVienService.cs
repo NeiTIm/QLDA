@@ -57,16 +57,15 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
         public async Task<int> Delete(int IdNhanVien)
         {
             var nhanvien = await _context.NhanViens
-       .Include(g => g.NhomPhatTrien)  
-       .Include(g => g.TaiKhoan)
+     
        .FirstOrDefaultAsync(d => d.IdNhanVien == IdNhanVien);
             if (nhanvien == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdNhanVien}");
 
-
-
             _context.NhanViens.Remove(nhanvien);
             return await _context.SaveChangesAsync();
+
+
         }
         public async Task<IEnumerable<NhanVienViewModel>> GetAll()
         {

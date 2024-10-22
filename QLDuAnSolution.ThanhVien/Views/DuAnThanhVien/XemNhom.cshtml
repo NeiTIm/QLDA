@@ -1,0 +1,66 @@
+﻿
+@model List<QLDuASolution.ViewModels.Catalog.NhomPhatTrien.NhomPhatTrienViewModel>
+@{
+    ViewBag.Title = "Danh sách nhóm phát triển";
+   
+}
+
+<h2 class="text-center my-5 display-4 text-primary">Danh sách Nhóm của nhân viên: @ViewBag.HoTenNV</h2> <!-- Tiêu đề lớn hơn và nổi bật -->
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="container">
+        <div class="row justify-content-center">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <div class="col-md-8 col-lg-6 mb-4">
+                    <!-- Điều chỉnh kích thước thẻ phù hợp hơn -->
+                    <div class="card border-0 shadow">
+                        <!-- Thiết kế đơn giản hơn, nhưng vẫn có shadow để tạo độ nổi -->
+                        <div class="card-header bg-dark text-white text-center">
+                            <!-- Header với màu tối và chữ trắng -->
+                            <h4 class="card-title mb-0">
+                                <i class="bi bi-folder-fill"></i> @Model[i].TenNhom <!-- Tên dự án -->
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                          
+                            <div class="mb-2">
+                                <strong>Id nhóm phát triển</strong>
+                                <span>@Model[i].IdNhomPhatTrien</span> <!-- Thời hạn -->
+                            </div>
+                            <div class="mb-2">
+                                <strong>Id dự án</strong>
+                                <span>@Model[i].IdDuAn</span> <!-- Thời hạn -->
+                            </div>
+                            <div class="mb-2">
+                                <strong>Số Lượng Thành viên:</strong>
+                                <span>@Model[i].HasMembers</span> <!-- Số lượng nhân viên -->
+                            </div>
+                          
+                        </div>
+
+                        <div class="card-footer text-center">
+                            <!-- Thêm footer cho các nút -->
+                           @*  <a class="btn btn-secondary me-2">Xem giai đoạn</a> <!-- Nút màu xám --> *@
+                           @*  <a href="#" class="btn btn-primary me-2">Xem báo cáo công việc</a> <!-- Nút màu xanh --> *@
+                            <a asp-action="Index" class="btn btn-primary me-2">Quay lại</a> <!-- Nút màu xanh -->
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Không có nhóm nào để hiển thị.
+    </div>
+}

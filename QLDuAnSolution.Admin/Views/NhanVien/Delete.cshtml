@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Delete";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+
 }
 
 <h1>Xóa nhân viên</h1>
@@ -30,17 +30,9 @@
         <dd class="col-sm-10">@Html.DisplayFor(model => model.IdTaiKhoan)</dd>
     </dl>
 
-    <form method="post" asp-action="DeleteConfirmed" asp-route-idTaiKhoan="@Model.IdTaiKhoan" asp-route-idNhanVien="@Model.IdNhanVien">
-        <button type="submit" class="btn btn-danger">Xóa</button>
-        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken() <!-- Thêm mã thông báo chống giả mạo -->
+        <input type="hidden" name="id" value="@Model.IdNhanVien" /> <!-- Gửi ID của tài khoản để xóa -->
+        <input type="submit" value="Xóa" class="btn btn-danger" /> |
+        <a asp-action="Index">Quay lại danh sách</a>
     </form>
-</div>
-<script>
-    $(".btn-danger").click(function (e) {
-        var result = confirm("Bạn có chắc chắn muốn xóa nhân viên này không?");
-        if (!result) {
-            e.preventDefault(); // Ngăn không cho chuyển hướng
-        }
-    });
-
-</script>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QLDuAn.Application\QLDuAnSolution.Application.csproj" />
+    <ProjectReference Include="..\QLDuAn.Data\QLDuAnSolution.Data.csproj" />
+    <ProjectReference Include="..\QLDuAnSolution.Admin\QLDuAnSolution.Admin.csproj" />
+    <ProjectReference Include="..\QLDuAnSolution.Backend\QLDuAnSolution.Backend.csproj" />
+    <ProjectReference Include="..\QLDuAnSolution.ThanhVien\QLDuAnSolution.ThanhVien.csproj" />
+    <ProjectReference Include="..\QLDuAnSolution.Utilities\QLDuAnSolution.Utilities.csproj" />
+    <ProjectReference Include="..\QLDuASolution.ViewModels\QLDuASolution.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

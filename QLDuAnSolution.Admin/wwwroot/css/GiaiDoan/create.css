@@ -1,0 +1,26 @@
+﻿body {
+    background-color: #ffffff; /* Màu nền trắng */
+    font-family: 'Baloo Paaji 2', sans-serif; /* Thay đổi kiểu chữ ở đây */
+    color: #333333; /* Màu chữ tối để nổi bật trên nền trắng */
+}
+
+/* Định dạng tiêu đề */
+h1 {
+    color: #000000; /* Màu đen cho tiêu đề */
+    text-align: center;
+    margin-top: 40px;
+    font-size: 36px;
+}
+
+h1 {
+    color: #343a40; /* Màu tiêu đề */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Màu xanh cho nút chính */
+    border: none;
+}
+
+.btn-secondary {
+    margin-top: 10px; /* Khoảng cách trên cho nút quay lại */
+}
