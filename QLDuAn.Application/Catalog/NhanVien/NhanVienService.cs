@@ -99,6 +99,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 IdNhanVien = nhanVien.IdNhanVien,
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
+                VaiTro=nhanVien.VaiTro,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
@@ -121,6 +122,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
                 IdTaiKhoan = nhanVien.IdTaiKhoan
@@ -143,6 +145,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
                 IdTaiKhoan = nhanVien.IdTaiKhoan
@@ -244,6 +247,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             nhanVien.HoTenNV = request.HoTenNV;
             nhanVien.NgaySinh = request.NgaySinh;
             nhanVien.NgayGiaNhap = request.NgayGiaNhap;
+            nhanVien.VaiTro = request.VaiTro;
             nhanVien.SoNamKinhNghiem = request.SoNamKinhNghiem;
             nhanVien.IdNhomPhatTrien = request.IdNhomPhatTrien;
             nhanVien.IdTaiKhoan = request.IdTaiKhoan;
@@ -266,6 +270,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 IdNhanVien = nv.IdNhanVien,
                 HoTenNV = nv.HoTenNV, // Nếu NULL thì trả về "Unknown"
                 NgaySinh = nv.NgaySinh, // Nullable DateTime
+                
                 NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
                 SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
                 IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
@@ -388,6 +393,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 TrangThai = cv.TrangThai,
                 NgayBDCV = cv.NgayBDCV,
                 NgayKTCV = cv.NgayKTCV,
+               
                 MoTa = cv.MoTa,
                 IdGiaiDoan = cv.IdGiaiDoan
 

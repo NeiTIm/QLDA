@@ -13,22 +13,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
+using QLDuASolution.ViewModels.Catalog.BaoCaoTienDo;
 
 
 namespace QLDuAnSolution.Application.Catalog.BaoCao
 {
-    public class BaoCaoService:IBaoCaoService
+    public class BaoCaoService : IBaoCaoService
     {
         private readonly HttpClient _apiClient;
         private readonly QLDuAnDBContext _context;
         private readonly IBaoCaoService _service;
+
         public BaoCaoService(QLDuAnDBContext context)
         {
             _context = context;
         }
         public async Task<int> Create(BaoCaoCreateRequest request)
         {
-            // Assuming `request.FileBaoCao` already contains the file as byte[]
             var baocao = new QLDuAnSolution.Data.Entities.BaoCao
             {
                 TieuDe = request.TieuDe,
@@ -48,15 +49,16 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
                 }
             }
 
-            // Add the new BaoCao to the context
+            // Thêm báo cáo mới vào context
             _context.BaoCaos.Add(baocao);
 
-            // Save changes to the database
-            var result = await _context.SaveChangesAsync();
+            // Lưu thay đổi vào cơ sở dữ liệu
+            await _context.SaveChangesAsync();
 
-            // Return the newly generated ID (if SaveChangesAsync was successful)
-            return result > 0 ? baocao.IdBaoCao : 0;
+            // Trả về ID mới được tạo
+            return baocao.IdBaoCao; // Không cần kiểm tra result, ID sẽ được gán tự động
         }
+
 
 
         public async Task<int> Delete(int IdBaoCao, int IdDuAn)
@@ -104,8 +106,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
         public async Task<BaoCaoViewModel> GetById(int IdBaoCao, int IdDuAn)
         {
             var baocao = await _context.BaoCaos
-     
-                                          .Include(g => g.DuAn)
+                 .Include(g => g.DuAn)
                  .Include(g => g.NhanVien)
                  .FirstOrDefaultAsync(g => g.IdBaoCao == IdBaoCao);
             if (baocao == null) return null;
@@ -144,6 +145,29 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
                                      // Map thêm các trường cần thiết
                                  })
                                  .ToListAsync();
+
+        }
+        public async Task<BaoCaoViewModel> Get(int IdBaoCao)
+        {
+
+
+            var baocao = await _context.BaoCaos
+                 .Include(bc => bc.DuAn)
+                 .Include(bc => bc.NhanVien)
+                 .FirstOrDefaultAsync(bc => bc.IdBaoCao == IdBaoCao);
+            if (baocao == null) return null;
+
+            return new BaoCaoViewModel
+            {
+                IdBaoCao = baocao.IdBaoCao,
+                TieuDe = baocao.TieuDe,
+                NoiDung = baocao.NoiDung,
+                NgayGioTao = baocao.NgayGioTao,
+                FileBaoCao = baocao.FileBaoCao,
+                FileNameBaoCao = baocao.FileNameBaoCao,
+                IdNhanVien_Leader = baocao.IdNhanVien_Leader,
+                IdDuAn = baocao.IdDuAn
+            };
         }
 
 
@@ -153,10 +177,10 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
             var baocao = await _context.BaoCaos
                                        .Include(g => g.DuAn)
                                        .Include(g => g.NhanVien)
-                                       .FirstOrDefaultAsync(d => d.IdBaoCao == request.MaBaoCao);
+                                       .FirstOrDefaultAsync(d => d.IdBaoCao == request.IdBaoCao);
 
             if (baocao == null)
-                throw new DuAnExeption($"Cannot find a giai giaidoan with id: {request.MaBaoCao}");
+                throw new DuAnExeption($"Cannot find a giai giaidoan with id: {request.IdBaoCao}");
 
             baocao.TieuDe = request.TieuDe;
             baocao.NoiDung = request.NoiDung;
@@ -165,7 +189,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
             baocao.FileNameBaoCao = request.FileNameBaoCao;
 
             var result = await _context.SaveChangesAsync();
-            return result > 0 ? baocao.IdBaoCao : 0;                    
+            return result > 0 ? baocao.IdBaoCao : 0;
         }
 
         public Task<int> Update(GiaiDoanUpdateRequest request)
@@ -173,6 +197,6 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
             throw new NotImplementedException();
         }
 
-        
+
     }
 }

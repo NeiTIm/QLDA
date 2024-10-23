@@ -1,0 +1,115 @@
+﻿@model QLDuASolution.ViewModels.Catalog.BaoCao.BaoCaoCreateRequest
+
+@{
+    ViewData["Title"] = "Create";
+    var idDuAn = ViewBag.IdDuAn;
+    var idNhanVien = ViewBag.IdNhanVien;
+}
+
+<h1>Create</h1>
+
+<h4>BaoCaoCreateRequest</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+            <div class="mb-3">
+                <label for="TieuDe">Tiêu Đề</label>
+                <textarea asp-for="TieuDe" class="form-control" rows="3" placeholder="Nhập tiêu đề"></textarea>
+                <span asp-validation-for="TieuDe" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="NoiDung">Nội Dung</label>
+                <textarea asp-for="NoiDung" class="form-control" rows="3" placeholder="Nhập nội dung"></textarea>
+                <span asp-validation-for="NoiDung" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="NgayGioTao">Ngày Giờ Tạo</label>
+                    <input asp-for="NgayGioTao" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="NgayGioTao" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="FileBaoCao">File Tiến Độ</label>
+                    <input asp-for="FileBaoCao" class="form-control-file" type="file" accept=".pdf,.doc,.docx" />
+                    <span asp-validation-for="FileBaoCao" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="FileNameBaoCao">Tên File Tiến Độ</label>
+                    <input asp-for="FileNameBaoCao" class="form-control" placeholder="Nhập tên file..." />
+                    <span asp-validation-for="FileNameBaoCao" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdNhanVien_Leader" class="control-label"></label>
+                <input asp-for="IdNhanVien_Leader" class="form-control" value="@idNhanVien" readonly id="IdNhanVien_Leader" />
+                <span asp-validation-for="IdNhanVien_Leader" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdDuAn" class="control-label"></label>
+                <input asp-for="IdDuAn" class="form-control" value="@idDuAn" readonly id="IdDuAn" />
+                <span asp-validation-for="IdDuAn" class="text-danger"></span>
+            </div>
+            <div class="d-flex justify-content-sm-between mt-4">
+                <a href="javascript:history.back()" class="btn btn-secondary">Quay Lại</a>
+                <button type="submit" class="btn btn-primary" id="create">Tạo Báo Cáo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var createReportButton = document.getElementById('create');
+        var requiredFields = [
+            document.querySelector('[name="TieuDe"]'),
+            document.querySelector('[name="NoiDung"]'),
+            document.querySelector('[name="NgayGioTao"]'),
+            document.querySelector('[name="FileBaoCao"]'),
+            document.querySelector('[name="FileNameBaoCao"]'),
+            document.getElementById('IdNhanVien_Leader'),
+            document.getElementById('IdDuAn')
+        ];
+
+        // Function to check if all fields are filled
+        function checkFormFields() {
+            var allFilled = requiredFields.every(function (input) {
+                return input && input.value.trim() !== '';
+            });
+
+            // Enable or disable the button based on whether all fields are filled
+            createReportButton.disabled = !allFilled;
+        }
+
+        // Attach event listeners to each required field to check on input
+        requiredFields.forEach(function (input) {
+            if (input) {
+                input.addEventListener('input', checkFormFields);
+            }
+        });
+
+        // Initial check when the page loads
+        checkFormFields();
+
+        // Set default value for NgayGioTao field (current datetime)
+        var tgNopInput = document.querySelector('[name="NgayGioTao"]');
+        if (tgNopInput) {
+            var now = new Date();
+            var datetime = now.toISOString().slice(0, 16);
+            tgNopInput.value = datetime;
+        }
+    });
+</script>

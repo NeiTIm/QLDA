@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Quản lý dự án";
+    var idNhanVien = ViewBag.IdNhanVien;
 }
 
 <style>
@@ -90,20 +91,22 @@
                     </div>
                 </div>
 
-                <a href="javascript:void(0);" class="btn btn-primary btn-sm" data-id="@duAn.IdDuAn" onclick="redirectWithId(this);">
-                    Xem Báo cáo
-                </a>
+            <a href="javascript:void(0);" class="btn btn-primary btn-sm" data-id="@duAn.IdDuAn" data-id-nhan-vien="@idNhanVien" onclick="redirectWithId(this);">
+                Xem Báo cáo
+            </a>
+
 
         }
     </div>
 </div>
-
 <script type="text/javascript">
     function redirectWithId(element) {
         var idDuAn = element.getAttribute('data-id');
-        window.location.href = "/Report/Index?idDuAn=" + idDuAn;
+        var idNhanVien = element.getAttribute('data-id-nhan-vien');
+        window.location.href = "/BaoCaoo/IndexLeader?idDuAn=" + idDuAn + "&idNhanVien=" + idNhanVien;
     }
 </script>
+
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>

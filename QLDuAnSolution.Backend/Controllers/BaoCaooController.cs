@@ -95,8 +95,9 @@ namespace QLDuAnSolution.Backend.Controllers
             }
         }
 
-        [HttpPost("{IdDuAn}")]
-        public async Task<IActionResult> Post([FromForm] BaoCaoCreateRequest request, int IdDuAn)
+        [HttpPost]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> Post([FromForm] BaoCaoCreateRequest request)
         {
             try
             {
@@ -105,12 +106,12 @@ namespace QLDuAnSolution.Backend.Controllers
 
                 var IdBaoCao = await _baoCaoService.Create(request);
 
-                if (IdBaoCao <= 0)
+                if (IdBaoCao == null || IdBaoCao <= 0)
                 {
                     return BadRequest(new { Message = "Failed to create BaoCao. Please try again later." });
                 }
 
-                var baoCaoDetails = await _baoCaoService.GetById(IdBaoCao);
+                var baoCaoDetails = await _baoCaoService.Get(IdBaoCao);
 
                 if (baoCaoDetails == null)
                 {
@@ -129,25 +130,26 @@ namespace QLDuAnSolution.Backend.Controllers
         [HttpPut]
         public async Task<ActionResult> Put([FromForm] BaoCaoUpdateRequest request)
         {
-            if (request == null || request.MaBaoCao == 0)
+            if (request == null || request.IdBaoCao == 0)
             {
                 if (request == null)
                 {
                     return BadRequest("Du lieu khong hop le");
                 }
-                else if (request.MaBaoCao == 0)
+                else if (request.IdBaoCao == 0)
                 {
-                    return BadRequest($"Bao cao co id {request.MaBaoCao} khong hop le");
+                    return BadRequest($"Bao cao co id {request.IdBaoCao} khong hop le");
                 }
             }
 
             try
             {
 
-                var baocao = await _context.BaoCaos.FindAsync(request.MaBaoCao);
+                var baocao = await _context.BaoCaos.FindAsync(request.IdBaoCao);
                 if (baocao == null)
                 {
-                    return NotFound($"Bao cao co id {request.MaBaoCao} khong ton tai");
+                    return NotFound($"Bao cao co id {request.IdBaoCao} khong ton tai");
+                 
                 }
                 baocao.TieuDe = request.TieuDe;
                 baocao.NoiDung = request.NoiDung;

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using QLDuAnSolution.Application.Catalog.NhanVien;
 using QLDuAnSolution.Application.Catalog.DuAns;
+using QLDuAnSolution.Application.Catalog.BaoCao;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,7 @@ builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
 // Thêm d?ch v? NhanVienService
 builder.Services.AddScoped<INhanVienService, NhanVienService>();
 
-
+builder.Services.AddScoped<IBaoCaoService, BaoCaoService>();
 // Thêm d?ch v? session
 builder.Services.AddSession(options =>
 {

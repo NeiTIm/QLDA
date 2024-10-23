@@ -10,7 +10,7 @@ namespace QLDuASolution.ViewModels.Catalog.BaoCao
 {
     public class BaoCaoViewModel
     {
-        public int IdBaoCao {  get; set; }
+        public int IdBaoCao { get; set; }
         public string TieuDe { get; set; }
         public string NoiDung { get; set; }
         public DateTime NgayGioTao { get; set; } = DateTime.Now;
