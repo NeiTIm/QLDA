@@ -44,6 +44,9 @@
 
 
                 </td>
+                <td>
+                    <a asp-action="IndexNhanVienChuaCoNhomLeader" asp-route-IdNhomPhatTrien="@item.IdNhomPhatTrien" class="btn btn-secondary btn-sm mx-1" title="Xem nhân viên liên kết">Xem nhân viên</a>
+                </td>
             </tr>
         }
     </tbody>
@@ -53,6 +56,6 @@
         var idNhomPhatTrien = element.getAttribute('data-id');
 
         // Điều hướng tới trang đích kèm theo idDuAn
-        window.location.href = "/Staff/IndexH?idNhomPhatTrien=" + idNhomPhatTrien;
+        window.location.href = "/Staff/Index?idNhomPhatTrien=" + idNhomPhatTrien;
     }
 </script>

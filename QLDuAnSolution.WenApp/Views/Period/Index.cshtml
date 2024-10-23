@@ -37,6 +37,10 @@
                         <td>
                             <button class="btn btn-success btn-sm" onclick="location.href='@Url.Action("Create", "Task", new { id = item.IdGiaiDoan })'">Tạo Công Việc</button>
                         </td>
+
+                        <td>
+                            <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("IndexCongViec", "Task", new { IdGiaiDoan = item.IdGiaiDoan,idNhanVien = ViewBag.IdNhanVien })'">Xem Công Việc Của Bạn</button>
+                        </td>
                     </tr>
                 }
             </tbody>

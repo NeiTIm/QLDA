@@ -1,0 +1,176 @@
+﻿@model QLDuASolution.ViewModels.Catalog.BaoCaoTienDo.BaoCaoTienDoCreateRequest
+
+@{
+    ViewData["Title"] = "Sửa Báo Cáo Tiến Độ";
+
+    var idCongViec = ViewBag.IdCongViec;
+
+    var idThanhVien = ViewBag.IdThanhVien;
+
+    // var danhSachCongViec = ViewBag.DanhSachCongViec;
+}
+
+<h2 class="text-center my-4">Sửa Báo Cáo Tiến Độ</h2>
+
+<form asp-action="Edit" class="container" enctype="multipart/form-data" method="post">
+    <div class="row">
+        <!-- ID Báo Cáo -->
+        <div class="col-md-6 mb-3">
+            <label for="Id">Mã Báo Cáo:</label>
+            <input asp-for="Id" class="form-control" readonly />
+            <span asp-validation-for="Id" class="text-danger"></span>
+        </div>
+        <!-- ID Nhân Viên -->
+        <div class="col-md-6 mb-3">
+            <label for="IdNV_ThanhVien">Mã Nhân Viên:</label>
+            <input asp-for="IdNV_ThanhVien" class="form-control" readonly />
+            <span asp-validation-for="IdNV_ThanhVien" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Thời Gian Nộp -->
+        <div class="col-md-6 mb-3">
+            <label for="TGNop">Thời Gian Nộp:</label>
+            <input asp-for="TGNop" class="form-control" type="datetime-local" />
+            <span asp-validation-for="TGNop" class="text-danger"></span>
+        </div>
+        <!-- Ngày Bắt Đầu -->
+        <div class="col-md-6 mb-3">
+            <label for="NgayBD">Ngày Bắt Đầu:</label>
+            <input asp-for="NgayBD" class="form-control" type="date" />
+            <span asp-validation-for="NgayBD" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Ngày Kết Thúc -->
+        <div class="col-md-6 mb-3">
+            <label for="NgayKT">Ngày Kết Thúc:</label>
+            <input asp-for="NgayKT" class="form-control" type="date" />
+            <span asp-validation-for="NgayKT" class="text-danger"></span>
+        </div>
+        <!-- Trạng Thái -->
+        <div class="col-md-6 mb-3">
+            <label for="TrangThai">Trạng Thái</label>
+            <select asp-for="TrangThai" class="form-control">
+                <option value="0">To Do</option>
+                <option value="1">In Progress</option>
+                <option value="2">Done</option>
+            </select>
+            <span asp-validation-for="TrangThai" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Ghi Chú -->
+    <div class="mb-3">
+        <label for="Note">Ghi Chú:</label>
+        <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <!-- File Tiến Độ -->
+        @* <div class="col-md-6 mb-3">
+            <label for="FileTienDo">File Tiến Độ:</label>
+            <input asp-for="FileTienDo" class="form-control" type="file" />
+            <span asp-validation-for="FileTienDo" class="text-danger"></span>
+        </div> *@
+
+        @* <label for="FileTienDo">File Tiến Độ Hiện Tại:</label>
+        <input asp-for="FileTienDo" class="form-control" type="file" />
+        @if (ViewBag.FileDownloadUrl != null)
+
+        {
+            <p><a href="@ViewBag.FileDownloadUrl" class="btn btn-success">Tải xuống tệp hiện tại</a></p>
+        }
+        <span asp-validation-for="FileTienDo" class="text-danger"></span> *@
+        <div class="col-md-6 mb-3">
+            <label for="FileTienDo">File Tiến Độ</label>
+            <input asp-for="FileTienDo" class="form-control-file" type="file" />
+            <span asp-validation-for="FileTienDo" class="text-danger"></span>
+        </div>
+
+
+        <!-- Tên File -->
+        <div class="col-md-6 mb-3">
+            <label for="FileNameTienDo">Tên File:</label>
+            <input asp-for="FileNameTienDo" class="form-control" type="text" />
+            <span asp-validation-for="FileNameTienDo" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Công Việc -->
+    <div class="mb-3">
+        <label for="IdCongViec">Công Việc:</label>
+        <input asp-for="IdCongViec" class="form-control" type="text" readonly />
+        @* @if (danhSachCongViec != null)
+
+        {
+            <select asp-for="IdCongViec" class="form-control">
+                <option value="">-- Chọn Công Việc --</option>
+                @foreach (var congViec in danhSachCongViec)
+
+                {
+                    <option value="@congViec.Value">@congViec.Text</option>
+                }
+            </select>
+        }
+
+        else
+
+        {
+            <p class="text-muted">Không có công việc nào để chọn.</p>
+        } *@
+        <span asp-validation-for="IdCongViec" class="text-danger"></span>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary" id="createReportButton">Lưu Thay Đổi</button>
+        <a href="@Url.Action("Index", "BaoCaoTienDo", new { idCongViec = ViewBag.IdCongViec, idThanhVien = ViewBag.IdThanhVien})" class="btn btn-secondary">Quay Lại</a>
+    </div>
+</form>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var createReportButton = document.getElementById('createReportButton');
+        var requiredFields = [
+            document.getElementById('TGNop'),
+            document.getElementById('NgayBD'),
+            document.getElementById('NgayKT'),
+            document.getElementById('TrangThai'),
+            document.getElementById('Note'),
+            document.getElementById('FileTienDo'),
+            document.getElementById('FileNameTienDo'),
+            document.getElementById('IdCongViec')
+        ];
+
+        // Function to check if all fields are filled
+        function checkFormFields() {
+            var allFilled = requiredFields.every(function (input) {
+                return input && input.value.trim() !== '';
+            });
+
+            // Enable or disable the button based on whether all fields are filled
+            createReportButton.disabled = !allFilled;
+        }
+
+        // Attach event listeners to each required field to check on input
+        requiredFields.forEach(function (input) {
+            if (input) {
+                input.addEventListener('input', checkFormFields);
+            }
+        });
+
+        // Initial check when the page loads
+        checkFormFields();
+
+        // Set default value for TGNop field (current datetime)
+        // var tgNopInput = document.getElementById('TGNop');
+        // if (tgNopInput) {
+        //     var now = new Date();
+        //     var datetime = now.toISOString().slice(0, 16);
+        //     tgNopInput.value = datetime;
+        // }
+    });
+</script>

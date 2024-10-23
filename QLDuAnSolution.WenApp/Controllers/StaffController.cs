@@ -25,12 +25,12 @@ namespace QLDuAnSolution.WebApp.Controllers
 
         }
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int IdNhomPhatTrien)
         {
             List<NhanVienViewModel> nhanVienViewModels = new List<NhanVienViewModel>();
             try
             {
-                HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/NhanVien");
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhomPhatTrien/{IdNhomPhatTrien}/nhanvienthuocnhom");
 
                 if (httpResponse.IsSuccessStatusCode)
                 {
@@ -48,11 +48,10 @@ namespace QLDuAnSolution.WebApp.Controllers
                 // Nếu có ngoại lệ
                 ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
             }
-          
+
             // Truyền dữ liệu vào View
             return View(nhanVienViewModels);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> Details(int idNhanVien)

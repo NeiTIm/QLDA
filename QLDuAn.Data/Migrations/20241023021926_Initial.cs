@@ -36,12 +36,24 @@ namespace QLDuAnSolution.Data.Migrations
                     IdTaiKhoan = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Email = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    MatKhau = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    MatKhau = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PhanQuyen = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_TaiKhoan", x => x.IdTaiKhoan);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    Username = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
                 });
 
             migrationBuilder.CreateTable(
@@ -66,13 +78,33 @@ namespace QLDuAnSolution.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "DuAnImages",
+                columns: table => new
+                {
+                    IdImage = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ImagePath = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    IdDuAn = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DuAnImages", x => x.IdImage);
+                    table.ForeignKey(
+                        name: "FK_DuAnImages_DuAn_IdDuAn",
+                        column: x => x.IdDuAn,
+                        principalTable: "DuAn",
+                        principalColumn: "IdDuAn",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "GiaiDoan",
                 columns: table => new
                 {
                     IdGiaiDoan = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    TrangThai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     TenGiaiDoan = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    TrangThai = table.Column<int>(type: "int", maxLength: 50, nullable: false),
                     Note = table.Column<string>(type: "TEXT", nullable: false),
                     NgayBatDau = table.Column<DateTime>(type: "DATETIME", nullable: false),
                     NgayKetThuc = table.Column<DateTime>(type: "DATETIME", nullable: false),
@@ -140,12 +172,12 @@ namespace QLDuAnSolution.Data.Migrations
                     IdNhanVien = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     HoTenNV = table.Column<string>(type: "VARCHAR(255)", nullable: false),
-                    NgaySinh = table.Column<DateOnly>(type: "DATE", nullable: false),
-                    NgayGiaNhap = table.Column<DateOnly>(type: "DATE", nullable: false),
+                    NgaySinh = table.Column<DateTime>(type: "DATE", nullable: false),
+                    NgayGiaNhap = table.Column<DateTime>(type: "DATE", nullable: false),
                     VaiTro = table.Column<int>(type: "int", nullable: false),
                     SoNamKinhNghiem = table.Column<int>(type: "INT", nullable: false),
-                    IdNhomPhatTrien = table.Column<int>(type: "int", nullable: false),
-                    IdTaiKhoan = table.Column<int>(type: "int", nullable: false)
+                    IdNhomPhatTrien = table.Column<int>(type: "int", nullable: true),
+                    IdTaiKhoan = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -160,8 +192,7 @@ namespace QLDuAnSolution.Data.Migrations
                         name: "FK_NhanVien_TaiKhoan_IdTaiKhoan",
                         column: x => x.IdTaiKhoan,
                         principalTable: "TaiKhoan",
-                        principalColumn: "IdTaiKhoan",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "IdTaiKhoan");
                 });
 
             migrationBuilder.CreateTable(
@@ -199,6 +230,8 @@ namespace QLDuAnSolution.Data.Migrations
                 name: "BaoCaoTienDo",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "INT", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     TGNop = table.Column<DateTime>(type: "DATETIME", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
                     NgayBD = table.Column<DateOnly>(type: "DATE", nullable: false),
                     NgayKT = table.Column<DateOnly>(type: "DATE", nullable: false),
@@ -207,23 +240,17 @@ namespace QLDuAnSolution.Data.Migrations
                     FileTienDo = table.Column<byte[]>(type: "VARBINARY(MAX)", nullable: false),
                     FileNameTienDo = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
                     IdNV_ThanhVien = table.Column<int>(type: "int", nullable: false),
-                    IdCongViec = table.Column<int>(type: "int", nullable: false),
-                    DuAnIdDuAn = table.Column<int>(type: "int", nullable: true)
+                    IdCongViec = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BaoCaoTienDo", x => x.TGNop);
+                    table.PrimaryKey("PK_BaoCaoTienDo", x => x.Id);
                     table.ForeignKey(
                         name: "FK_BaoCaoTienDo_CongViec_IdCongViec",
                         column: x => x.IdCongViec,
                         principalTable: "CongViec",
                         principalColumn: "IdCongViec",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_BaoCaoTienDo_DuAn_DuAnIdDuAn",
-                        column: x => x.DuAnIdDuAn,
-                        principalTable: "DuAn",
-                        principalColumn: "IdDuAn");
                     table.ForeignKey(
                         name: "FK_BaoCaoTienDo_NhanVien_IdNV_ThanhVien",
                         column: x => x.IdNV_ThanhVien,
@@ -269,11 +296,6 @@ namespace QLDuAnSolution.Data.Migrations
                 column: "IdNhanVien_Leader");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BaoCaoTienDo_DuAnIdDuAn",
-                table: "BaoCaoTienDo",
-                column: "DuAnIdDuAn");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_BaoCaoTienDo_IdCongViec",
                 table: "BaoCaoTienDo",
                 column: "IdCongViec");
@@ -294,6 +316,11 @@ namespace QLDuAnSolution.Data.Migrations
                 column: "IdGiaiDoan");
 
             migrationBuilder.CreateIndex(
+                name: "IX_DuAnImages_IdDuAn",
+                table: "DuAnImages",
+                column: "IdDuAn");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_GiaiDoan_MaDuAn",
                 table: "GiaiDoan",
                 column: "MaDuAn");
@@ -307,7 +334,8 @@ namespace QLDuAnSolution.Data.Migrations
                 name: "IX_NhanVien_IdTaiKhoan",
                 table: "NhanVien",
                 column: "IdTaiKhoan",
-                unique: true);
+                unique: true,
+                filter: "[IdTaiKhoan] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_NhomPhatTrien_IdDuAn",
@@ -333,7 +361,13 @@ namespace QLDuAnSolution.Data.Migrations
                 name: "ChiPhi");
 
             migrationBuilder.DropTable(
+                name: "DuAnImages");
+
+            migrationBuilder.DropTable(
                 name: "PhanCongCongViec");
+
+            migrationBuilder.DropTable(
+                name: "Users");
 
             migrationBuilder.DropTable(
                 name: "CongViec");

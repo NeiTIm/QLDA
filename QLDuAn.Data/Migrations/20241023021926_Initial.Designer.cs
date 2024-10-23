@@ -12,7 +12,7 @@ using QLDuAnSolution.Data.EF;
 namespace QLDuAnSolution.Data.Migrations
 {
     [DbContext(typeof(QLDuAnDBContext))]
-    [Migration("20241005132950_Initial")]
+    [Migration("20241023021926_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -24,6 +24,29 @@ namespace QLDuAnSolution.Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("DuAnImage", b =>
+                {
+                    b.Property<int>("IdImage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdImage"));
+
+                    b.Property<int>("IdDuAn")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("IdImage");
+
+                    b.HasIndex("IdDuAn");
+
+                    b.ToTable("DuAnImages", (string)null);
+                });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCao", b =>
                 {
@@ -71,13 +94,11 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCaoTienDo", b =>
                 {
-                    b.Property<DateTime>("TGNop")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME")
-                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+                        .HasColumnType("INT");
 
-                    b.Property<int?>("DuAnIdDuAn")
-                        .HasColumnType("int");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("FileNameTienDo")
                         .IsRequired()
@@ -104,14 +125,17 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("TGNop")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("TGNop");
-
-                    b.HasIndex("DuAnIdDuAn");
+                    b.HasKey("Id");
 
                     b.HasIndex("IdCongViec");
 
@@ -247,15 +271,32 @@ namespace QLDuAnSolution.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("TrangThai")
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("int");
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("IdGiaiDoan");
 
                     b.HasIndex("MaDuAn");
 
                     b.ToTable("GiaiDoan", (string)null);
+                });
+
+            modelBuilder.Entity("QLDuAnSolution.Data.Entities.LoginModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>
@@ -270,16 +311,16 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired()
                         .HasColumnType("VARCHAR(255)");
 
-                    b.Property<int>("IdNhomPhatTrien")
+                    b.Property<int?>("IdNhomPhatTrien")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdTaiKhoan")
+                    b.Property<int?>("IdTaiKhoan")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("NgayGiaNhap")
+                    b.Property<DateTime>("NgayGiaNhap")
                         .HasColumnType("DATE");
 
-                    b.Property<DateOnly>("NgaySinh")
+                    b.Property<DateTime>("NgaySinh")
                         .HasColumnType("DATE");
 
                     b.Property<int>("SoNamKinhNghiem")
@@ -293,7 +334,8 @@ namespace QLDuAnSolution.Data.Migrations
                     b.HasIndex("IdNhomPhatTrien");
 
                     b.HasIndex("IdTaiKhoan")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IdTaiKhoan] IS NOT NULL");
 
                     b.ToTable("NhanVien", (string)null);
                 });
@@ -356,8 +398,7 @@ namespace QLDuAnSolution.Data.Migrations
 
                     b.Property<string>("MatKhau")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("PhanQuyen")
                         .HasColumnType("int");
@@ -365,6 +406,17 @@ namespace QLDuAnSolution.Data.Migrations
                     b.HasKey("IdTaiKhoan");
 
                     b.ToTable("TaiKhoan", (string)null);
+                });
+
+            modelBuilder.Entity("DuAnImage", b =>
+                {
+                    b.HasOne("QLDuAnSolution.Data.Entities.DuAn", "DuAn")
+                        .WithMany("duAnImage")
+                        .HasForeignKey("IdDuAn")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DuAn");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCao", b =>
@@ -376,7 +428,7 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("BaoCaos")
+                        .WithMany("baoCaos")
                         .HasForeignKey("IdNhanVien_Leader")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -388,10 +440,6 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCaoTienDo", b =>
                 {
-                    b.HasOne("QLDuAnSolution.Data.Entities.DuAn", null)
-                        .WithMany("baoCaoTienDos")
-                        .HasForeignKey("DuAnIdDuAn");
-
                     b.HasOne("QLDuAnSolution.Data.Entities.CongViec", "CongViec")
                         .WithMany("baoCaos")
                         .HasForeignKey("IdCongViec")
@@ -399,7 +447,7 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("BaoCaosTienDo")
+                        .WithMany("baoCaosTienDo")
                         .HasForeignKey("IdNV_ThanhVien")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -423,7 +471,7 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.CongViec", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.GiaiDoan", "GiaiDoan")
-                        .WithMany("congViecs")
+                        .WithMany("CongViecs")
                         .HasForeignKey("IdGiaiDoan")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -445,16 +493,13 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.NhomPhatTrien", "NhomPhatTrien")
-                        .WithMany("NhanVien")
+                        .WithMany("nhanViens")
                         .HasForeignKey("IdNhomPhatTrien")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("QLDuAnSolution.Data.Entities.TaiKhoan", "TaiKhoan")
                         .WithOne("NhanVien")
-                        .HasForeignKey("QLDuAnSolution.Data.Entities.NhanVien", "IdTaiKhoan")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("QLDuAnSolution.Data.Entities.NhanVien", "IdTaiKhoan");
 
                     b.Navigation("NhomPhatTrien");
 
@@ -475,13 +520,13 @@ namespace QLDuAnSolution.Data.Migrations
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.PhanCongCongViec", b =>
                 {
                     b.HasOne("QLDuAnSolution.Data.Entities.CongViec", "CongViec")
-                        .WithMany("phanCongCongViecs")
+                        .WithMany("phanCongViec")
                         .HasForeignKey("CongViecId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("QLDuAnSolution.Data.Entities.NhanVien", "NhanVien")
-                        .WithMany("PhanCongCongViecs")
+                        .WithMany("phanCongCongViecs")
                         .HasForeignKey("IdNV_Leader")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -495,16 +540,16 @@ namespace QLDuAnSolution.Data.Migrations
                 {
                     b.Navigation("baoCaos");
 
-                    b.Navigation("phanCongCongViecs");
+                    b.Navigation("phanCongViec");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.DuAn", b =>
                 {
                     b.Navigation("baoCao");
 
-                    b.Navigation("baoCaoTienDos");
-
                     b.Navigation("chiPhis");
+
+                    b.Navigation("duAnImage");
 
                     b.Navigation("giaiDoans");
 
@@ -513,21 +558,21 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.GiaiDoan", b =>
                 {
-                    b.Navigation("congViecs");
+                    b.Navigation("CongViecs");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhanVien", b =>
                 {
-                    b.Navigation("BaoCaos");
+                    b.Navigation("baoCaos");
 
-                    b.Navigation("BaoCaosTienDo");
+                    b.Navigation("baoCaosTienDo");
 
-                    b.Navigation("PhanCongCongViecs");
+                    b.Navigation("phanCongCongViecs");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.NhomPhatTrien", b =>
                 {
-                    b.Navigation("NhanVien");
+                    b.Navigation("nhanViens");
                 });
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.TaiKhoan", b =>
