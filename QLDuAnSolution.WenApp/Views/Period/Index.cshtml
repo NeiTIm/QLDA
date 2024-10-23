@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.GiaDoans.GiaiDoanViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Danh Sách Giai Đoạn";
     var idDuAn = ViewBag.IdDuAn;
 }
 
@@ -9,7 +9,7 @@
 
 <div class="container">
     <div class="table-responsive">
-        <table class="table table-striped table-bordered" style="border: 2px solid black; border-radius: 8px; ">
+        <table class="table table-striped table-bordered text-center" style="border: 2px solid black; border-radius: 8px;">
             <thead class="thead-dark">
                 <tr>
                     <th>Mã Giai Đoạn</th>
@@ -18,7 +18,8 @@
                     <th>Note</th>
                     <th>Ngày bắt đầu</th>
                     <th>Ngày kết thúc</th>
-                    <th colspan="2" class="text-center">Công việc</th>
+                    <th>Tiến Độ (%)</th>
+                    <th colspan="2">Công việc</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,14 +33,18 @@
                         <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>
                         <td>@Html.DisplayFor(modelItem => item.NgayKetThuc)</td>
                         <td>
+                            <!-- Progress bar display -->
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar progress-bar-striped" role="progressbar" style="width:@item.GiaiDoanProgress%;" aria-valuenow="@item.GiaiDoanProgress" aria-valuemin="0" aria-valuemax="100">
+                                    @item.GiaiDoanProgress%
+                                </div>
+                            </div>
+                        </td>
+                        <td>
                             <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("Index", "Task", new { IdGiaiDoan = item.IdGiaiDoan })'">Xem Công Việc</button>
                         </td>
                         <td>
                             <button class="btn btn-success btn-sm" onclick="location.href='@Url.Action("Create", "Task", new { id = item.IdGiaiDoan })'">Tạo Công Việc</button>
-                        </td>
-
-                        <td>
-                            <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("IndexCongViec", "Task", new { IdGiaiDoan = item.IdGiaiDoan,idNhanVien = ViewBag.IdNhanVien })'">Xem Công Việc Của Bạn</button>
                         </td>
                     </tr>
                 }
