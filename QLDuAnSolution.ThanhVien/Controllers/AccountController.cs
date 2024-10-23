@@ -167,7 +167,8 @@ namespace QLDuAnSolution.WebApp.Controllers
             // Xóa toàn bộ dữ liệu phiên (session) để đăng xuất người dùng
             HttpContext.Session.Clear();
 
-            return RedirectToAction("Login", "Account");
+            // Chuyển hướng về trang đăng nhập ở localhost:7054
+            return Redirect("https://localhost:7054/Account/Login");
         }
     }
 }

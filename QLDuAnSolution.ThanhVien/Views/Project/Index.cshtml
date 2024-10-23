@@ -85,7 +85,7 @@
                         Xem
                     </button>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="@Url.Action("Index", "Period", new { IdDuAn = duAn.IdDuAn })">Xem Giai Đoạn</a>
+                        <a class="dropdown-item" href="@Url.Action("Index", "Period", new { IdDuAn = duAn.IdDuAn, idNhanVien = ViewBag.IdNhanVien })">Xem Giai Đoạn</a>
                     <a class="dropdown-item" href="@Url.Action("Index", "Team", new { idNhanVien = ViewBag.IdNhanVien })">Xem Nhóm</a>
 
                         <a class="dropdown-item" href="@Url.Action("Index", "Cost", new { IdDuAn = duAn.IdDuAn })">Xem Chi Phí</a>

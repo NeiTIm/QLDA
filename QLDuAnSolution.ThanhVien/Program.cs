@@ -59,7 +59,7 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Account}/{action=Login}/{id?}");
+  name: "default",
+    pattern: "{controller=Project}/{action=Index}/{id?}");
 
 app.Run();

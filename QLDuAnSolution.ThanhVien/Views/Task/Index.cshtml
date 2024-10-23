@@ -4,6 +4,7 @@
     ViewData["Title"] = "Index";
     var idGiaiDoan = ViewBag.IdGiaiDoan;
     var idCongViec = ViewBag.IdCongViec;
+      var idNhanVien = (int?)ViewBag.IdNhanVien;
     var idLeader = (int?)ViewBag.IdLeader;
 }
 
@@ -42,10 +43,12 @@ else
                     <td>@Html.DisplayFor(modelItem => item.MoTa)</td>
                     <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
                     <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
-                    <td>
-                        @Html.ActionLink("Sửa", "Edit", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec }, new { @class = "btn btn-primary btn-sm" })
-                    
-                    </td>
+
+                       <td>
+                    <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdCongViec" onclick="moveToBaoCaoTienDo(this);">
+                        Xem tiến độ
+                    </a>
+                </td>
                 </tr>
             }
         </tbody>
@@ -53,3 +56,11 @@ else
 }
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" />
 
+ <script type="text/javascript">
+                    function moveToBaoCaoTienDo(element) {
+                        var idCongViec = element.getAttribute('data-id');
+
+                        // Điều hướng tới trang đích kèm theo idDuAn
+                        window.location.href = "/BaoCaoTienDo/Index?idCongViec=" + idCongViec + "&idThanhVien=" + @idNhanVien;
+                    }
+                </script>

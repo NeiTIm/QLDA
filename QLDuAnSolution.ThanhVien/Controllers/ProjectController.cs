@@ -31,15 +31,22 @@ namespace QLDuAnSolution.WebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
+           
             // Lấy IdTaiKhoan từ session
             var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
-
+            if (idTaiKhoan == null && Request.Query.ContainsKey("IdTaiKhoan"))
+            {
+                idTaiKhoan = int.Parse(Request.Query["IdTaiKhoan"]);
+                HttpContext.Session.SetInt32("IdTaiKhoan", idTaiKhoan.Value); // Lưu vào session để sử dụng sau
+            }
 
             if (idTaiKhoan == null)
             {
                 ViewBag.ErrorMessage = "Không tìm thấy Id tài khoản. Vui lòng đăng nhập lại.";
                 return View(new List<DuAnViewModel>());
             }
+
+
 
             List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
 

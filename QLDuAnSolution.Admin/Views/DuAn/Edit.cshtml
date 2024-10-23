@@ -3,14 +3,12 @@
 @{
     ViewData["Title"] = "Edit";
 }
-<link href="~/css/DuAn/edit.css" rel="stylesheet" />
+
 <h1>Edit</h1>
 
 <h4>DuAnUpdateRequest</h4>
 <hr />
-
-<!-- Container để căn giữa form -->
-<div class="container">
+<div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -59,3 +57,7 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

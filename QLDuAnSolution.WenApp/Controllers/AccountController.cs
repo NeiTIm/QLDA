@@ -56,9 +56,10 @@ namespace QLDuAnSolution.WebApp.Controllers
 
 
             // Chuyển hướng dựa trên quyền người dùng
+            // Chuyển hướng dựa trên quyền người dùng
             if (user.PhanQuyen == 1) // Admin
             {
-                return Redirect("https://localhost:7257"); // URL của trang admin bên ngoài // Trang admin
+                return Redirect($"https://localhost:7257?IdTaiKhoan={user.IdTaiKhoan}"); // URL của trang admin bên ngoài // Trang admin
             }
             else if (user.PhanQuyen == 2) // Trưởng nhóm
             {
@@ -66,12 +67,12 @@ namespace QLDuAnSolution.WebApp.Controllers
             }
             else if (user.PhanQuyen == 3) // Nhân viên
             {
-                return Redirect("https://localhost:7070"); // Trang nhân viên 
+                return Redirect($"https://localhost:7005?IdTaiKhoan={user.IdTaiKhoan}");
             }
             return View(request);
         }
 
-        public async Task<IActionResult> Profile()
+            public async Task<IActionResult> Profile()
         {
             // Lấy IdTaiKhoan từ session
             var IdTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");

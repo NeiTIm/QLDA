@@ -8,7 +8,7 @@ namespace QLDuAnSolution.Data.Entities
 {
     public class BaoCaoTienDo
     {
-        public int IdBaoCaoTienDo { get; set; }
+        public int Id { get; set; }
         public DateTime TGNop { get; set; }
         public DateOnly NgayBD { get; set; }
         public DateOnly NgayKT { get; set; }
@@ -18,7 +18,7 @@ namespace QLDuAnSolution.Data.Entities
         public string FileNameTienDo { get; set; }
 
         public int IdNV_ThanhVien { get; set; }
-        public int IdCongViec { get; set; }
+        public int IdCongViec { get; set; } 
 
         public NhanVien NhanVien { get; set; }
         public CongViec CongViec { get; set; }

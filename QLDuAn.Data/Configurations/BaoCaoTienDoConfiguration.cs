@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using QLDuAnSolution.Data.Entities;
 using System;
@@ -15,9 +15,9 @@ namespace QLDuAnSolution.Data.Configurations
         {
             builder.ToTable("BaoCaoTienDo");
 
-            builder.HasKey(x => x.IdBaoCaoTienDo);
+            builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.IdBaoCaoTienDo)
+            builder.Property(x => x.Id)
                 .HasColumnType("INT")
                 .ValueGeneratedOnAdd();
 

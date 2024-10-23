@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 {
-    public class BaoCaoTienDoService:IBaoCaoTienDoService
+    public class BaoCaoTienDoService : IBaoCaoTienDoService
     {
         private readonly HttpClient _apiClient;
         private readonly QLDuAnDBContext _context;
@@ -28,7 +28,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
         {
             var baocaotiendo = new QLDuAnSolution.Data.Entities.BaoCaoTienDo
             {
-                IdBaoCaoTienDo = request.IdBaoCaoTienDo,
+                Id = request.Id,
                 NgayBD = request.NgayBD,
                 NgayKT = request.NgayKT,
                 TrangThai = request.TrangThai,
@@ -56,7 +56,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 
             // Return the newly generated ID (if SaveChangesAsync was successful)
             //return result > 0 ? baocaotiendo : 0;
-            return result > 0 ? baocaotiendo.IdBaoCaoTienDo : 0;
+            return result > 0 ? baocaotiendo.Id : 0;
         }
 
         public async Task<List<BaoCaoTienDoViewModel>> GetBaoCaoTienDoByIdDuAn(int IdDuAn)
@@ -68,7 +68,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
                 .SelectMany(cv => cv.baoCaos)
                 .Select(bc => new BaoCaoTienDoViewModel
                 {
-                    IdBaoCaoTienDo = bc.IdBaoCaoTienDo,
+                    Id = bc.Id,
                     TGNop = bc.TGNop,
                     NgayBD = bc.NgayBD,
                     NgayKT = bc.NgayKT,
@@ -89,7 +89,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
                 .SelectMany(nv => nv.baoCaosTienDo)
                 .Select(bc => new BaoCaoTienDoViewModel
                 {
-                    IdBaoCaoTienDo = bc.IdBaoCaoTienDo,
+                    Id = bc.Id,
                     TGNop = bc.TGNop,
                     NgayBD = bc.NgayBD,
                     NgayKT = bc.NgayKT,
@@ -112,7 +112,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 
             var result = baoCaoTienDos.Select(td => new BaoCaoTienDoViewModel
             {
-                IdBaoCaoTienDo = td.IdBaoCaoTienDo,
+                Id = td.Id,
                 TGNop = td.TGNop,
                 NgayBD = td.NgayBD,
                 NgayKT = td.NgayKT,
@@ -127,19 +127,19 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
             return result;
         }
 
-        
+
 
         public async Task<BaoCaoTienDoViewModel> Get(int IdBaoCaoTienDo)
         {
             var baocaotiendo = await _context.BaoCaoTienDos
                  .Include(g => g.CongViec)
                  .Include(g => g.NhanVien)
-                 .FirstOrDefaultAsync(g => g.IdBaoCaoTienDo == IdBaoCaoTienDo);
+                 .FirstOrDefaultAsync(g => g.Id == IdBaoCaoTienDo);
             if (baocaotiendo == null) return null;
 
             return new BaoCaoTienDoViewModel
             {
-                IdBaoCaoTienDo = baocaotiendo.IdBaoCaoTienDo,
+                Id = baocaotiendo.Id,
                 TGNop = baocaotiendo.TGNop,
                 NgayBD = baocaotiendo.NgayBD,
                 NgayKT = baocaotiendo.NgayKT,
@@ -152,7 +152,7 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
             };
         }
 
-        
+
 
         public Task Delete(int IdBaoCaoTienDo)
         {
@@ -189,6 +189,50 @@ namespace QLDuAnSolution.Application.Catalog.BaoCaoTienDo
 
             _context.BaoCaoTienDos.Update(baoCao);
             return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<List<BaoCaoTienDoViewModel>> GetBaoCaoTienDoByIdCongViec(int IdCongViec, int idThanhVien)
+        {
+            var baocaotiendos = await (from bc in _context.BaoCaoTienDos
+                                       join cv in _context.CongViecs on bc.IdCongViec equals cv.IdCongViec
+                                       join nv in _context.NhanViens on bc.IdNV_ThanhVien equals nv.IdNhanVien
+                                       where cv.IdCongViec == IdCongViec && nv.IdNhanVien == idThanhVien
+                                       select new BaoCaoTienDoViewModel
+                                       {
+                                           Id = bc.Id,
+                                           TGNop = bc.TGNop,
+                                           NgayBD = bc.NgayBD,
+                                           NgayKT = bc.NgayKT,
+                                           TrangThai = bc.TrangThai,
+                                           Note = bc.Note,
+                                           FileTienDo = bc.FileTienDo,
+                                           FileNameTienDo = bc.FileNameTienDo,
+                                           IdNV_ThanhVien = bc.IdNV_ThanhVien,
+                                           IdCongViec = bc.IdCongViec
+                                       }).ToListAsync();
+
+            return baocaotiendos;
+        }
+
+        public async Task<List<BaoCaoTienDoViewModel>> GetBaoCaoTienDo(int IdCongViec)
+        {
+            var baocaotiendos = await _context.CongViecs
+                .Where(cv => cv.IdCongViec == IdCongViec)
+                .SelectMany(cv => cv.baoCaos)
+                .Select(bc => new BaoCaoTienDoViewModel
+                {
+                    Id = bc.Id,
+                    TGNop = bc.TGNop,
+                    NgayBD = bc.NgayBD,
+                    NgayKT = bc.NgayKT,
+                    TrangThai = bc.TrangThai,
+                    Note = bc.Note,
+                    FileTienDo = bc.FileTienDo,
+                    FileNameTienDo = bc.FileNameTienDo,
+                    IdNV_ThanhVien = bc.IdNV_ThanhVien,
+                    IdCongViec = bc.IdCongViec
+                }).ToListAsync();
+            return baocaotiendos;
         }
     }
 }

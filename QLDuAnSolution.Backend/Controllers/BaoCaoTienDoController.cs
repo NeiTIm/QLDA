@@ -81,6 +81,44 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, new { Message = $"Lỗi khi lấy dữ liệu: {ex.Message}" });
             }
         }
+        [HttpGet("CongViec/{idCongViec}/ThanhVien/{idThanhVien}/BaoCaoTienDo")]
+        public async Task<IActionResult> GetBaoCaoTienDoByCongViec(int idCongViec, int idThanhVien)
+        {
+            try
+            {
+                var baoCaoTienDos = await _baoCaoTienDoService.GetBaoCaoTienDoByIdCongViec(idCongViec, idThanhVien);
+                if (baoCaoTienDos == null || !baoCaoTienDos.Any())
+                {
+                    return NotFound(new { Message = "Không tìm thấy báo cáo tiến độ nào." });
+                }
+                return Ok(baoCaoTienDos);
+            }
+            catch (Exception ex)
+            {
+                // Ghi log chi tiết lỗi
+                Console.WriteLine($"Lỗi API GetBaoCaoTienDoByCongViec: {ex.Message} \n StackTrace: {ex.StackTrace}");
+                return StatusCode(StatusCodes.Status500InternalServerError, new { Message = $"Lỗi khi lấy dữ liệu: {ex.Message}" });
+            }
+        }
+        [HttpGet("CongViec/{idCongViec}/BaoCaoTienDo")]
+        public async Task<IActionResult> GetBaoCaoTienDo(int idCongViec)
+        {
+            try
+            {
+                var baoCaoTienDos = await _baoCaoTienDoService.GetBaoCaoTienDo(idCongViec);
+                if (baoCaoTienDos == null || !baoCaoTienDos.Any())
+                {
+                    return NotFound(new { Message = "Không tìm thấy báo cáo tiến độ nào." });
+                }
+                return Ok(baoCaoTienDos);
+            }
+            catch (Exception ex)
+            {
+                // Ghi log chi tiết lỗi
+                Console.WriteLine($"Lỗi API GetBaoCaoTienDo: {ex.Message} \n StackTrace: {ex.StackTrace}");
+                return StatusCode(StatusCodes.Status500InternalServerError, new { Message = $"Lỗi khi lấy dữ liệu: {ex.Message}" });
+            }
+        }
 
         [HttpPost]
         [Consumes("multipart/form-data")]

@@ -22,7 +22,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int idDuAn)
+        public async Task<IActionResult> IndexAdmin(int idDuAn)
         {
             if (idDuAn == 0) // kiểm tra idDuAn có hợp lệ
             {
