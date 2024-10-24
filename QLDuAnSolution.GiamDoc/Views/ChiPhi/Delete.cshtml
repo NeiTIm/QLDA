@@ -1,0 +1,45 @@
+﻿@model QLDuASolution.ViewModels.Catalog.ChiPhis.ChiPhiViewModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>ChiPhiViewModel</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IdChiPhi)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IdChiPhi)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SoTienDuAn)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SoTienDuAn)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NgayGioCapNhat)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NgayGioCapNhat)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaDuAn)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDuAn)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idDuAn" value="@ViewBag.IdDuAn" />
+        <input type="hidden" name="idChiPhi" value="@Model.IdChiPhi" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+    </form>
+</div>

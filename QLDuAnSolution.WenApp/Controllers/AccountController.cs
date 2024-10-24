@@ -69,6 +69,10 @@ namespace QLDuAnSolution.WebApp.Controllers
             {
                 return Redirect($"https://localhost:7005?IdTaiKhoan={user.IdTaiKhoan}");
             }
+            else if (user.PhanQuyen == 4) // Giám đốc
+            {
+                return Redirect($"https://localhost:7051?IdTaiKhoan={user.IdTaiKhoan}");
+            }
             return View(request);
         }
 

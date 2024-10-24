@@ -30,7 +30,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QLDuAnSolution.WebApp", "QLDuAnSolution.WenApp\QLDuAnSolution.WebApp.csproj", "{9B9965E6-E794-4329-9840-B595C3E6FA25}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.ThanhVien", "QLDuAnSolution.ThanhVien\QLDuAnSolution.ThanhVien.csproj", "{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QLDuAnSolution.ThanhVien", "QLDuAnSolution.ThanhVien\QLDuAnSolution.ThanhVien.csproj", "{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.GiamDoc", "QLDuAnSolution.GiamDoc\QLDuAnSolution.GiamDoc.csproj", "{F8CF8D06-27EE-4491-A67A-884B8134E28F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -70,6 +72,10 @@ Global
 		{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8CF8D06-27EE-4491-A67A-884B8134E28F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8CF8D06-27EE-4491-A67A-884B8134E28F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8CF8D06-27EE-4491-A67A-884B8134E28F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8CF8D06-27EE-4491-A67A-884B8134E28F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -83,6 +89,7 @@ Global
 		{7388187E-8C63-4312-BC1F-0954A3E0ED89} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
 		{9B9965E6-E794-4329-9840-B595C3E6FA25} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
 		{AB03834F-D861-40B5-8B57-93A7FAAE6CB0} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
+		{F8CF8D06-27EE-4491-A67A-884B8134E28F} = {D34071DB-31CB-4AAB-A758-714116DF16E3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E4425F44-A955-44D2-BA80-8C9A6CCCDB48}

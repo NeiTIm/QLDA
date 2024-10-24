@@ -1,0 +1,48 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.CongViecs.CongViecViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    var idGiaiDoan = ViewBag.IdGiaiDoan; // Đảm bảo biến được sử dụng chính xác
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdCongViec)</th>
+            <th>@Html.DisplayNameFor(model => model.TenCongViec)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayBDCV)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayKTCV)</th>
+            <th>@Html.DisplayNameFor(model => model.MoTa)</th>
+            <th>@Html.DisplayNameFor(model => model.TrangThai)</th>
+            <th>@Html.DisplayNameFor(model => model.IdGiaiDoan)</th>
+            <th>Edit</th>
+            <th>Delete</th> <!-- Thêm cột Delete -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.IdCongViec)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenCongViec)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayBDCV)</td>
+                <td>@Html.DisplayFor(modelItem => item.NgayKTCV)</td>
+                <td>@Html.DisplayFor(modelItem => item.MoTa)</td>
+                <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec })
+                </td>
+                <td>
+                    @Html.ActionLink("Delete", "Delete", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

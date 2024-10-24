@@ -263,6 +263,22 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
 
+        [HttpGet("Search")]
+        public async Task<IActionResult> Search(string query)
+        {
+            if (string.IsNullOrEmpty(query))
+            {
+                return BadRequest("Query cannot be empty.");
+            }
+
+            var duAnList = await _dbContext.DuAns
+                .Where(d => d.TenDuAn.Contains(query)) // Tìm kiếm theo tên
+                .ToListAsync();
+
+            return Ok(duAnList);
+        }
+
+
 
     }
 
