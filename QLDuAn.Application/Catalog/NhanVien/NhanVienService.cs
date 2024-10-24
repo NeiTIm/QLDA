@@ -193,7 +193,9 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                                       TenDuAn = d.TenDuAn,
                                       TrangThai = d.TrangThai,
                                       ThoiHan = d.ThoiHan,
-                                      SoLuongNhanVien = d.SoLuongNhanVien,
+                                      SoLuongNhanVien = d.nhomPhatTriens
+                                        .SelectMany(nhom => nhom.nhanViens)
+                                        .Count(), // Sử dụng SelectMany để lấy tất cả nhân viên từ các nhóm
                                       TenCongNghe = d.TenCongNghe,
                                       PhienBan = d.PhienBan
                                   }).ToListAsync();
@@ -346,14 +348,35 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 return new List<NhanVienViewModel>();
             }
 
+            // Lấy giai đoạn của công việc cụ thể
+            var idGiaiDoan = await _context.CongViecs
+                .Where(cv => cv.IdCongViec == IdCongViec)
+                .Select(cv => cv.IdGiaiDoan)
+                .FirstOrDefaultAsync();
+
             // Lấy danh sách các nhân viên cùng nhóm với leader, nhưng chưa được phân công vào công việc cụ thể
             var nhanViens = await _context.NhanViens
                 .Where(nv => nv.IdNhomPhatTrien == nhanVienLeader.IdNhomPhatTrien &&
-                             !_context.PhanCongCongViecs.Any(pc => pc.IdNV_ThanhVien == nv.IdNhanVien))
+                             !_context.PhanCongCongViecs
+                                 .Any(pc =>
+                                     pc.IdNV_ThanhVien == nv.IdNhanVien &&
+                                     pc.CongViecId == IdCongViec))
                 .ToListAsync();
 
+            // Lọc lại danh sách nhân viên chưa có công việc trong giai đoạn đó
+            var nhanVienChuaCoCongViec = nhanViens
+                .Where(nv => !_context.PhanCongCongViecs
+                    .Join(_context.CongViecs,
+                        pc => pc.CongViecId, // Trường khóa ngoại trong PhanCongCongViecs
+                        cv => cv.IdCongViec, // Trường khóa chính trong CongViecs
+                        (pc, cv) => new { pc, cv }) // Tạo đối tượng mới với thông tin từ cả hai bảng
+                    .Any(joined =>
+                        joined.pc.IdNV_ThanhVien == nv.IdNhanVien &&
+                        joined.cv.IdGiaiDoan == idGiaiDoan)) // Kiểm tra giai đoạn
+                .ToList();
+
             // Trả về danh sách các nhân viên thỏa mãn điều kiện dưới dạng view model
-            return nhanViens.Select(nv => new NhanVienViewModel
+            return nhanVienChuaCoCongViec.Select(nv => new NhanVienViewModel
             {
                 IdNhanVien = nv.IdNhanVien,
                 HoTenNV = nv.HoTenNV,
