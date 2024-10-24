@@ -14,9 +14,13 @@
     <button type="button" class="btn btn-secondary" onclick="window.history.back();">Quay lại</button>
 </div>
 
+<div class="mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm tiêu đề..." onkeyup="filterTable()" />
+</div>
+
 <p>Số lượng báo cáo: <strong>@ViewBag.ReportCount</strong></p>
 
-<table class="table table-hover table-bordered">
+<table class="table table-hover table-bordered" id="accountTable">
     <thead class="thead-dark">
         <tr>
             <th>@Html.DisplayNameFor(model => model.IdBaoCao)</th>
@@ -73,3 +77,22 @@
         }
     </tbody>
 </table>
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("accountTable");
+        var trs = table.getElementsByTagName("tr");
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) {
+            var td = trs[i].getElementsByTagName("td")[1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none"; // Hiển thị hoặc ẩn hàng
+            }
+        }
+    }
+</script>

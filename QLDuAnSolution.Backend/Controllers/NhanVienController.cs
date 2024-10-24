@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
 using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuAnSolution.Data.EF;
 using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
@@ -15,9 +17,11 @@ namespace QLDuAnSolution.Backend.Controllers
     public class NhanVienController : ControllerBase
     {
         private readonly INhanVienService _nhanVienService;
-        public NhanVienController(INhanVienService nhanVienService)
+        private readonly QLDuAnDBContext _dbContext; // Khai báo DbContext
+        public NhanVienController(INhanVienService nhanVienService, QLDuAnDBContext dbContext)
         {
             _nhanVienService = nhanVienService;
+            _dbContext = dbContext;
         }
 
         [HttpGet]
