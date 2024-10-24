@@ -63,7 +63,7 @@ namespace QLDuAnSolution.Admin.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Details(int idBaoCao)
+        public async Task<IActionResult> DetailsLeader(int idBaoCao, int idDuAn, int idNhanVien)
         {
             if (idBaoCao <= 0) // Kiểm tra idBaoCao có hợp lệ
             {
@@ -106,12 +106,14 @@ namespace QLDuAnSolution.Admin.Controllers
             ViewBag.FileNameBaoCao = baoCaoViewModel.FileNameBaoCao;
             ViewBag.IdDuAn = baoCaoViewModel.IdDuAn;
             ViewBag.IdNhanVien_Leader = baoCaoViewModel.IdNhanVien_Leader;
+
+          
             // Trả về view với thông tin báo cáo
             return View();
         }
 
         [HttpGet]
-        public async Task<IActionResult> DownloadFile(int id)
+        public async Task<IActionResult> DownloadFileLeader(int id)
         {
             if (id <= 0) // Kiểm tra id có hợp lệ
             {
@@ -150,7 +152,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Update(int idBaoCao)
+        public async Task<IActionResult> Edit(int idBaoCao, int idDuAn, int idNhanVien)
         {
             if (idBaoCao <= 0) // Kiểm tra idBaoCao có hợp lệ
             {
@@ -186,12 +188,13 @@ namespace QLDuAnSolution.Admin.Controllers
             {
                 return NotFound($"Báo cáo với ID {idBaoCao} không tồn tại.");
             }
-
+            ViewBag.IdDuAn = baoCaoViewModel.IdDuAn;
+            ViewBag.IdNhanVien_Leader = baoCaoViewModel.IdNhanVien_Leader;
             // Trả về view với thông tin báo cáo để chỉnh sửa
             return View(baoCaoViewModel);
         }
         [HttpPost]
-        public async Task<IActionResult> Update(BaoCaoViewModel baoCaoViewModel, IFormFile fileBaoCaos, int idDuAn)
+        public async Task<IActionResult> Edit(BaoCaoViewModel baoCaoViewModel, IFormFile fileBaoCaos, int idDuAn)
         {
             if (!ModelState.IsValid) // Kiểm tra nếu model không hợp lệ
             {
@@ -221,7 +224,7 @@ namespace QLDuAnSolution.Admin.Controllers
                 // Nếu API trả về thành công, chuyển hướng về trang Index
                 if (httpResponse.IsSuccessStatusCode)
                 {
-                    return RedirectToAction("Index", new { idDuAn = baoCaoViewModel.IdDuAn });
+                    return RedirectToAction("IndexLeader", new { idDuAn = baoCaoViewModel.IdDuAn });
                 }
                 else
                 {
@@ -301,6 +304,35 @@ namespace QLDuAnSolution.Admin.Controllers
             ViewBag.IdNhanVien = idDuAn; // Đặt lại idNhanVien vào ViewBag
 
             return View(request); // Trả về lại form nếu có lỗi
+        }
+
+
+        //Delete
+        [HttpPost]
+        public async Task<IActionResult> DeleteLeader(int idDuAn, int idBaoCao)
+        {
+            try
+            {
+                // Thực hiện việc xóa bằng API hoặc trong database
+                var response = await _httpClient.DeleteAsync($"{_httpClient.BaseAddress}/BaoCao/{idDuAn}/baocaos/{idBaoCao}");
+
+                if (response.IsSuccessStatusCode)
+                {
+                    //return Json(new { success = true });
+                    return RedirectToAction("Index", new { idDuAn, idBaoCao });
+                }
+                else
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    return Json(new { success = false, message = "Lỗi khi xóa báo cáo: " + errorContent });
+                    //return View();
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Đã có lỗi xảy ra: " + ex.Message });
+
+            }
         }
     }
     }

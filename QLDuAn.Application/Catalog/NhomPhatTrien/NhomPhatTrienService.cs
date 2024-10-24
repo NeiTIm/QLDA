@@ -138,6 +138,7 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
                 NgaySinh = nv.NgaySinh,
                 NgayGiaNhap = nv.NgayGiaNhap,
                 SoNamKinhNghiem = nv.SoNamKinhNghiem,
+                VaiTro=nv.VaiTro,
                 IdNhomPhatTrien = nv.IdNhomPhatTrien,
                 IdTaiKhoan = nv.IdTaiKhoan
             }).ToList();

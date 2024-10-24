@@ -25,5 +25,8 @@ namespace QLDuASolution.ViewModels.Catalog.BaoCao
         public int IdNhanVien_Leader { get; set; }
         public int IdDuAn { get; set; }
 
+
+
+
     }
 }

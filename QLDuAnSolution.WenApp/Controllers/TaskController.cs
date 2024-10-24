@@ -342,6 +342,47 @@ namespace QLDuAnSolution.WebApp.Controllers
 
             return View(congViecViewModels);
         }
+        [HttpGet]
+        public async Task<IActionResult> TaskLeader(int IdGiaiDoan, int IdNhanVien, int IdCongViec)
+        {
+            var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
+            var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdTaiKhoan == idTaiKhoan);
+            var idNhanVien = nhanVien.IdNhanVien;
+            List<CongViecViewModel> congViecViewModels = new List<CongViecViewModel>();
+
+            try
+            {
+                // Kiểm tra xem IdDuAn có đúng hay không
+                Console.WriteLine($"Dự án ID: {IdGiaiDoan}");
+                ViewBag.IdNhanVien = idNhanVien;
+                ViewBag.IdCongViec = IdCongViec;
+
+                // Gọi API hoặc truy vấn DB để lấy giai đoạn của dự án theo IdDuAn
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{idNhanVien}/giaidoan/{IdGiaiDoan}/congviec");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    congViecViewModels = JsonConvert.DeserializeObject<List<CongViecViewModel>>(data);
+
+                    // Kiểm tra xem dữ liệu đã được lấy đúng chưa
+                    if (congViecViewModels == null || !congViecViewModels.Any())
+                    {
+                        ViewBag.ErrorMessage = "Không có giai đoạn cho dự án này.";
+                    }
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
+            }
+
+            return View(congViecViewModels);
+        }
 
     }
 }
