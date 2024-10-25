@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Danh Sách Giai Đoạn";
     var idDuAn = ViewBag.IdDuAn;
+    var idGiaiDoan = ViewBag.IdGiaiDoan;
 }
 
 <h1 class="text-center mb-4">Danh Sách Giai Đoạn</h1>
@@ -42,6 +43,9 @@
                         </td>
                         <td>
                             <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("Index", "Task", new { IdGiaiDoan = item.IdGiaiDoan })'">Xem Công Việc</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("TaskLeader", "Task", new { IdGiaiDoan = item.IdGiaiDoan })'">Xem Công Việc Cua Ban</button>
                         </td>
                         <td>
                             <button class="btn btn-success btn-sm" onclick="location.href='@Url.Action("Create", "Task", new { id = item.IdGiaiDoan })'">Tạo Công Việc</button>

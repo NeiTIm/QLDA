@@ -1,5 +1,10 @@
-var builder = WebApplication.CreateBuilder(args);
+using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Data.EF;
 
+var builder = WebApplication.CreateBuilder(args);
+// Thêm d?ch v? DbContext
+builder.Services.AddDbContext<QLDuAnDBContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("QLDuAnDatabase")));
 builder.Services.AddControllersWithViews()
     .AddSessionStateTempDataProvider(); // Thêm dòng này
 

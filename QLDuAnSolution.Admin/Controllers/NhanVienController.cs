@@ -54,6 +54,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
 
+
         [HttpGet]
         public async Task<IActionResult> Details(int idNhanVien)
         {
@@ -287,7 +288,6 @@ namespace QLDuAnSolution.Admin.Controllers
             return RedirectToAction("Index", "NhanVien"); // Redirect even if there's an error to keep the flow.
         }
 
-
-
+        
     }
 }

@@ -7,7 +7,30 @@
 }
 
 <h1 class="text-center mb-4">Danh Sách Giai Đoạn</h1>
+<style>
+    .badge {
+        padding: 0.5em;
+        border-radius: 0.5em;
+        font-size: 0.9em;
+        color: white;
+    }
 
+    .badge-success {
+        background-color: #28a745; /* Xanh lá cây cho "Đang diễn ra" */
+    }
+
+    .badge-primary {
+        background-color: #007bff; /* Xanh dương cho "Đã hoàn thành" */
+    }
+
+    .badge-warning {
+        background-color: #ffc107; /* Vàng cho "Chưa bắt đầu" */
+    }
+
+    .badge-danger {
+        background-color: #dc3545; /* Đỏ cho trạng thái khác */
+    }
+</style>
 <div class="container">
     <div class="table-responsive">
         <table class="table table-striped table-bordered" style="border: 2px solid black; border-radius: 8px;">
@@ -28,7 +51,25 @@
                 {
                     <tr>
                         <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
-                        <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
+                        <td>
+                            @if (item.TrangThai == "Đang diễn ra")
+                            {
+                                <span class="badge badge-success">@item.TrangThai</span>
+                            }
+                            else if (item.TrangThai == "Đã hoàn thành")
+                            {
+                                <span class="badge badge-primary">@item.TrangThai</span>
+                            }
+                            else if (item.TrangThai == "Chưa bắt đầu")
+                            {
+                                <span class="badge badge-warning">@item.TrangThai</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">@item.TrangThai</span>
+                            }
+                        </td>
                         <td>@Html.DisplayFor(modelItem => item.TenGiaiDoan)</td>
                         <td>@Html.DisplayFor(modelItem => item.Note)</td>
                         <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>

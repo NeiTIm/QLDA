@@ -10,7 +10,11 @@
     <a asp-action="Create" class="btn btn-primary">Thêm nhân viên mới</a> <!-- Nút tạo mới -->
 </p>
 
-<table class="table">
+<div class="mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm nhân viên..." onkeyup="filterTable()" />
+</div>
+
+<table class="table" id="accountTable">
     <thead>
         <tr>
             <th>
@@ -62,8 +66,28 @@
                     <a asp-action="Details" asp-route-idNhanVien="@item.IdNhanVien" class="btn btn-info btn-sm">Chi tiết</a>
                     <a asp-action="Delete" asp-controller="NhanVien" asp-route-Id="@item.IdNhanVien" class="btn btn-danger btn-sm mx-1" title="Xóa ">Xóa</a>
                 </td>
-              
+
             </tr>
         }
     </tbody>
 </table>
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase(); // Chuyển giá trị tìm kiếm thành chữ thường
+        var table = document.getElementById("accountTable"); // Lấy bảng có id là "accountTable"
+        var trs = table.getElementsByTagName("tr"); // Lấy tất cả các hàng trong bảng
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) { // Bắt đầu từ 1 để bỏ qua hàng tiêu đề
+            var td = trs[i].getElementsByTagName("td")[0, 1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText; // Lấy giá trị văn bản từ ô
+                // Hiển thị hoặc ẩn hàng dựa trên giá trị tìm kiếm
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none";
+            }
+        }
+    }
+</script>

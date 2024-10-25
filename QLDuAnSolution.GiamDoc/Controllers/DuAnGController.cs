@@ -20,36 +20,47 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
                 };
             }
 
-            [HttpGet]
-            public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index(string searchString)
+        {
+            List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
+            try
             {
-                List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
-                try
-                {
-                    HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
 
-                    if (httpResponse.IsSuccessStatusCode)
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
+                    // Nếu có giá trị tìm kiếm, lọc danh sách
+                    if (!string.IsNullOrEmpty(searchString))
                     {
-                        string data = await httpResponse.Content.ReadAsStringAsync();
-                        duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
-                    }
-                    else
-                    {
-                        // Nếu API trả về lỗi
-                        ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                        duAnViewModels = duAnViewModels
+                            .Where(d => d.TenDuAn.Contains(searchString, StringComparison.OrdinalIgnoreCase))
+                            .ToList();
                     }
                 }
-                catch (Exception ex)
+                else
                 {
-                    // Nếu có ngoại lệ
-                    ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+                    // Nếu API trả về lỗi
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
                 }
-
-                // Truyền dữ liệu vào View
-                return View(duAnViewModels);
+            }
+            catch (Exception ex)
+            {
+                // Nếu có ngoại lệ
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
             }
 
-            [HttpGet]
+            // Lưu giá trị tìm kiếm trong ViewData để giữ lại giá trị trong ô tìm kiếm
+            ViewData["CurrentFilter"] = searchString;
+
+            // Truyền dữ liệu vào View
+            return View(duAnViewModels);
+        }
+
+
+        [HttpGet]
             public IActionResult Create(int id)  
             {
                 ViewBag.IdDuAn = id;
@@ -205,6 +216,37 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
 
             return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Search(string searchQuery)
+        {
+            List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
+            try
+            {
+                // Gửi yêu cầu GET tới API kèm theo query tìm kiếm
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/DuAn/Search?query={searchQuery}");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+            }
+
+            // Truyền dữ liệu vào View
+            return View("Index", duAnViewModels); // Sử dụng lại view Index để hiển thị kết quả
+        }
+
+
 
     }
 }
