@@ -140,6 +140,18 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
             }
         }
 
+        [HttpGet("giaidoan/{idGiaiDoan}/progress")]
+        public async Task<IActionResult> GetGiaiDoanProgress(int idGiaiDoan)
+        {
+            var progress = await _giaiDoanService.CalculateProgress(idGiaiDoan);
+
+            if (progress == 0)
+            {
+                return NotFound("No tasks found or progress is 0%");
+            }
+
+            return Ok(progress);
+        }
 
 
     }
