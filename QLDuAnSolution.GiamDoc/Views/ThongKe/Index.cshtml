@@ -1,0 +1,228 @@
+﻿<div class="ecommerce-widget">
+    <div class="row">
+        @foreach (var role in new[] { ("Admin", ViewBag.TotalAdmin), ("Leader", ViewBag.TotalLeader), ("Nhân viên", ViewBag.TotalNhanVien), ("Giám đốc", ViewBag.TotalGiamDoc) })
+        {
+            <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                <div class="card custom-card">
+                    <div class="card-body">
+                        <h5 class="text-muted">Tổng số lượng @role.Item1</h5>
+                        <div class="metric-value d-inline-block">
+                            <h1 class="mb-1">@role.Item2</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="dashboard-stats">
+        <h3>Thống kê hệ thống</h3>
+        <ul>
+            @foreach (var stat in new[] {
+            ("Dự án", ViewBag.TotalProjects),
+            ("Báo cáo", ViewBag.TotalReports),
+            ("Nhân viên", ViewBag.TotalEmployees),
+            ("Công việc", ViewBag.TotalTasks),
+            ("Giai đoạn", ViewBag.TotalPhases),
+            ("Báo cáo tiến độ", ViewBag.TotalProgressReports),
+            ("Nhóm phát triển", ViewBag.TotalTeams)
+            })
+            {
+                <li>Tổng số @stat.Item1: @stat.Item2</li>
+            }
+        </ul>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thống kê nhân viên</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="overviewChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thống kê hệ thống</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="systemStatsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+            <div class="card border-3 border-top border-top-primary">
+                <div class="card-body">
+                    <h5 class="text-muted">Tổng doanh thu cửa công ty</h5>
+                    <div class="metric-value d-inline-block">
+                        <h1 class="mb-1">@ViewBag.TotalCosts $</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thống kê tổng chi phí</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chiphiChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (ViewBag.DuAnChamTienDo != null && ViewBag.TenDuAnChamTienDo != null)
+        {
+            foreach (var project in new[] {
+        ("Số lượng dự án đang chậm tiến độ", ViewBag.DuAnChamTienDo),
+        ("Các dự án đang chậm tiến độ", ViewBag.TenDuAnChamTienDo)
+        })
+            {
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                    <div class="card border-3 border-top border-top-primary">
+                        <div class="card-body">
+                            <h5 class="text-muted">@project.Item1</h5>
+                            <div class="metric-value d-inline-block">
+                                <h1 class="mb-1">
+                                    @if (project.Item1 == "Số lượng dự án đang chậm tiến độ")
+                                    {
+                                        @project.Item2
+                                    }
+                                    else if (project.Item1 == "Các dự án đang chậm tiến độ")
+                                    {
+                                        @string.Join(", ", ViewBag.TenDuAnChamTienDo)
+                                    }
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">No data available.</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var overviewCtx = document.getElementById('overviewChart').getContext('2d');
+            var overviewChart = new Chart(overviewCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Admin', 'Leader', 'Nhân Viên', 'Giám đốc'],
+                    datasets: [{
+                        label: 'Tổng số lượng',
+                        data: [@ViewBag.TotalAdmin, @ViewBag.TotalLeader, @ViewBag.TotalNhanVien, @ViewBag.TotalGiamDoc],
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    },
+                    tooltips: {
+                        enabled: true
+                    },
+                    legend: {
+                        display: true
+                    }
+                }
+            });
+
+            var statsCtx = document.getElementById('systemStatsChart').getContext('2d');
+            var systemStatsChart = new Chart(statsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Dự án', 'Báo cáo', 'Nhân viên', 'Công việc', 'Giai đoạn', 'Báo cáo tiến độ', 'Nhóm phát triển'],
+                    datasets: [{
+                        label: 'Tổng số lượng',
+                        data: [
+        @ViewBag.TotalProjects,
+        @ViewBag.TotalReports,
+        @ViewBag.TotalEmployees,
+        @ViewBag.TotalTasks,
+        @ViewBag.TotalPhases,
+        @ViewBag.TotalProgressReports,
+        @ViewBag.TotalTeams
+                                ],
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    },
+                    tooltips: {
+                        enabled: true
+                    },
+                    legend: {
+                        display: true
+                    }
+                }
+            });
+
+            var costCtx = document.getElementById('chiphiChart').getContext('2d');
+            var chiphiChart = new Chart(costCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Chi phí'],
+                    datasets: [{
+                        label: 'Tổng số chi phí',
+                        data: [@ViewBag.TotalCosts],
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    },
+                    tooltips: {
+                        enabled: true
+                    },
+                    legend: {
+                        display: true
+                    }
+                }
+            });
+        });
+    </script>
+}

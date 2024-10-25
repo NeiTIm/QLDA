@@ -17,5 +17,8 @@ namespace QLDuAnSolution.Application.Catalog.ChiPhi
 
         Task<ChiPhiViewModel> GetById(int IdChiPhi);
         Task<List<ChiPhiViewModel>> GetByIdDuAn(int IdDuAn);
+        Task<decimal> GetTongChiPhiByDuAnId(int idDuAn);
+        // Phương thức thống kê
+        Task<List<ThayDoiChiPhiViewModel>> ThongKeThayDoiChiPhiAsync();
     }
 }

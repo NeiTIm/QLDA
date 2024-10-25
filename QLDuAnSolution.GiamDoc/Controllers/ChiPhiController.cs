@@ -1,24 +1,110 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
+using QLDuAnSolution.Data.EF;
+using QLDuAnSolution.Data.Entities;
 using QLDuASolution.ViewModels.Catalog.ChiPhis;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System.Reflection;
 using System.Text;
 
+
 namespace QLDuAnSolution.GiamDoc.Controllers
 {
-    public class ChiPhiGController : Controller
+   
+    public class ChiPhiController : Controller
     {
+        private readonly QLDuAnDBContext _context;
         private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
         private readonly HttpClient _httpClient;
-        public ChiPhiGController()
+        public ChiPhiController(QLDuAnDBContext context)
         {
+            _context = context;
             _httpClient = new HttpClient
             {
                 BaseAddress = baseAddress
             };
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> ThayDoiChiPhi()
+        {
+            List<ThayDoiChiPhiViewModel> thayDoiChiPhiViewModels = new List<ThayDoiChiPhiViewModel>();
+
+            try
+            {
+                // Lấy dữ liệu từ cơ sở dữ liệu, bao gồm thông tin dự án
+                var chiPhiList = await _context.ChiPhis
+                    .Include(c => c.DuAn) // Bao gồm thông tin từ bảng DuAn
+                    .Select(c => new ThayDoiChiPhiViewModel
+                    {
+                        MaDuAn = c.MaDuAn,
+                        TenDuAn = c.DuAn.TenDuAn, // Lấy tên dự án
+                        NgayGioCapNhat = c.NgayGioCapNhat, // Ngày giờ cập nhật
+                        SoTienThayDoi = c.SoTienDuAn // Số tiền thay đổi
+                    })
+                    .OrderBy(c => c.NgayGioCapNhat) // Sắp xếp theo ngày giờ
+                    .ToListAsync();
+
+                // Gán kết quả cho view model
+                if (chiPhiList == null || !chiPhiList.Any())
+                {
+                    ViewBag.ErrorMessage = "Không có thay đổi chi phí cho dự án này.";
+                }
+                else
+                {
+                    thayDoiChiPhiViewModels = chiPhiList;
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
+            }
+
+            return View(thayDoiChiPhiViewModels);
+        }
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> TongChiPhi()
+        {
+            // Lấy danh sách tất cả các dự án
+            var duAns = await _context.DuAns.ToListAsync();
+
+            // Tạo dictionary để lưu chi phí theo từng dự án
+            var chiPhiTheoDuAn = new Dictionary<int, double>();
+
+            // Duyệt qua từng dự án và lấy tổng chi phí
+            foreach (var duAn in duAns)
+            {
+
+                // Gọi API hoặc truy vấn DB để lấy tổng chi phí của từng dự án
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/ChiPhi/{duAn.IdDuAn}/tongchiphi");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    var chiPhi = JsonConvert.DeserializeObject<double>(data);
+
+                    // Lưu chi phí theo IdDuAn vào dictionary
+                    chiPhiTheoDuAn[duAn.IdDuAn] = chiPhi;
+                }
+                else
+                {
+                    chiPhiTheoDuAn[duAn.IdDuAn] = 0; // Nếu không có chi phí, đặt giá trị mặc định là 0
+                }
+            }
+
+            // Truyền danh sách dự án và chi phí vào ViewBag
+            ViewBag.ChiPhiTheoDuAn = chiPhiTheoDuAn;
+            ViewBag.DuAns = duAns;
+
+            return View();
         }
 
         [HttpGet]

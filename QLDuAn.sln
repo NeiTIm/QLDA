@@ -33,6 +33,9 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QLDuAnSolution.ThanhVien", "QLDuAnSolution.ThanhVien\QLDuAnSolution.ThanhVien.csproj", "{AB03834F-D861-40B5-8B57-93A7FAAE6CB0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLDuAnSolution.GiamDoc", "QLDuAnSolution.GiamDoc\QLDuAnSolution.GiamDoc.csproj", "{F8CF8D06-27EE-4491-A67A-884B8134E28F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{7388187E-8C63-4312-BC1F-0954A3E0ED89} = {7388187E-8C63-4312-BC1F-0954A3E0ED89}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

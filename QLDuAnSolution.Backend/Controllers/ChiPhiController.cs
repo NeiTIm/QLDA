@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QLDuAnSolution.Application.Catalog.ChiPhi;
 using QLDuAnSolution.Application.Catalog.GiaiDoan;
+using QLDuAnSolution.Utilities.Exeptions;
 using QLDuASolution.ViewModels.Catalog.ChiPhis;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 
@@ -41,6 +42,20 @@ namespace QLDuAnSolution.Backend.Controllers
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{idDuAn}/tongchiphi")]
+        public async Task<IActionResult> GetTongChiPhiByDuAnId(int idDuAn)
+        {
+            try
+            {
+                var tongChiPhi = await _chiPhiService.GetTongChiPhiByDuAnId(idDuAn);
+                return Ok(tongChiPhi);
+            }
+            catch (DuAnExeption ex)
+            {
+                return NotFound(new { Message = ex.Message });
             }
         }
 
@@ -144,5 +159,27 @@ namespace QLDuAnSolution.Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error deleting DuAn: {ex.Message}");
             }
         }
+        [HttpGet("thongke/thaydoichiphi")]
+        public async Task<ActionResult> ThongKeThayDoiChiPhi()
+        {
+            try
+            {
+                // Gọi service để lấy dữ liệu thống kê số lần thay đổi chi phí theo dự án
+                var thongKeChiPhi = await _chiPhiService.ThongKeThayDoiChiPhiAsync();
+
+                // Kiểm tra xem kết quả có trống hay không
+                if (thongKeChiPhi == null || !thongKeChiPhi.Any())
+                    return NotFound("Không tìm thấy thay đổi chi phí cho các dự án");
+
+                // Trả về kết quả thống kê
+                return Ok(thongKeChiPhi);
+            }
+            catch (Exception ex)
+            {
+                // Trường hợp lỗi, trả về mã lỗi và thông báo
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Lỗi trong quá trình thống kê: {ex.Message}");
+            }
+        }
+
     }
 }

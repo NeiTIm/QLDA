@@ -165,5 +165,35 @@ namespace QLDuAnSolution.Application.Catalog.ChiPhi
             return result > 0 ? chiphi.IdChiPhi : 0;
 
         }
+        public async Task<decimal> GetTongChiPhiByDuAnId(int idDuAn)
+        {
+            // Kiểm tra dự án có tồn tại hay không
+            var duAn = await _context.DuAns.FindAsync(idDuAn);
+            if (duAn == null)
+            {
+                throw new DuAnExeption($"Cannot find a duan with id: {idDuAn}");
+            }
+
+            // Tính tổng chi phí cho dự án có IdDuAn
+            var tongChiPhi = await _context.ChiPhis
+                .Where(cp => cp.MaDuAn == idDuAn)
+                .SumAsync(cp => cp.SoTienDuAn);
+
+            return tongChiPhi;
+        }
+        public async Task<List<ThayDoiChiPhiViewModel>> ThongKeThayDoiChiPhiAsync()
+        {
+            var result = await _context.ChiPhis
+                                       .GroupBy(cp => cp.MaDuAn)
+                                       .Select(g => new ThayDoiChiPhiViewModel
+                                       {
+                                           MaDuAn = g.Key,
+                                           SoLanThayDoi = g.Count() // Đếm số lần thay đổi chi phí
+                                       })
+                                       .ToListAsync();
+
+            return result;
+        }
+
     }
 }
