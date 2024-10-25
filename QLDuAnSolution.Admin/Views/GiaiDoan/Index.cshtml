@@ -10,7 +10,11 @@
 <div class="container mt-5">
     <h1 class="text-center">Danh Sách Giai Đoạn</h1>
 
-    <table class="table table-striped table-bordered mt-4">
+    <div class="mb-3">
+        <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm giai đoạn..." onkeyup="filterTable()" />
+    </div>
+
+    <table class="table table-striped table-bordered mt-4" id="accountTable">
         <thead class="thead-dark">
             <tr>
                 <th>@Html.DisplayNameFor(model => model.TrangThai)</th>
@@ -74,3 +78,22 @@
         <a asp-action="Index" asp-controller="DuAn" class="btn btn-secondary">Quay lại</a>
     </div>
 </div>
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("accountTable");
+        var trs = table.getElementsByTagName("tr");
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) {
+            var td = trs[i].getElementsByTagName("td")[1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none"; // Hiển thị hoặc ẩn hàng
+            }
+        }
+    }
+</script>

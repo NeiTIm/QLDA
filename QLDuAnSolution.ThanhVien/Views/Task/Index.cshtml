@@ -41,12 +41,29 @@ else
                     <td>@Html.DisplayFor(modelItem => item.NgayBDCV)</td>
                     <td>@Html.DisplayFor(modelItem => item.NgayKTCV)</td>
                     <td>@Html.DisplayFor(modelItem => item.MoTa)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                    <td>
+                        <strong>Trạng Thái:</strong>
+                        <span>
+                            @{
+                                // Initialize a variable to hold the status message
+                                string statusMessage = item.TrangThai switch
+                                {
+                                    1 => "Đang hoạt động",
+                                    0 => "Chưa bắt đầu",
+                                    2 => "Hoàn thành",
+                                    _ => "Không xác định" // Default case for unexpected values
+                                };
+                            }
+                            @statusMessage
+                        </span>
+                    </td>
                     <td>@Html.DisplayFor(modelItem => item.IdGiaiDoan)</td>
-
+                    <td>
+                        @Html.ActionLink("EditTrangThaiCongViec", "EditTrangThaiCongViecNV", "Task", new { IdGiaiDoan = idGiaiDoan, IdCongViec = item.IdCongViec })
+                    </td>
                        <td>
                     <a href="javascript:void(0);" class="btn btn-primary" data-id="@item.IdCongViec" onclick="moveToBaoCaoTienDo(this);">
-                        Xem tiến độ
+                        Xem báo cáo
                     </a>
                 </td>
                 </tr>
