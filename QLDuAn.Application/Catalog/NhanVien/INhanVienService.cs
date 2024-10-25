@@ -37,5 +37,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
         Task<List<NhanVienViewModel>> GetIdNVChungNhomChuaCoCongViec(int IdNhanVienLeader, int IdCongViec);
 
         Task<List<CongViecViewModel>> GetIdCongViecCuaNV(int IdNhanVien, int IdGiaiDoan);
+
+        Task<List<NhomPhatTrienViewModel>> GetByIdNhomPT(int IdNhanVien);
     }
 }

@@ -1,0 +1,64 @@
+﻿/* Thiết lập nền trang và kiểu chữ */
+body {
+    background-color: #f7f7f7; /* Nền trang nhẹ nhàng */
+    font-family: 'Baloo Paaji 2', sans-serif; /* Sử dụng kiểu chữ Baloo Paaji 2 */
+    color: #333; /* Màu chữ tối */
+}
+
+/* Định dạng tiêu đề */
+h1 {
+    color: #202730;
+    text-align: center;
+    margin-top: 40px;
+    font-weight: 600;
+    font-size: 36px;
+}
+
+/* Định dạng tiêu đề phụ */
+h4 {
+    text-align: center;
+    color: #555; /* Màu xám cho tiêu đề phụ */
+}
+
+/* Định dạng form */
+.form-group {
+    margin-bottom: 1.5rem; /* Khoảng cách giữa các trường */
+}
+
+/* Định dạng nhãn */
+.control-label {
+    font-weight: bold; /* Làm đậm nhãn */
+    margin-bottom: 0.5rem; /* Khoảng cách dưới nhãn */
+}
+
+/* Định dạng input */
+.form-control {
+    border: 1px solid #ced4da; /* Đường viền sáng */
+    border-radius: 0.25rem; /* Bo tròn góc */
+    box-shadow: none; /* Bỏ bóng đổ */
+}
+
+/* Định dạng nút submit */
+.btn-primary {
+    background-color: #007bff; /* Màu nền xanh */
+    border-color: #007bff; /* Đường viền xanh */
+    width: 100%; /* Nút chiếm chiều rộng 100% */
+    padding: 10px; /* Padding cho nút */
+}
+
+    .btn-primary:hover {
+        background-color: #0056b3; /* Màu khi hover */
+        border-color: #004085; /* Đường viền khi hover */
+    }
+
+/* Định dạng liên kết quay lại */
+a {
+    display: inline-block; /* Hiển thị inline-block */
+    margin-top: 20px; /* Khoảng cách trên */
+    text-align: center; /* Căn giữa */
+    color: #007bff; /* Màu xanh cho liên kết */
+}
+
+    a:hover {
+        text-decoration: underline; /* Gạch chân khi hover */
+    }

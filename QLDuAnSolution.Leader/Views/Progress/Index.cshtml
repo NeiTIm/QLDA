@@ -1,0 +1,80 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.BaoCaoTienDo.BaoCaoTienDoViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý báo cáo tiến độ";
+    var idNhanVien = ViewBag.IdNhanVien;
+}
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+<link href="~/css/duan.css" rel="stylesheet" />
+
+<h1 class="text-center">Danh sách báo cáo tiến độ</h1>
+
+<div class="d-flex  align-items-center justify-content-centers">
+    <button type="button" class="btn btn-secondary m-3" onclick="window.history.back();">Quay lại</button>
+    <a href="@Url.Action("Create", "Progress", new {idNhanVien = @idNhanVien})" class="btn btn-primary">
+        Tạo
+    </a>
+</div>
+
+
+
+
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Thời gian nộp</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Trạng thái</th>
+            <th>Note</th>
+            <th>File báo cáo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6">
+                    <p class="text-center">Không có báo cáo tiến độ nào cho dự án này.</p>
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var baoCao in Model)
+            {
+                if (baoCao.IdNV_ThanhVien == @idNhanVien)
+                {
+                    <tr>
+                        <td>@baoCao.TGNop</td>
+                        <td>@baoCao.NgayBD.ToString("dd/MM/yyyy")</td>
+                        <td>@baoCao.NgayKT.ToString("dd/MM/yyyy")</td>
+                        <td>@baoCao.TrangThai</td>
+                        <td>@baoCao.Note</td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>@Html.DisplayFor(modelItem => baoCao.FileNameTienDo)</span>
+                                @if (!string.IsNullOrEmpty(baoCao.FileNameTienDo))
+                                {
+                                    <a href="@Url.Action("DownloadFile", "Progress", new { tgNop = baoCao.TGNop })" class="btn btn-success">
+                                        Tải xuống
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Không có file</span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+            }
+        }
+
+    </tbody>
+</table>

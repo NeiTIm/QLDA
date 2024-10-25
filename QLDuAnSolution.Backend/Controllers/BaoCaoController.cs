@@ -97,7 +97,7 @@ namespace QLDuAnSolution.Backend.Controllers
 
                 var affectedResult = await _baoCaoService.Update(request);
                 if (affectedResult == 0)
-                    return NotFound($"Cannot update BaoCao with Id {request.MaBaoCao}");
+                    return NotFound($"Cannot update BaoCao with Id {request.IdBaoCao}");
 
                 return Ok("Update successful");
             }

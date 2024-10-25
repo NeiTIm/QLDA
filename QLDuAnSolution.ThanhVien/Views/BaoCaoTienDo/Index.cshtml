@@ -1,0 +1,122 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.BaoCaoTienDo.BaoCaoTienDoViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý báo cáo tiến độ";
+    var idCongViec = ViewBag.IdCongViec;
+    var idThanhVien = ViewBag.IdThanhVien;
+}
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+<link href="~/css/duan.css" rel="stylesheet" />
+
+<h1 class="text-center">Danh sách báo cáo tiến độ</h1>
+
+<div class="d-flex  align-items-center justify-content-centers">
+    <div class="mb-3 p-2">
+        <a onclick="window.history.back();" class="btn btn-secondary">Quay lại</a>
+    </div>
+    <div class="mb-3 p-2">
+        <a href="@Url.Action("Create", "BaoCaoTienDo", new { idCongViec = ViewBag.IdCongViec, idThanhVien = ViewBag.IdThanhVien })" class="btn btn-primary">Tạo</a>
+    </div>
+
+</div>
+
+
+
+
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Id</th>
+            <th>Thời gian nộp</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Trạng thái</th>
+            <th>Note</th>
+            <th>File báo cáo</th>
+            <th colspan="2">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6">
+                    <p class="text-center">Không có báo cáo tiến độ nào cho dự án này.</p>
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var baoCao in Model)
+            {
+                if (baoCao.IdCongViec == idCongViec && baoCao.IdNV_ThanhVien == idThanhVien)
+                {
+                    <tr>
+                        <td>@baoCao.Id</td>
+                        <td>@baoCao.TGNop</td>
+                        <td>@baoCao.NgayBD.ToString("dd/MM/yyyy")</td>
+                        <td>@baoCao.NgayKT.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @switch (baoCao.TrangThai)
+                            {
+                                case "0":
+                                    {
+                                        <p class="btn btn-secondary">To do</p>
+                                        break;
+                                    }
+                                case "1":
+                                    {
+                                        <p class="btn btn-warning">In progress</p>
+                                        break;
+                                    }
+                                case "2":
+                                    {
+                                        <p class="btn btn-success">Done</p>
+                                        break;
+                                    }
+                            }
+                        </td>
+                        <td>@baoCao.Note</td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>@Html.DisplayFor(modelItem => baoCao.FileNameTienDo)</span>
+                                @if (!string.IsNullOrEmpty(baoCao.FileNameTienDo))
+                                {
+                                    <a href="@Url.Action("DownloadFile", "BaoCaoTienDo", new { id = baoCao.Id })" class="btn btn-success">
+                                        Tải xuống
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Không có file</span>
+                                }
+                            </div>
+                        </td>
+                        <td colspan="1" class="m-auto">
+                            <a class="btn btn-primary" href="@Url.Action("Edit", "BaoCaoTienDo", new { id = baoCao.Id, idCongViec = idCongViec, idThanhVien = idThanhVien })">
+                                Sửa
+                            </a>
+                        </td>
+                        <td colspan="1">
+
+                            <form asp-action="Delete" asp-controller="BaoCaoTienDo" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa không?');">
+                                <input type="hidden" name="id" value="@baoCao.Id" />
+                                <input type="hidden" name="idCongViec" value="@baoCao.IdCongViec" />
+                                <input type="hidden" name="idThanhVien" value="@ViewBag.IdThanhVien" />  <!-- Thêm đầu vào idNhanVien -->
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash-alt"></i> Xóa
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+
+            }
+        }
+
+    </tbody>
+</table>

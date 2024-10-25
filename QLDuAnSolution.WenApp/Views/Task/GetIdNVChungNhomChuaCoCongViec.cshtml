@@ -1,0 +1,78 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel>
+
+@{
+    ViewData["Title"] = "GetIdNVChungNhomChuaCoCongViec";
+    var IdCongViec = ViewBag.IdCongViec;
+    var idLeader = ViewBag.IdLeader;
+}
+
+<h1>GetIdNVChungNhomChuaCoCongViec</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoTenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgaySinh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayGiaNhap)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VaiTro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoNamKinhNghiem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdNhomPhatTrien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTaiKhoan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhanVien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoTenNV)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgaySinh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayGiaNhap)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VaiTro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoNamKinhNghiem)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdNhomPhatTrien)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdTaiKhoan)
+            </td>
+                <td>
+                    @Html.ActionLink("Phân công", "Create", "Assign", new { IdCongViec = IdCongViec, IdLeader = idLeader, idThanhVien = item.IdNhanVien }, new { @class = "btn btn-success btn-sm" })
+                </td>
+
+        </tr>
+}
+    </tbody>
+</table>

@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
 {
-    public class PhanCongCongViecService:IPhanCongCongViecService
+    public class PhanCongCongViecService : IPhanCongCongViecService
     {
         private readonly QLDuAnDBContext _context;
         private readonly ICongViecService _congViecService;
@@ -74,25 +74,40 @@ namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
         {
             // Truy vấn công việc dựa trên IdCongViec
             var congviec = await _context.CongViecs
-                .Include(c => c.phanCongViec) // Bao gồm thông tin phân công công việc
-                .ThenInclude(pc => pc.NhanVien) // Bao gồm thông tin nhân viên trong phân công
+                .Include(c => c.phanCongViec)
+                .ThenInclude(pc => pc.NhanVien)
                 .FirstOrDefaultAsync(c => c.IdCongViec == IdCongViec);
 
             // Kiểm tra nếu không tìm thấy công việc
             if (congviec == null) return null;
 
-            // Lấy thông tin phân công đầu tiên (nếu có nhiều phân công, bạn có thể điều chỉnh logic này)
+            // Lấy phân công đầu tiên (hoặc bạn có thể dùng điều kiện để chọn phân công cụ thể)
             var phanCong = congviec.phanCongViec.FirstOrDefault();
 
-            // Chuyển đổi đối tượng công việc sang PhanCongCongViecViewModel
+            if (phanCong == null) return null;
+
+            // Truy vấn tên của Leader
+            var tenNV_Leader = phanCong.IdNV_Leader != null
+                ? (await _context.NhanViens.FindAsync(phanCong.IdNV_Leader))?.HoTenNV
+                : null;
+
+            // Truy vấn tên của Thành viên
+            var tenNV_ThanhVien = phanCong.IdNV_ThanhVien != null
+                ? (await _context.NhanViens.FindAsync(phanCong.IdNV_ThanhVien))?.HoTenNV
+                : null;
+
+            // Chuyển đổi phân công sang PhanCongCongViecViewModel
             return new PhanCongCongViecViewModel
             {
                 CongViecId = congviec.IdCongViec,
-                IdNV_Leader = phanCong.IdNV_Leader, // Kiểm tra null trước khi truy cập
-                IdNV_ThanhVien = phanCong.IdNV_ThanhVien, // Kiểm tra null trước khi truy cập
-                NgayPhanCong = phanCong.NgayPhanCong // Kiểm tra null trước khi truy cập
+                IdNV_Leader = phanCong.IdNV_Leader,
+                IdNV_ThanhVien = phanCong.IdNV_ThanhVien,
+                NgayPhanCong = phanCong.NgayPhanCong,
+                TenNV_Leader = tenNV_Leader,
+                TenNV_ThanhVien = tenNV_ThanhVien
             };
         }
+
 
 
 

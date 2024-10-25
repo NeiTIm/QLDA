@@ -1,28 +1,40 @@
-﻿using Microsoft.EntityFrameworkCore;
-using QLDuAnSolution.Application.Catalog.NhanVien;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 using QLDuAnSolution.Data.EF;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using QLDuAnSolution.Application.Catalog.NhanVien;
+using QLDuAnSolution.Application.Catalog.DuAns;
 
 var builder = WebApplication.CreateBuilder(args);
-// Thêm dịch vụ DbContext
+
+
+// Th�m d?ch v? DbContext
 builder.Services.AddDbContext<QLDuAnDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("QLDuAnDatabase")));
 
+// Th�m c�c d?ch v? kh�c
+builder.Services.AddControllersWithViews();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-// Thêm dịch vụ NhanVienService
+// Th�m d?ch v? PublicDuAnService
+builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
+
+// Th�m d?ch v? NhanVienService
 builder.Services.AddScoped<INhanVienService, NhanVienService>();
 
 
-// Thêm dịch vụ session
+// Th�m d?ch v? session
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Thời gian timeout cho session
-    options.Cookie.HttpOnly = true; // Chỉ cho phép truy cập cookie qua HTTP
-    options.Cookie.IsEssential = true; // Cookie là cần thiết cho ứng dụng
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // Th?i gian timeout cho session
+    options.Cookie.HttpOnly = true; // Ch? cho ph�p truy c?p cookie qua HTTP
+    options.Cookie.IsEssential = true; // Cookie l� c?n thi?t cho ?ng d?ng
 });
 
 
-builder.Services.AddHttpClient(); // Thêm dịch vụ HttpClient
+builder.Services.AddHttpClient(); // Th�m d?ch v? HttpClient
 
 
 var app = builder.Build();
@@ -35,8 +47,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// Sử dụng session middleware
+// S? d?ng session middleware
 app.UseSession();
+
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -45,7 +59,7 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllerRoute(
-    name: "default",
-   pattern: "{controller=Account}/{action=Login}/{id?}");
+  name: "default",
+    pattern: "{controller=Project}/{action=Index}/{id?}");
 
 app.Run();

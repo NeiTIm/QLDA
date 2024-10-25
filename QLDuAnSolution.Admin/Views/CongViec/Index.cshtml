@@ -11,7 +11,12 @@
     <a asp-action="Create">Create New</a>
 </p>
 
-<table class="table">
+<div class="mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm công việc..." onkeyup="filterTable()" />
+</div>
+
+
+<table class="table" id="accountTable">
     <thead>
         <tr>
             <th>@Html.DisplayNameFor(model => model.IdCongViec)</th>
@@ -46,3 +51,23 @@
         }
     </tbody>
 </table>
+
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("accountTable");
+        var trs = table.getElementsByTagName("tr");
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) {
+            var td = trs[i].getElementsByTagName("td")[1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none"; // Hiển thị hoặc ẩn hàng
+            }
+        }
+    }
+</script>

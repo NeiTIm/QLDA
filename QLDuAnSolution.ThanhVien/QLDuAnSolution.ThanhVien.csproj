@@ -7,22 +7,26 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.6" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\QLDuAn.Application\QLDuAnSolution.Application.csproj" />
     <ProjectReference Include="..\QLDuAn.Data\QLDuAnSolution.Data.csproj" />
-    <ProjectReference Include="..\QLDuAnSolution.Admin\QLDuAnSolution.Admin.csproj" />
     <ProjectReference Include="..\QLDuAnSolution.Backend\QLDuAnSolution.Backend.csproj" />
     <ProjectReference Include="..\QLDuAnSolution.Utilities\QLDuAnSolution.Utilities.csproj" />
-    <ProjectReference Include="..\QLDuAnSolution.WebApp\QLDuAnSolution.WebApp.csproj" />
     <ProjectReference Include="..\QLDuASolution.ViewModels\QLDuASolution.ViewModels.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\css\site.css">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="wwwroot\css\styles.css">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

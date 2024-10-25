@@ -4,24 +4,37 @@
     ViewData["Title"] = "Create Chi Phí";
     var idDuAn = ViewBag.IdDuAn;
 }
+<link href="~/css/ChiPhi/create.css" rel="stylesheet" /> <!-- Đường dẫn đến file CSS -->
 
-<h1>Create Chi Phí</h1>
+<div style="display: inline; align-items: center; justify-content: space-between; margin-top: 20px;">
+    <a asp-action="Index" asp-controller="DuAn" class="btn btn-secondary">Quay lại</a> <!-- Nút quay lại -->
+    <h1 style="text-align:center; margin: 0;">Tạo chi phí mới</h1> <!-- Tiêu đề -->
+</div>
 
-<form method="post">
-    <div class="form-group">
-        <label for="SoTienDuAn">Số Tiền Dự Án</label>
-        <input type="number" class="form-control" id="SoTienDuAn" name="SoTienDuAn" required />
-    </div>
-    <div class="form-group">
-        <label for="NgayGioCapNhat">Ngày Giờ Cập Nhật</label>
-        <input type="date" class="form-control" id="NgayGioCapNhat" name="NgayGioCapNhat" required />
-    </div>
-    <div class="form-group">
-        <label for="MaDuAn">Mã Dự Án</label>
-        <input type="text" class="form-control" id="MaDuAn" name="MaDuAn" value="@ViewBag.IdDuAn" readonly />
-    </div>
+    <form method="post" class="mt-4">
+        <!-- Thêm margin-top cho form -->
+        <div class="form-group">
+            <label for="SoTienDuAn">Số Tiền Dự Án</label>
+            <input type="number" class="form-control" id="SoTienDuAn" name="SoTienDuAn" required />
+        </div>
+        <div class="form-group">
+            <label for="NgayGioCapNhat">Ngày Giờ Cập Nhật</label>
+            <input type="date" class="form-control" id="NgayGioCapNhat" name="NgayGioCapNhat" required />
+        </div>
+        <div class="form-group">
+            <label for="MaDuAn">Mã Dự Án</label>
+            <input type="text" class="form-control" id="MaDuAn" name="MaDuAn" value="@ViewBag.IdDuAn" readonly />
+        </div>
 
-    <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
+        <input type="hidden" name="IdDuAn" value="@ViewBag.IdDuAn" />
 
-    <button type="submit" class="btn btn-primary">Tạo Chi Phí</button>
-</form>
+        <div class="text-center">
+            <!-- Căn giữa nút -->
+        <button style="    color: #fff;
+    background-color: #0f131a;
+    margin-top: 15px;" type="submit" class="btn btn-primary">
+            Create
+        </button>
+        </div>
+    </form>
+

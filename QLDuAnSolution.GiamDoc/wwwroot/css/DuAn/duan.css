@@ -1,0 +1,123 @@
+﻿/* Thiết lập nền trang là màu trắng và kiểu chữ */
+
+body {
+    background-color: #ffffff; /* Màu nền trắng */
+    font-family: 'Baloo Paaji 2', sans-serif; /* Thay đổi kiểu chữ ở đây */
+    color: #333333; /* Màu chữ tối để nổi bật trên nền trắng */
+}
+
+/* Định dạng tiêu đề */
+h1 {
+    color: #000000; /* Màu đen cho tiêu đề */
+    text-align: center;
+    margin-top: 40px;
+    font-size: 36px;
+}
+
+/* Các phần còn lại của CSS giữ nguyên... */
+
+
+/* Định dạng nút "Tạo Dự Án Mới" */
+.btn-success {
+    background-color: #4caf50; /* Màu xanh lá */
+    border-color: #4caf50;
+    color: #fff;
+    transition: background-color 0.3s ease, border-color 0.3s ease; /* Hiệu ứng chuyển tiếp */
+}
+
+    .btn-success:hover {
+        background-color: #45a049; /* Màu xanh đậm khi hover */
+    }
+
+/* Định dạng bảng */
+.table {
+    background-color: #f8f9fa; /* Nền bảng màu sáng hơn */
+    color: #333; /* Màu chữ trong bảng */
+}
+
+    .table th, .table td {
+        border: 1px solid #ddd; /* Đường viền bảng màu sáng */
+    }
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f2f2f2; /* Dòng bảng có màu nền sáng hơn */
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e0e0e0; /* Màu nền khi hover */
+}
+
+/* Định dạng các nút hành động */
+.btn-sm {
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+    .btn-primary:hover {
+        opacity: 0.8; /* Tăng độ mờ khi hover */
+    }
+
+/* Định dạng liên kết */
+a {
+    color: #007bff; /* Màu cho liên kết */
+    text-decoration: none; /* Không gạch chân */
+    transition: color 0.3s ease; /* Hiệu ứng chuyển tiếp cho màu sắc */
+}
+
+    a:hover {
+        text-decoration: underline; /* Gạch chân khi hover */
+    }
+
+/* Định dạng cho màn hình di động */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px; /* Kích thước tiêu đề nhỏ hơn trên màn hình nhỏ */
+    }
+
+    .table {
+        font-size: 14px; /* Kích thước chữ trong bảng nhỏ hơn trên màn hình nhỏ */
+    }
+
+    .btn {
+        width: 100%; /* Nút đầy chiều rộng trên màn hình nhỏ */
+        margin-bottom: 10px; /* Khoảng cách giữa các nút */
+    }
+}
+.status-1 {
+    background-color: #f8d7da; /* Đỏ nhạt */
+    color: #721c24; /* Đỏ đậm */
+}
+
+.status-2 {
+    background-color: #d4edda; /* Xanh nhạt */
+    color: #155724; /* Xanh đậm */
+}
+
+.status-3 {
+    background-color: #fff3cd; /* Vàng nhạt */
+    color: #856404; /* Vàng đậm */
+}
+
+.status-4 {
+    background-color: #cce5ff; /* Xanh dương nhạt */
+    color: #004085; /* Xanh dương đậm */
+}
+
+.status-5 {
+    background-color: #d1ecf1; /* Xanh biển nhạt */
+    color: #0c5460; /* Xanh biển đậm */
+}
+
+.status-6 {
+    background-color: #e2e3e5; /* Xám nhạt */
+    color: #383d41; /* Xám đậm */
+}
+
+.status-7 {
+    background-color: #fefefe; /* Trắng */
+    color: #818182; /* Xám */
+}

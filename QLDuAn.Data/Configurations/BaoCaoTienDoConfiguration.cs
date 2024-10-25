@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using QLDuAnSolution.Data.Entities;
 using System;
@@ -15,11 +15,16 @@ namespace QLDuAnSolution.Data.Configurations
         {
             builder.ToTable("BaoCaoTienDo");
 
-            builder.HasKey(x => x.TGNop);
+            builder.HasKey(x => x.Id);
+
+            builder.Property(x => x.Id)
+                .HasColumnType("INT")
+                .ValueGeneratedOnAdd();
 
             builder.Property(x => x.TGNop)
                 .HasColumnType("DATETIME")
-                .HasDefaultValueSql("CURRENT_TIMESTAMP");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .IsRequired();
 
             builder.Property(x => x.NgayBD)
                 .HasColumnType("DATE")
@@ -54,4 +59,3 @@ namespace QLDuAnSolution.Data.Configurations
         }
     }
 }
-  

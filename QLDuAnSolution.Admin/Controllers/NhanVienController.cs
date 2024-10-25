@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
 
 using QLDuASolution.ViewModels.Catalog.TaiKhoan;
@@ -51,6 +52,7 @@ namespace QLDuAnSolution.Admin.Controllers
             // Truyền dữ liệu vào View
             return View(nhanVienViewModels);
         }
+
 
 
         [HttpGet]
@@ -219,122 +221,73 @@ namespace QLDuAnSolution.Admin.Controllers
 
 
 
-      
 
-        //[HttpGet]
-        //public  IActionResult Edit_NhanVien(int idNhanVien)
-        //{
-        //    //sửa lỗi bắt id cho nó
-        //    ViewBag.IdNhanVien = idNhanVien;
-        //    return View();
-        //}
-        //[HttpPost]
-        //public async Task<IActionResult> Edit_NhanVien(NhanVienViewModel model)
-        //{
-        //    //cái IdTaiKhoan và IdNhomPhatTrien phai bắt được ở 2 bảng kia 
-        //    //cách làm truyền ViewBag
-        //    //để khi edit có thể chọn các id tài khoản và nhóm phát triển đang có
-        //    if (!ModelState.IsValid)
-        //    {
-        //        TempData["ErrorMessage"] = "Model data is invalid";
-        //        return View(model);
-        //    }
 
-        //    // Chuyển đổi model thành JSON
-        //    var json = JsonConvert.SerializeObject(model);
-        //    var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-        //    // Gọi API để cập nhật tài khoản với ID của tài khoản
-        //    HttpResponseMessage response = await _httpClient.PutAsync($"/api/NhanVien/nhanviens/{model.IdNhanVien}", content);
 
-        //    if (response.IsSuccessStatusCode)
-        //    {
-        //        return RedirectToAction("Index"); // Chuyển hướng về danh sách nếu cập nhật thành công
-        //    }
-
-        //    TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
-        //    return View(model);
-        //} đang đúng á nha 
         [HttpGet]
-        public async Task<IActionResult> Edit_NhanVien(int IdNhanVien,int IdTaiKhoan, int IdNhomPhatTrien,NhanVienViewModel model)
-        {
-            ViewBag.IdNhanVien = model.IdNhanVien;
-            ViewBag.IdTaiKhoan = IdTaiKhoan;
-            ViewBag.IdNhomPhatTrien = IdNhomPhatTrien;
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Edit_NhanVien(NhanVienViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                TempData["ErrorMessage"] = "Model data is invalid";
-                return View(model);
-            }
-
-            // Chuyển đổi model thành JSON
-            var json = JsonConvert.SerializeObject(model);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            // Gọi API để cập nhật nhân viên với ID của nhân viên
-            HttpResponseMessage response = await _httpClient.PutAsync($"/api/NhanVien/nhanviens/{model.IdNhanVien}", content);
-
-            if (response.IsSuccessStatusCode)
-            {
-                return RedirectToAction("Index"); // Chuyển hướng về danh sách nếu cập nhật thành công
-            }
-
-            TempData["ErrorMessage"] = "Unable to update NhanVien.";
-            return View(model);
-        }
-        [HttpGet]
-        public async Task<IActionResult> Delete(int idTaiKhoan, int idNhanVien)
-        {
-            HttpResponseMessage response = await _httpClient.GetAsync($"/api/NhanVien/{idTaiKhoan}/nhanviens/{idNhanVien}");
-            if (response.IsSuccessStatusCode)
-            {
-                string data = await response.Content.ReadAsStringAsync();
-                var nhanVien = JsonConvert.DeserializeObject<NhanVienViewModel>(data);
-                return View(nhanVien);
-            }
-
-            TempData["ErrorMessage"] = "Không tìm thấy nhân viên.";
-            return RedirectToAction("Index");
-        }
-
-
-
-        [HttpPost, ActionName("DeleteConfirmed")]
-        public async Task<IActionResult> DeleteConfirmed(int idNhanVien, int? idTaiKhoan)
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
-                // Gọi API để xóa nhân viên
-                HttpResponseMessage response = await _httpClient.DeleteAsync($"/api/NhanVien/{idTaiKhoan}/nhanviens/{idNhanVien}");
+                // Gọi API để lấy thông tin giai đoạn cần xóa
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/NhanVien/{id}/nhanviens");
 
-                if (response.IsSuccessStatusCode)
+                if (httpResponse.IsSuccessStatusCode)
                 {
-                    TempData["SuccessMessage"] = "Nhân viên đã được xóa thành công.";
-                    return RedirectToAction("Index");
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    var giaiDoan = JsonConvert.DeserializeObject<NhanVienViewModel>(data);
+
+                    if (giaiDoan == null)
+                    {
+                        ViewBag.ErrorMessage = "Không tìm thấy giai đoạn để xóa.";
+                        return View();
+                    }
+
+                    return View(giaiDoan); // Trả về view để người dùng xác nhận xóa
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = "Không thể xóa nhân viên.";
+                    ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
+                    return View();
                 }
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Có lỗi xảy ra: {ex.Message}";
+                ViewBag.ErrorMessage = $"Đã xảy ra lỗi: {ex.Message}";
+                return View();
             }
-
-            return RedirectToAction("Index");
         }
 
 
 
 
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            try
+            {
+                HttpResponseMessage httpResponse = await _httpClient.DeleteAsync($"{_httpClient.BaseAddress}/NhanVien/delete/{id}");
 
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
+                    return RedirectToAction("Index", "NhanVien");
+                }
+                else
+                {
+                    string errorResponse = await httpResponse.Content.ReadAsStringAsync();
+                    TempData["errorMessage"] = $"Lỗi từ API: {httpResponse.StatusCode} - {errorResponse}";
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
+            }
 
+            return RedirectToAction("Index", "NhanVien"); // Redirect even if there's an error to keep the flow.
+        }
+
+        
     }
 }

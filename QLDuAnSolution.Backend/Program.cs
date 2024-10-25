@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using QLDuAnSolution.Application.Catalog.BaoCao;
-
+using QLDuAnSolution.Application.Catalog.BaoCaoTienDo;
 using QLDuAnSolution.Application.Catalog.ChiPhi;
 using QLDuAnSolution.Application.Catalog.CongViec;
 using QLDuAnSolution.Application.Catalog.DuAns;
@@ -28,6 +28,7 @@ builder.Services.AddDbContext<QLDuAnDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString(SystemConstans.MainConnectionString)));
 
 // Đăng ký các dịch vụ
+builder.Services.AddScoped<IBaoCaoTienDoService, BaoCaoTienDoService>();
 builder.Services.AddScoped<IStorageService, FileStorageService>();
 builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
 builder.Services.AddScoped<IManageDuAnService, ManageDuAnService>();

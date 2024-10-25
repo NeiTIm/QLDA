@@ -14,10 +14,10 @@ namespace QLDuASolution.ViewModels.Catalog.GiaDoans
         public string Note { get; set; }
         public DateTime NgayBatDau { get; set; }
         public DateTime NgayKetThuc { get; set; }
+        public int GiaiDoanProgress { get; set; }
 
 
 
-      
 
     }
 }

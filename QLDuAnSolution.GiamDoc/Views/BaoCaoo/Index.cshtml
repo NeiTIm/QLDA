@@ -1,0 +1,98 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.BaoCao.BaoCaoViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý báo cáo";
+    var idDuAn = ViewBag.IdDuAn;
+}
+
+<link href="~/css/duan.css" rel="stylesheet" />
+
+<h1 class="text-center">Giám đốc quản lý báo cáo</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" asp-route-idDuAn="@idDuAn" class="btn btn-primary">Tạo báo cáo mới</a>
+    <button type="button" class="btn btn-secondary" onclick="window.history.back();">Quay lại</button>
+</div>
+
+<div class="mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm tiêu đề..." onkeyup="filterTable()" />
+</div>
+
+<p>Số lượng báo cáo: <strong>@ViewBag.ReportCount</strong></p>
+
+<table class="table table-hover table-bordered" id="accountTable">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdBaoCao)</th>
+            <th>@Html.DisplayNameFor(model => model.TieuDe)</th>
+            <th>@Html.DisplayNameFor(model => model.NoiDung)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayGioTao)</th>
+            <th>@Html.DisplayNameFor(model => model.FileNameBaoCao)</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-center">Không có báo cáo nào được tìm thấy.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                if (item.IdDuAn == @idDuAn)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.IdBaoCao)</td>
+                        <td>@Html.DisplayFor(modelItem => item.TieuDe)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NoiDung)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NgayGioTao)</td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>@Html.DisplayFor(modelItem => item.FileNameBaoCao)</span>
+                                @* @if (item.FileBaoCao != null)
+                    {
+                    <a asp-action="DownloadFile"
+                    asp-route-idBaoCao="@item.IdBaoCao"
+                    asp-route-idDuAn="@item.IdDuAn"
+                    class="btn btn-primary text-decoration-none">
+                    <i class="fas fa-download"></i> Tải về
+                    </a>
+                    <a href="@Url.Action("DownloadFile", "BaoCaoo", new { id = ViewBag.Id })">Tải về @ViewBag.FileNameBaoCao</a>
+                    } *@
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                @* @Html.ActionLink("Update", "Update", new { idBaoCao = item.IdBaoCao }, new { @class = "btn btn-warning btn-sm" }) *@
+                                @Html.ActionLink("Xem chi tiết", "Details", "BaoCaoo", new { idBaoCao = item.IdBaoCao }, new { @class = "btn btn-info btn-sm" })
+                                @Html.ActionLink("Xóa", "Delete", new { idBaoCao = item.IdBaoCao, idDuAn = item.IdDuAn }, new { @class = "btn btn-danger btn-sm" })
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("accountTable");
+        var trs = table.getElementsByTagName("tr");
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) {
+            var td = trs[i].getElementsByTagName("td")[1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none"; // Hiển thị hoặc ẩn hàng
+            }
+        }
+    }
+</script>

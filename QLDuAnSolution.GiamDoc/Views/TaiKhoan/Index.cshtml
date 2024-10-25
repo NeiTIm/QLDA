@@ -1,0 +1,85 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.TaiKhoan.TaiKhoanViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách tài khoản";
+    var IdTaiKhoan = ViewBag.IdTaiKhoan;
+}
+
+<h1 class="text-center my-4">@ViewData["Title"]</h1>
+
+<div class="container">
+    <div class="mb-3">
+        <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm theo email..." onkeyup="filterTable()" />
+    </div>
+
+    <!-- Nút Create bên ngoài bảng -->
+    <div class="mb-3">
+        <a asp-action="Create" asp-controller="TaiKhoan" class="btn btn-primary">Tạo tài khoản mới</a>
+    </div>
+
+    <table class="table table-hover table-bordered table-striped text-center" id="accountTable">
+        <thead class="thead-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.IdTaiKhoan)</th>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <th>@Html.DisplayNameFor(model => model.MatKhau)</th>
+                <th>@Html.DisplayNameFor(model => model.PhanQuyen)</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                // Kiểm tra xem tài khoản có nhân viên hay không
+                var rowClass = item.HasEmployees ? "table-success" : ""; // Nếu có nhân viên, đổi màu thành xanh
+
+                // Xác định quyền hạn
+                string roleName = "";
+                if (item.PhanQuyen == 1)
+                {
+                    roleName = "Quản lý";
+                }
+                else if (item.PhanQuyen == 2)
+                {
+                    roleName = "Leader";
+                }
+                else if (item.PhanQuyen == 3) // Giả sử 3 là "Thành Viên"
+                {
+                    roleName = "Thành viên";
+                }
+
+                    <tr class="@rowClass">
+                        <td>@Html.DisplayFor(modelItem => item.IdTaiKhoan)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.MatKhau)</td>
+                        <td>@roleName</td> <!-- Hiển thị tên quyền hạn trong cột Phân quyền -->
+                        <td>
+                            <a asp-action="Edit" asp-controller="TaiKhoan" asp-route-Id="@item.IdTaiKhoan" class="btn btn-warning btn-sm mx-1" title="Sửa tài khoản">Sửa</a>
+                            <a asp-action="NhanVienThuocTK" asp-controller="TaiKhoan" asp-route-Id="@item.IdTaiKhoan" class="btn btn-info btn-sm mx-1" title="Xem chi tiết tài khoản">Chi tiết</a>
+                            <a asp-action="Delete" asp-controller="TaiKhoan" asp-route-Id="@item.IdTaiKhoan" class="btn btn-danger btn-sm mx-1" title="Xóa tài khoản">Xóa</a>
+                            <a asp-action="IndexAll" asp-controller="NhanVien" asp-route-IdTaiKhoan="@item.IdTaiKhoan" class="btn btn-secondary btn-sm mx-1" title="Xem nhân viên liên kết">Xem nhân viên</a>
+                        </td>
+                    </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function filterTable() {
+        // Lấy giá trị tìm kiếm từ input
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("accountTable");
+        var trs = table.getElementsByTagName("tr");
+
+        // Lặp qua tất cả các hàng trong bảng
+        for (var i = 1; i < trs.length; i++) {
+            var td = trs[i].getElementsByTagName("td")[1]; // Lấy cột Email (cột thứ hai)
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toLowerCase().indexOf(filter) > -1 ? "" : "none"; // Hiển thị hoặc ẩn hàng
+            }
+        }
+    }
+</script>

@@ -22,7 +22,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int idDuAn)
+        public async Task<IActionResult> IndexAdmin(int idDuAn)
         {
             if (idDuAn == 0) // kiểm tra idDuAn có hợp lệ
             {
@@ -59,7 +59,7 @@ namespace QLDuAnSolution.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> DownloadFile(DateTime tgNop)
+        public async Task<IActionResult> DownloadFileAdmin(DateTime tgNop)
         {
             string originalDateTime = tgNop.ToString();
             DateTime parsedDate = DateTime.ParseExact(originalDateTime, "dd/MM/yyyy hh:mm:ss tt", new System.Globalization.CultureInfo("vi-VN"));

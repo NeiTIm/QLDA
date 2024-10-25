@@ -91,10 +91,11 @@ namespace QLDuAnSolution.Data.Migrations
 
             modelBuilder.Entity("QLDuAnSolution.Data.Entities.BaoCaoTienDo", b =>
                 {
-                    b.Property<DateTime>("TGNop")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME")
-                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+                        .HasColumnType("INT");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("FileNameTienDo")
                         .IsRequired()
@@ -121,12 +122,17 @@ namespace QLDuAnSolution.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("TGNop")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("TGNop");
+                    b.HasKey("Id");
 
                     b.HasIndex("IdCongViec");
 

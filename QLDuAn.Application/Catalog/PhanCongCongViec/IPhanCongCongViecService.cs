@@ -16,5 +16,6 @@ namespace QLDuAnSolution.Application.Catalog.PhanCongCongViec
         Task<List<PhanCongCongViecViewModel>> GetAll();
 
         Task<PhanCongCongViecViewModel> GetByIdPhanCongCongViec(int IdCongViec);
+
     }
 }

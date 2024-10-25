@@ -1,0 +1,113 @@
+﻿@model QLDuASolution.ViewModels.Catalog.BaoCaoTienDo.BaoCaoTienDoCreateRequest
+
+
+@{
+    ViewData["Title"] = "Tạo Báo Cáo Tiến Độ";
+    var idNhanVien = ViewBag.IdNhanVien;
+}
+
+<h2>Tạo Báo Cáo Tiến Độ</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="m-5">
+
+    <div>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+    </div>
+
+    <div class="form-group">
+        <label for="TGNop">Thời gian nộp</label>
+        <input asp-for="TGNop" class="form-control" type="datetime-local" />
+        <span asp-validation-for="TGNop" class="text-danger"></span>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tgNopInput = document.getElementById('TGNop');
+            if (tgNopInput) {
+                // Lấy thời gian hiện tại
+                var now = new Date();
+                // Chuyển đổi thành định dạng phù hợp với datetime-local (yyyy-MM-ddTHH:mm)
+                var datetime = now.toISOString().slice(0, 16);
+                // Gán giá trị mặc định cho input
+                tgNopInput.value = datetime;
+            }
+        });
+    </script>
+
+    <div class="form-group">
+        <label for="NgayBD">Ngày Bắt Đầu</label>
+        <input asp-for="NgayBD" class="form-control" type="date" />
+        <span asp-validation-for="NgayBD" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="NgayKT">Ngày Kết Thúc</label>
+        <input asp-for="NgayKT" class="form-control" type="date" />
+        <span asp-validation-for="NgayKT" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="TrangThai">Trạng Thái</label>
+        <select asp-for="TrangThai" class="form-control">
+            <option value="0">To Do</option>
+            <option value="1">In Progress</option>
+            <option value="2">Done</option>
+        </select>
+        <span asp-validation-for="TrangThai" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group">
+        <label for="Note">Ghi Chú</label>
+        <textarea asp-for="Note" class="form-control"></textarea>
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="FileTienDo">File Tiến Độ</label>
+        <input asp-for="FileTienDo" class="form-control" type="file" />
+        <span asp-validation-for="FileTienDo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="FileNameTienDo">Tên File Tiến Độ</label>
+        <input asp-for="FileNameTienDo" class="form-control" />
+        <span asp-validation-for="FileNameTienDo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="IdNV_ThanhVien">ID Nhân Viên/Thành Viên </label>
+        <input asp-for="IdNV_ThanhVien" type="text" id="IdNV_ThanhVien" class="form-control" value="@ViewBag.IdNhanVien" readonly />
+        <span asp-validation-for="IdNV_ThanhVien" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="IdCongViec">Công Việc</label>
+        @if (ViewBag.DanhSachCongViec != null)
+        {
+            <select asp-for="IdCongViec" class="form-control" asp-items="ViewBag.DanhSachCongViec">
+                <option value="">-- Chọn Công Việc --</option>
+            </select>
+        }
+        else
+        {
+            <p>Không có công việc nào để chọn.</p>
+        }
+
+        <span asp-validation-for="IdCongViec" class="text-danger"></span>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Tạo Báo Cáo</button>
+</form>

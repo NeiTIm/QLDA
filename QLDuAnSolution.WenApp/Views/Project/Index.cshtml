@@ -1,0 +1,113 @@
+﻿@model IEnumerable<QLDuASolution.ViewModels.Catalog.DuAns.DuAnViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý dự án";
+    var idNhanVien = ViewBag.IdNhanVien;
+}
+
+<style>
+    .full-width-card {
+        background-color: #f8f9fa;
+        border: none;
+        margin: 0;
+        padding: 2rem;
+    }
+
+    .project-header {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .project-card {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-title {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-top: 1rem;
+        color: #007bff;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="container-fluid">
+    <h1 class="project-header">Quản lý dự án</h1>
+
+    <div class="row">
+        @foreach (var duAn in Model)
+        {
+
+                <div class="project-card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="project-title">@duAn.TenDuAn</h5>
+                    <p>
+                        <strong>Trạng Thái:</strong>
+                        @if (duAn.TrangThai == 1)
+                        {
+                            <span>Đang hoạt động</span>
+                        }
+                        else if (duAn.TrangThai == 0)
+                        {
+                            <span>Chưa bắt đầu</span>
+                        }
+                        else if (duAn.TrangThai == 2)
+                        {
+                            <span>Hoàn thành</span>
+                        }
+                    </p>
+
+
+                        <p><strong>Thời Hạn:</strong> @duAn.ThoiHan</p>
+                        <p><strong>Số Lượng Nhân Viên:</strong> @duAn.SoLuongNhanVien</p>
+                        <p><strong>Công Nghệ:</strong> @duAn.TenCongNghe</p>
+                        <p><strong>Phiên Bản:</strong> @duAn.PhienBan</p>
+
+                        
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-success btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Xem
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="@Url.Action("Index", "Period", new { IdDuAn = duAn.IdDuAn })">Xem Giai Đoạn</a>
+                        <a class="dropdown-item" href="@Url.Action("Index", "Team", new { IdDuAn = duAn.IdDuAn })">Xem Nhóm</a>
+                        <a class="dropdown-item" href="@Url.Action("Index", "Cost", new { IdDuAn = duAn.IdDuAn })">Xem Chi Phí</a>
+                    </div>
+                </div>
+
+            <a href="javascript:void(0);" class="btn btn-primary btn-sm" data-id="@duAn.IdDuAn" data-id-nhan-vien="@idNhanVien" onclick="redirectWithId(this);">
+                Xem Báo cáo
+            </a>
+
+
+        }
+    </div>
+</div>
+<script type="text/javascript">
+    function redirectWithId(element) {
+        var idDuAn = element.getAttribute('data-id');
+        var idNhanVien = element.getAttribute('data-id-nhan-vien');
+        window.location.href = "/BaoCaoo/IndexLeader?idDuAn=" + idDuAn + "&idNhanVien=" + idNhanVien;
+    }
+</script>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>

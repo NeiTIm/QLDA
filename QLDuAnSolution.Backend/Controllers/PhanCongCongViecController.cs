@@ -18,21 +18,25 @@ namespace QLDuAnSolution.Backend.Controllers
             _phanCongCongViecService = phanCongCongViecService;
         }
         [HttpGet("{IdCongViec}/phancongs")]
-        public async Task<ActionResult<PhanCongCongViecViewModel>> GetByIdPhanCongCongViec(int IdCongViec)
-
+        public async Task<ActionResult<List<PhanCongCongViecViewModel>>> GetByIdPhanCongCongViec(int IdCongViec)
         {
             try
             {
                 var congviec = await _phanCongCongViecService.GetByIdPhanCongCongViec(IdCongViec);
+
+                // Kiểm tra nếu không có phân công công việc nào
                 if (congviec == null)
-                    return NotFound($"Cannot find CongViec with Id {IdCongViec}");
-                return Ok(congviec);
+                    return NotFound($"Cannot find any PhanCong for CongViec with Id {IdCongViec}");
+
+                return Ok(congviec); // Trả về danh sách phân công công việc
             }
             catch (Exception ex)
             {
+                // Trả về lỗi nếu có exception xảy ra
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Error retrieving data from the server: {ex.Message}");
             }
         }
+
 
         [HttpPost("{IdCongViec}/leader/{Id_Leader}/nhanvien/{Id_NhanVien}")]
         public async Task<ActionResult> Create(int IdCongViec, int Id_Leader, int Id_NhanVien, [FromBody] PhanCongCongViecCreateRequest request)

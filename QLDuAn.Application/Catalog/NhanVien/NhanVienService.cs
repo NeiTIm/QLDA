@@ -9,6 +9,7 @@ using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using QLDuASolution.ViewModels.Catalog.NhanVien;
+using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,16 +58,15 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
         public async Task<int> Delete(int IdNhanVien)
         {
             var nhanvien = await _context.NhanViens
-       .Include(g => g.NhomPhatTrien)  
-       .Include(g => g.TaiKhoan)
+     
        .FirstOrDefaultAsync(d => d.IdNhanVien == IdNhanVien);
             if (nhanvien == null)
                 throw new DuAnExeption($"Cannot find a duan with id: {IdNhanVien}");
 
-
-
             _context.NhanViens.Remove(nhanvien);
             return await _context.SaveChangesAsync();
+
+
         }
         public async Task<IEnumerable<NhanVienViewModel>> GetAll()
         {
@@ -99,6 +99,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 IdNhanVien = nhanVien.IdNhanVien,
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
+                VaiTro=nhanVien.VaiTro,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
@@ -121,6 +122,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
                 IdTaiKhoan = nhanVien.IdTaiKhoan
@@ -143,6 +145,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 HoTenNV = nhanVien.HoTenNV,
                 NgaySinh = nhanVien.NgaySinh,
                 NgayGiaNhap = nhanVien.NgayGiaNhap,
+                VaiTro=nhanVien.VaiTro,
                 SoNamKinhNghiem = nhanVien.SoNamKinhNghiem,
                 IdNhomPhatTrien = nhanVien.IdNhomPhatTrien,
                 IdTaiKhoan = nhanVien.IdTaiKhoan
@@ -190,7 +193,9 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                                       TenDuAn = d.TenDuAn,
                                       TrangThai = d.TrangThai,
                                       ThoiHan = d.ThoiHan,
-                                      SoLuongNhanVien = d.SoLuongNhanVien,
+                                      SoLuongNhanVien = d.nhomPhatTriens
+                                        .SelectMany(nhom => nhom.nhanViens)
+                                        .Count(), // Sử dụng SelectMany để lấy tất cả nhân viên từ các nhóm
                                       TenCongNghe = d.TenCongNghe,
                                       PhienBan = d.PhienBan
                                   }).ToListAsync();
@@ -244,6 +249,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
             nhanVien.HoTenNV = request.HoTenNV;
             nhanVien.NgaySinh = request.NgaySinh;
             nhanVien.NgayGiaNhap = request.NgayGiaNhap;
+            nhanVien.VaiTro = request.VaiTro;
             nhanVien.SoNamKinhNghiem = request.SoNamKinhNghiem;
             nhanVien.IdNhomPhatTrien = request.IdNhomPhatTrien;
             nhanVien.IdTaiKhoan = request.IdTaiKhoan;
@@ -266,6 +272,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 IdNhanVien = nv.IdNhanVien,
                 HoTenNV = nv.HoTenNV, // Nếu NULL thì trả về "Unknown"
                 NgaySinh = nv.NgaySinh, // Nullable DateTime
+                
                 NgayGiaNhap = nv.NgayGiaNhap, // Nullable DateTime
                 SoNamKinhNghiem = nv.SoNamKinhNghiem, // Giả định không NULL, nếu có thể NULL, bạn cần xử lý
                 IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0, // Nếu NULL thì trả về 0
@@ -333,7 +340,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
         {
             // Lấy thông tin nhóm phát triển của nhân viên leader
             var nhanVienLeader = await _context.NhanViens
-                                       .FirstOrDefaultAsync(nv => nv.IdNhanVien == IdNhanVienLeader);
+                .FirstOrDefaultAsync(nv => nv.IdNhanVien == IdNhanVienLeader);
 
             if (nhanVienLeader == null || nhanVienLeader.IdNhomPhatTrien == null)
             {
@@ -341,25 +348,48 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 return new List<NhanVienViewModel>();
             }
 
+            // Lấy giai đoạn của công việc cụ thể
+            var idGiaiDoan = await _context.CongViecs
+                .Where(cv => cv.IdCongViec == IdCongViec)
+                .Select(cv => cv.IdGiaiDoan)
+                .FirstOrDefaultAsync();
+
             // Lấy danh sách các nhân viên cùng nhóm với leader, nhưng chưa được phân công vào công việc cụ thể
             var nhanViens = await _context.NhanViens
-       .Where(nv => nv.IdNhomPhatTrien == nhanVienLeader.IdNhomPhatTrien &&
-                    !_context.PhanCongCongViecs.Any(cv => cv.IdNV_ThanhVien == nv.IdNhanVien && cv.CongViecId == IdCongViec))
-       .ToListAsync();
+                .Where(nv => nv.IdNhomPhatTrien == nhanVienLeader.IdNhomPhatTrien &&
+                             !_context.PhanCongCongViecs
+                                 .Any(pc =>
+                                     pc.IdNV_ThanhVien == nv.IdNhanVien &&
+                                     pc.CongViecId == IdCongViec))
+                .ToListAsync();
+
+            // Lọc lại danh sách nhân viên chưa có công việc trong giai đoạn đó
+            var nhanVienChuaCoCongViec = nhanViens
+                .Where(nv => !_context.PhanCongCongViecs
+                    .Join(_context.CongViecs,
+                        pc => pc.CongViecId, // Trường khóa ngoại trong PhanCongCongViecs
+                        cv => cv.IdCongViec, // Trường khóa chính trong CongViecs
+                        (pc, cv) => new { pc, cv }) // Tạo đối tượng mới với thông tin từ cả hai bảng
+                    .Any(joined =>
+                        joined.pc.IdNV_ThanhVien == nv.IdNhanVien &&
+                        joined.cv.IdGiaiDoan == idGiaiDoan)) // Kiểm tra giai đoạn
+                .ToList();
 
             // Trả về danh sách các nhân viên thỏa mãn điều kiện dưới dạng view model
-            return nhanViens.Select(nv => new NhanVienViewModel
+            return nhanVienChuaCoCongViec.Select(nv => new NhanVienViewModel
             {
                 IdNhanVien = nv.IdNhanVien,
-                HoTenNV = nv.HoTenNV ,  // Nếu NULL thì trả về "Unknown"
-                NgaySinh = nv.NgaySinh,             // Nullable DateTime
-                NgayGiaNhap = nv.NgayGiaNhap,       // Nullable DateTime
-                SoNamKinhNghiem = nv.SoNamKinhNghiem,  // Không xử lý nếu NULL vì không thấy có nullable
-                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0,  // Nếu NULL thì trả về 0
-                IdTaiKhoan = nv.IdTaiKhoan ?? 0,   // Nếu NULL thì trả về 0
-                VaiTro = nv.VaiTro   // Nếu NULL thì trả về "No Role"
+                HoTenNV = nv.HoTenNV,
+                NgaySinh = nv.NgaySinh,
+                NgayGiaNhap = nv.NgayGiaNhap,
+                SoNamKinhNghiem = nv.SoNamKinhNghiem,
+                IdNhomPhatTrien = nv.IdNhomPhatTrien ?? 0,
+                IdTaiKhoan = nv.IdTaiKhoan ?? 0,
+                VaiTro = nv.VaiTro
             }).ToList();
         }
+
+
 
         public async Task<List<CongViecViewModel>> GetIdCongViecCuaNV(int IdNhanVien, int IdGiaiDoan)
         {
@@ -386,6 +416,7 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
                 TrangThai = cv.TrangThai,
                 NgayBDCV = cv.NgayBDCV,
                 NgayKTCV = cv.NgayKTCV,
+               
                 MoTa = cv.MoTa,
                 IdGiaiDoan = cv.IdGiaiDoan
 
@@ -393,6 +424,29 @@ namespace QLDuAnSolution.Application.Catalog.NhanVien
 
             return congViecViewModels;
         }
+
+        public async Task<List<NhomPhatTrienViewModel>> GetByIdNhomPT(int IdNhanVien)
+        {
+            // Lấy nhân viên cùng với nhóm phát triển của họ
+            var nhanVien = await _context.NhanViens
+                .Include(n => n.NhomPhatTrien) // Bao gồm thông tin nhóm phát triển
+                .FirstOrDefaultAsync(n => n.IdNhanVien == IdNhanVien);
+
+            // Kiểm tra xem nhân viên có tồn tại không
+            if (nhanVien == null || nhanVien.NhomPhatTrien == null) return null;
+
+            // Tạo và trả về danh sách view model cho nhóm phát triển
+            return new List<NhomPhatTrienViewModel>
+    {
+        new NhomPhatTrienViewModel
+        {
+            IdNhomPhatTrien = nhanVien.NhomPhatTrien.IdNhomPhatTrien,
+            IdDuAn = nhanVien.NhomPhatTrien.IdDuAn,
+            TenNhom = nhanVien.NhomPhatTrien.TenNhom,
+        }
+    };
+        }
+
 
     }
 }

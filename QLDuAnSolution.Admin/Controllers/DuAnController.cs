@@ -1,161 +1,94 @@
-﻿    using Microsoft.AspNetCore.Mvc;
-    using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using QLDuASolution.ViewModels.Catalog.DuAns;
-    using QLDuASolution.ViewModels.Catalog.GiaDoans;
-    using QLDuASolution.ViewModels.Catalog.TaiKhoan;
-    using System.Text;
+using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.TaiKhoan;
+using System.Text;
 
-    namespace QLDuAnSolution.Admin.Controllers
+namespace QLDuAnSolution.Admin.Controllers
+{
+
+    public class DuAnController : Controller
     {
-        public class DuAnController : Controller
+        private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
+        private readonly HttpClient _httpClient;
+        public DuAnController()
         {
-            private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
-            private readonly HttpClient _httpClient;
-            public DuAnController()
+            _httpClient = new HttpClient
             {
-                _httpClient = new HttpClient
+                BaseAddress = baseAddress
+            };
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index(string searchString)
+        {
+            List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
+            try
+            {
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
+
+                if (httpResponse.IsSuccessStatusCode)
                 {
-                    BaseAddress = baseAddress
-                };
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
+                    // Nếu có giá trị tìm kiếm, lọc danh sách
+                    if (!string.IsNullOrEmpty(searchString))
+                    {
+                        duAnViewModels = duAnViewModels
+                            .Where(d => d.TenDuAn.Contains(searchString, StringComparison.OrdinalIgnoreCase))
+                            .ToList();
+                    }
+                }
+                else
+                {
+                    // Nếu API trả về lỗi
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Nếu có ngoại lệ
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
             }
 
-            [HttpGet]
-            public async Task<IActionResult> Index()
-            {
-                List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
-                try
-                {
-                    HttpResponseMessage httpResponse = await _httpClient.GetAsync(_httpClient.BaseAddress + "/DuAn");
+            // Lưu giá trị tìm kiếm trong ViewData để giữ lại giá trị trong ô tìm kiếm
+            ViewData["CurrentFilter"] = searchString;
 
-                    if (httpResponse.IsSuccessStatusCode)
-                    {
-                        string data = await httpResponse.Content.ReadAsStringAsync();
-                        duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
-                    }
-                    else
-                    {
-                        // Nếu API trả về lỗi
-                        ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    // Nếu có ngoại lệ
-                    ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
-                }
+            // Truyền dữ liệu vào View
+            return View(duAnViewModels);
+        }
 
-                // Truyền dữ liệu vào View
-                return View(duAnViewModels);
-            }
-
-            [HttpGet]
-            public IActionResult Create(int id)  
-            {
-                ViewBag.IdDuAn = id;
-                return View();
-            }
+        [HttpGet]
+        public IActionResult Create(int id)
+        {
+            ViewBag.IdDuAn = id;
+            return View();
+        }
 
 
-
-            [HttpPost]
-            public IActionResult Create(DuAnCreateRequest model)
-            {
-                try
-                {
-                    if (ModelState.IsValid)
-                    {
-                
-                        var jsonContent = JsonConvert.SerializeObject(model);
-                        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-                        HttpResponseMessage httpResponse = _httpClient.PostAsync(_httpClient.BaseAddress + $"/DuAn", content).Result;
-
-                        if (httpResponse.IsSuccessStatusCode)
-                        {
-                            TempData["successMessage"] = "Dự án  đã được tạo thành công.";
-                            return RedirectToAction("Index", "DuAn");
-                        }
-                        else
-                        {
-                            TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode;
-                        }
-                    }
-                    else
-                    {
-                        TempData["errorMessage"] = "Dữ liệu không hợp lệ.";
-                    }
-                }
-                catch (Exception ex)
-                {
-                    TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
-                }
-
-                return View(model); // Trả lại view với model nếu có lỗi
-            }
-
-
-            [HttpGet]
-            public async Task<IActionResult> Edit(int IdDuAn)
-            {
-                DuAnUpdateRequest giaidoan = new DuAnUpdateRequest();
-
-                try
-                {
-                    // Gọi API lấy dữ liệu giai đoạn
-                    HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/DuAn/duans/{IdDuAn}");
-
-
-                    if (httpResponse.IsSuccessStatusCode)
-                    {
-                        string data = await httpResponse.Content.ReadAsStringAsync();
-
-                        // Kiểm tra xem dữ liệu có rỗng không
-                        if (string.IsNullOrEmpty(data))
-                        {
-                            ViewBag.ErrorMessage = "Không có giai đoạn cho dự án này.";
-                        }
-                        else
-                        {
-                            giaidoan = JsonConvert.DeserializeObject<DuAnUpdateRequest>(data);
-                        }
-                    }
-                    else
-                    {
-                        ViewBag.ErrorMessage = $"Lỗi từ API: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.ErrorMessage = $"Đã có lỗi xảy ra: {ex.Message}";
-                }
-
-                return View(giaidoan);
-            }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(DuAnUpdateRequest model)
+        public IActionResult Create(DuAnCreateRequest model)
         {
             try
             {
                 if (ModelState.IsValid)
                 {
-                    var idDuAn = model.IdDuAn;
 
                     var jsonContent = JsonConvert.SerializeObject(model);
                     var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-                    HttpResponseMessage httpResponse = await _httpClient.PutAsync(
-                        _httpClient.BaseAddress + $"/DuAn/{idDuAn}/duans", content);
+                    HttpResponseMessage httpResponse = _httpClient.PostAsync(_httpClient.BaseAddress + $"/DuAn", content).Result;
 
                     if (httpResponse.IsSuccessStatusCode)
                     {
-                        TempData["successMessage"] = "Giai đoạn đã được cập nhật thành công.";
+                        TempData["successMessage"] = "Dự án  đã được tạo thành công.";
                         return RedirectToAction("Index", "DuAn");
                     }
                     else
                     {
-                        string errorResponse = await httpResponse.Content.ReadAsStringAsync();
-                        TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode + " - " + errorResponse;
+                        TempData["errorMessage"] = "Lỗi từ API: " + httpResponse.StatusCode;
                     }
                 }
                 else
@@ -168,6 +101,56 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
                 TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
             }
 
+            return View(model); // Trả lại view với model nếu có lỗi
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int IdDuAn)
+        {
+            DuAnUpdateRequest duan = null;
+
+            // Gọi API để lấy thông tin tài khoản theo ID
+            HttpResponseMessage response = await _httpClient.GetAsync($"/api/DuAn/duans/{IdDuAn}");
+            if (response.IsSuccessStatusCode)
+            {
+                string data = await response.Content.ReadAsStringAsync();
+                duan = JsonConvert.DeserializeObject<DuAnUpdateRequest>(data);
+            }
+
+            if (duan == null)
+            {
+                TempData["ErrorMessage"] = "TaiKhoan not found.";
+                return RedirectToAction("Index"); // Chuyển hướng về trang danh sách nếu không tìm thấy tài khoản
+            }
+
+            return View(duan); // Trả về view với thông tin tài khoản để chỉnh sửa
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(DuAnUpdateRequest model)
+        {
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Model data is invalid";
+                return View(model);
+            }
+
+            // Chuyển đổi model thành JSON
+            var json = JsonConvert.SerializeObject(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            // Gọi API để cập nhật tài khoản với ID của tài khoản
+            HttpResponseMessage response = await _httpClient.PutAsync($"/api/DuAn/{model.IdDuAn}/duans", content);
+
+
+            if (response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index");
+            }
+
+            TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
             return View(model);
         }
 
@@ -232,6 +215,36 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
 
             return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Search(string searchQuery)
+        {
+            List<DuAnViewModel> duAnViewModels = new List<DuAnViewModel>();
+            try
+            {
+                // Gửi yêu cầu GET tới API kèm theo query tìm kiếm
+                HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/DuAn/Search?query={searchQuery}");
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    string data = await httpResponse.Content.ReadAsStringAsync();
+                    duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = "Lỗi từ API: " + httpResponse.StatusCode;
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = "Đã có lỗi xảy ra: " + ex.Message;
+            }
+
+            // Truyền dữ liệu vào View
+            return View("Index", duAnViewModels); // Sử dụng lại view Index để hiển thị kết quả
+        }
+
 
     }
 }

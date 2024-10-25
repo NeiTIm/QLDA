@@ -12,10 +12,11 @@ namespace QLDuAnSolution.Application.Catalog.BaoCao
     {
         Task<int> Create(BaoCaoCreateRequest request);
         Task<int> Update(BaoCaoUpdateRequest request);
-        Task<int> Delete(int IdBaoCao,int IdDuAn);
+        Task<int> Delete(int IdBaoCao, int IdDuAn);
         Task<List<BaoCaoViewModel>> GetAll();
 
         Task<List<BaoCaoViewModel>> GetById(int IdDuAn);
+        Task<BaoCaoViewModel> Get(int IdBaoCao);
         Task<int> Update(GiaiDoanUpdateRequest request);
     }
 }

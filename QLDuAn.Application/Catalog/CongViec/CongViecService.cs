@@ -127,7 +127,6 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
             };
         }
 
-
         public async Task<List<CongViecViewModel>> GetByIdGiaiDoan(int IdGiaiDoan)
         {
             var giaiDoan = await _context.GiaiDoans
@@ -136,6 +135,13 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 .FirstOrDefaultAsync();
 
             if (giaiDoan == null) return null;
+
+            // Lấy danh sách mã công việc đã được phân công cho giai đoạn này
+            var assignedWorkIds = await _context.PhanCongCongViecs
+                .Where(pc => pc.CongViecId != null) // Lọc ra những công việc có ID không null
+                .Select(pc => pc.CongViecId)
+                .Distinct()
+                .ToListAsync();
 
             // Chuyển đổi các công việc thành danh sách ViewModel
             var congViecViewModels = giaiDoan.CongViecs.Select(cv => new CongViecViewModel
@@ -146,12 +152,14 @@ namespace QLDuAnSolution.Application.Catalog.CongViec
                 NgayBDCV = cv.NgayBDCV,
                 NgayKTCV = cv.NgayKTCV,
                 MoTa = cv.MoTa,
-                IdGiaiDoan=cv.IdGiaiDoan
-
+                IdGiaiDoan = cv.IdGiaiDoan,
+                IsAssigned = assignedWorkIds.Contains(cv.IdCongViec) // Kiểm tra xem công việc có trong danh sách đã phân công không
             }).ToList();
 
             return congViecViewModels;
         }
+
+
 
         public async Task<List<CongViecViewModel>> GetByIdNhanVien(int IdNhanVien)
         {

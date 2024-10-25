@@ -1,0 +1,45 @@
+﻿@model QLDuASolution.ViewModels.Catalog.PhanCongCongViec.PhanCongCongViecCreateRequest
+
+@{
+    ViewData["Title"] = "Create Phân Công Công Việc";
+    var idCongViec = ViewBag.IdCongViec;
+    var idLeader = ViewBag.IdLeader;
+        var idThanhVien = ViewBag.IdThanhVien;
+}
+
+<h1 class="text-center">Phân Công Công Việc</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label for="CongViecId">Mã Công Việc</label>
+        <input type="number" class="form-control" id="CongViecId" name="CongViecId" value="@idCongViec" readonly />
+    </div>
+    <div class="form-group">
+        <label for="IdNV_Leader">Mã Nhân Viên Leader</label>
+        <input type="number" class="form-control" id="IdNV_Leader" name="IdNV_Leader" value="@idLeader" readonly />
+    </div>
+  <div class="form-group">
+        <label for="IdNV_ThanhVien">Mã Nhân Viên Thành Viên</label>
+        <input type="number" class="form-control" id="IdNV_ThanhVien" name="IdNV_ThanhVien" value="@idThanhVien" readonly />
+        <input type="hidden" name="IdNV_ThanhVien" value="@idThanhVien" /> <!-- Sử dụng hidden input -->
+    </div>
+
+    <div class="form-group">
+        <label for="NgayPhanCong">Ngày Phân Công</label>
+        <input type="date" class="form-control" id="NgayPhanCong" name="NgayPhanCong" required />
+    </div>
+
+    <input type="hidden" name="IdCongViec" value="@idCongViec" />
+
+    <input type="hidden" name="IdNV_Leader" value="@idLeader" />
+
+    <button type="submit" class="btn btn-primary">Tạo Phân Công</button>
+</form>
+
+<script>
+    // Lấy ngày hiện tại
+    const today = new Date().toISOString().split('T')[0];
+    // Gán ngày hiện tại vào input
+    document.getElementById('NgayPhanCong').value = today;
+</script>
+

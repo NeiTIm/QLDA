@@ -4,6 +4,7 @@ using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
+using QLDuASolution.ViewModels.Catalog.NhanVien;
 using QLDuASolution.ViewModels.Catalog.NhomPhatTrien;
 using System;
 using System.Collections.Generic;
@@ -118,6 +119,33 @@ namespace QLDuAnSolution.Application.Catalog.NhomPhatTrien
 
             return giaiDoansViewModel;
         }
+
+        public async Task<List<NhanVienViewModel>> GetByIdNhom(int IdNhom)
+        {
+            // Lấy nhóm phát triển cùng với danh sách nhân viên
+            var nhom = await _context.NhomPhatTriens
+                .Include(n => n.nhanViens) // Bao gồm danh sách nhân viên
+                .FirstOrDefaultAsync(g => g.IdNhomPhatTrien == IdNhom);
+
+            // Kiểm tra xem nhóm có tồn tại không
+            if (nhom == null) return null;
+
+            // Chuyển đổi danh sách nhân viên thành NhanVienViewModel
+            var danhSachNhanVien = nhom.nhanViens.Select(nv => new NhanVienViewModel
+            {
+                IdNhanVien = nv.IdNhanVien, // Sử dụng nv thay vì nhom
+                HoTenNV = nv.HoTenNV,
+                NgaySinh = nv.NgaySinh,
+                NgayGiaNhap = nv.NgayGiaNhap,
+                SoNamKinhNghiem = nv.SoNamKinhNghiem,
+                VaiTro=nv.VaiTro,
+                IdNhomPhatTrien = nv.IdNhomPhatTrien,
+                IdTaiKhoan = nv.IdTaiKhoan
+            }).ToList();
+
+            return danhSachNhanVien;
+        }
+
 
         public async Task<int> Update(NhomPhatTrienUpdateRequest request)
         {

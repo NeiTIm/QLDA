@@ -1,12 +1,72 @@
 ﻿@model QLDuASolution.ViewModels.Catalog.NhanVien.NhanVienViewModel
 
-<h2>Thông tin nhân viên</h2>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2>Thông tin Nhân Viên</h2>
+        </div>
+        <div class="card-body text-center">
+            <img src="/Image/png.jpg" alt="Avatar" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ccc;" />
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Mã Nhân Viên:</strong></label>
+                    @Model.IdNhanVien</p>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Họ và Tên:</strong></label>
+                    @Model.HoTenNV</p>
+                </div>
+            </div>
 
-<p><strong>ID Nhân Viên:</strong> @Model.IdNhanVien</p>
-<p><strong>Họ Tên:</strong> @Model.HoTenNV</p>
-<p><strong>Ngày Sinh:</strong> @Model.NgaySinh.ToString("yyyy-MM-dd")</p>
-<p><strong>Ngày Gia Nhập:</strong> @Model.NgayGiaNhap.ToString("yyyy-MM-dd")</p>
-<p><strong>Vai Trò:</strong> @Model.VaiTro</p>
-<p><strong>Số Năm Kinh Nghiệm:</strong> @Model.SoNamKinhNghiem</p>
-<p><strong>ID Nhóm Phát Triển:</strong> @Model.IdNhomPhatTrien</p>
-<p><strong>ID Tài Khoản:</strong> @Model.IdTaiKhoan</p>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Ngày Sinh:</strong></label>
+                    @Model.NgaySinh.ToString("yyyy-MM-dd")</p>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Ngày Gia Nhập:</strong></label>
+                    @Model.NgayGiaNhap.ToString("yyyy-MM-dd")</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Vai Trò:</strong></label>
+                    @Model.VaiTro</p>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Số Năm Kinh Nghiệm:</strong></label>
+                    @Model.SoNamKinhNghiem</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Mã Nhóm Phát Triển:</strong></label>
+                    @Model.IdNhomPhatTrien</p>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        <label><strong>Mã Tài Khoản:</strong></label>
+                    @Model.IdTaiKhoan</p>
+                </div>
+            </div>
+
+            <form asp-action="UpdateProfile" method="get">
+                <input type="hidden" asp-for="IdNhanVien" />
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
