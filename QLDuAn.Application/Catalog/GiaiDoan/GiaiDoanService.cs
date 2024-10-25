@@ -1,12 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using QLDuAnSolution.Data.EF;
 using QLDuAnSolution.Data.Entities;
 using QLDuAnSolution.Utilities.Exeptions;
+using QLDuASolution.ViewModels.Catalog.CongViecs;
 using QLDuASolution.ViewModels.Catalog.DuAns;
 using QLDuASolution.ViewModels.Catalog.GiaDoans;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -182,6 +185,28 @@ namespace QLDuAnSolution.Application.Catalog.GiaiDoan
 
             // Return the number of affected rows. If greater than 0, return the updated ID; otherwise, return 0
             return result > 0 ? giaidoan.IdGiaiDoan : 0;
+        }
+
+        public async Task<int> CalculateProgress(int idGiaiDoan)
+        {
+            // Lấy tất cả công việc thuộc giai đoạn có IdGiaiDoan
+            var congViecs = await _context.CongViecs
+                .Where(cv => cv.IdGiaiDoan == idGiaiDoan)
+                .ToListAsync();
+
+            // Kiểm tra nếu không có công việc nào trong giai đoạn
+            if (congViecs == null || !congViecs.Any())
+            {
+                return 0; // Nếu không có công việc nào thì tiến độ là 0%
+            }
+
+            // Tính số lượng công việc đã hoàn thành
+            var soCongViecHoanThanh = congViecs.Count(cv => cv.TrangThai == 2); // 2 là trạng thái hoàn thành
+
+            // Tính phần trăm tiến độ
+            var progress = (soCongViecHoanThanh * 100) / congViecs.Count;
+
+            return progress;
         }
     }
     }

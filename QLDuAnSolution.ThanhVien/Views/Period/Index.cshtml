@@ -33,7 +33,7 @@
 </style>
 <div class="container">
     <div class="table-responsive">
-        <table class="table table-striped table-bordered" style="border: 2px solid black; border-radius: 8px; ">
+        <table class="table table-striped table-bordered" style="border: 2px solid black; border-radius: 8px;">
             <thead class="thead-dark">
                 <tr>
                     <th>Mã Giai Đoạn</th>
@@ -42,6 +42,7 @@
                     <th>Note</th>
                     <th>Ngày bắt đầu</th>
                     <th>Ngày kết thúc</th>
+                    <th>Tiến độ</th> <!-- Thêm cột Tiến độ -->
                     <th colspan="2" class="text-center">Công việc</th>
                 </tr>
             </thead>
@@ -74,10 +75,21 @@
                         <td>@Html.DisplayFor(modelItem => item.NgayBatDau)</td>
                         <td>@Html.DisplayFor(modelItem => item.NgayKetThuc)</td>
                         <td>
-                            <button class="btn btn-info btn-sm" onclick="location.href='@Url.Action("Index", "Task", new { IdGiaiDoan = item.IdGiaiDoan,idNhanVien = ViewBag.IdNhanVien })'">Xem Công Việc</button>
+                            <!-- Thanh tiến độ -->
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar" role="progressbar"
+                                     style="width:@item.GiaiDoanProgress%;"
+                                     aria-valuenow="@item.GiaiDoanProgress" aria-valuemin="0" aria-valuemax="100">
+                                    @item.GiaiDoanProgress%
+                                </div>
+                            </div>
                         </td>
-                      
-                      
+                        <td>
+                            <button class="btn btn-info btn-sm" 
+                                    onclick="location.href='@Url.Action("Index", "Task", new { IdGiaiDoan = item.IdGiaiDoan, idNhanVien = ViewBag.IdNhanVien })'">
+                                Xem Công Việc
+                            </button>
+                        </td>
                     </tr>
                 }
             </tbody>

@@ -57,10 +57,10 @@
                             @Html.ActionLink("Delete", "Delete", new { IdDuAn = idDuAn, IdGiaiDoan = item.IdGiaiDoan }, new { @class = "btn btn-danger btn-sm" })
                         </td>
                         <td class="text-center">
-                            @Html.ActionLink("Tạo Công Việc", "Create", "CongViec", new { id = item.IdGiaiDoan }, new { @class = "btn btn-success btn-sm" })
+                            @Html.ActionLink("Tạo Công Việc", "Create", "CongViecG", new { id = item.IdGiaiDoan }, new { @class = "btn btn-success btn-sm" })
                         </td>
                         <td class="text-center">
-                            <a href="@Url.Action("Index", "CongViec", new { IdGiaiDoan = item.IdGiaiDoan })" class="btn btn-info btn-sm">Xem Công Việc</a>
+                            <a href="@Url.Action("Index", "CongViecG", new { IdGiaiDoan = item.IdGiaiDoan })" class="btn btn-info btn-sm">Xem Công Việc</a>
                         </td>
                     </tr>
                 }
@@ -75,7 +75,7 @@
     </table>
 
     <div class="text-center mt-4">
-        <a asp-action="Index" asp-controller="DuAn" class="btn btn-secondary">Quay lại</a>
+        <a asp-action="Index" asp-controller="DuAnG" class="btn btn-secondary">Quay lại</a>
     </div>
 </div>
 

@@ -211,7 +211,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
 
             if (response.IsSuccessStatusCode)
             {
-                return RedirectToAction("Index", "TaiKhoan");
+                return RedirectToAction("Index", "TaiKhoanG");
             }
 
             TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
@@ -271,7 +271,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 if (httpResponse.IsSuccessStatusCode)
                 {
                     TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
-                    return RedirectToAction("Index", "NhanVien");
+                    return RedirectToAction("Index", "NhanVienG");
                 }
                 else
                 {
@@ -284,7 +284,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
             }
 
-            return RedirectToAction("Index", "NhanVien"); // Redirect even if there's an error to keep the flow.
+            return RedirectToAction("Index", "NhanVienG"); // Redirect even if there's an error to keep the flow.
         }
 
 

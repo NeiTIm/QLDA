@@ -28,15 +28,12 @@ namespace QLDuAnSolution.WebApp.Controllers
         {
             var idTaiKhoan = HttpContext.Session.GetInt32("IdTaiKhoan");
             var nhanVien = await _context.NhanViens.FirstOrDefaultAsync(nv => nv.IdTaiKhoan == idTaiKhoan);
-            var idNhanVien = nhanVien?.IdNhanVien; // Thêm dấu hỏi để tránh null reference
+            var idNhanVien = nhanVien?.IdNhanVien; // Tránh null reference
             List<GiaiDoanViewModel> periodViewModels = new List<GiaiDoanViewModel>();
 
             try
             {
-                // Log the project ID
-                Console.WriteLine($"Project ID: {IdDuAn}");
-
-                // Fetch periods for the project by IdDuAn
+                // Gọi API lấy danh sách giai đoạn của dự án
                 HttpResponseMessage httpResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/GiaiDoan/{IdDuAn}/giaidoan");
 
                 if (httpResponse.IsSuccessStatusCode)
@@ -44,10 +41,29 @@ namespace QLDuAnSolution.WebApp.Controllers
                     string data = await httpResponse.Content.ReadAsStringAsync();
                     periodViewModels = JsonConvert.DeserializeObject<List<GiaiDoanViewModel>>(data);
 
-                    // Check if data was successfully retrieved
+                    // Kiểm tra nếu không có giai đoạn nào
                     if (periodViewModels == null || !periodViewModels.Any())
                     {
                         ViewBag.ErrorMessage = "No periods found for this project.";
+                    }
+                    else
+                    {
+                        // Gọi API lấy tiến độ cho từng giai đoạn
+                        foreach (var period in periodViewModels)
+                        {
+                            // Gọi API lấy tiến độ cho từng giai đoạn
+                            HttpResponseMessage progressResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/GiaiDoan/giaidoan/{period.IdGiaiDoan}/progress");
+
+                            if (progressResponse.IsSuccessStatusCode)
+                            {
+                                string progressData = await progressResponse.Content.ReadAsStringAsync();
+                                period.GiaiDoanProgress = JsonConvert.DeserializeObject<int>(progressData); // Gán tiến độ vào model
+                            }
+                            else
+                            {
+                                period.GiaiDoanProgress = 0; // Nếu không có tiến độ, gán giá trị mặc định
+                            }
+                        }
                     }
                 }
                 else
@@ -59,9 +75,11 @@ namespace QLDuAnSolution.WebApp.Controllers
             {
                 ViewBag.ErrorMessage = $"An error occurred: {ex.Message}";
             }
+
             ViewBag.IdNhanVien = idNhanVien;
-            return View(periodViewModels);
+            return View(periodViewModels); // Trả về view với danh sách giai đoạn và tiến độ
         }
+
 
     }
 }

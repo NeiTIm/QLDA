@@ -85,7 +85,7 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
                         if (httpResponse.IsSuccessStatusCode)
                         {
                             TempData["successMessage"] = "Dự án  đã được tạo thành công.";
-                            return RedirectToAction("Index", "DuAn");
+                            return RedirectToAction("Index", "DuAnG");
                         }
                         else
                         {
@@ -201,7 +201,7 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
                 if (httpResponse.IsSuccessStatusCode)
                 {
                     TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
-                    return RedirectToAction("Index", "DuAn");
+                    return RedirectToAction("Index", "DuAnG");
                 }
                 else
                 {
@@ -214,7 +214,7 @@ using QLDuASolution.ViewModels.Catalog.DuAns;
                 TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
             }
 
-            return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
+            return RedirectToAction("Index", "DuAnG"); // Redirect even if there's an error to keep the flow.
         }
 
 

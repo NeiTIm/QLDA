@@ -14,12 +14,12 @@ using System.Text;
 namespace QLDuAnSolution.GiamDoc.Controllers
 {
    
-    public class ChiPhiController : Controller
+    public class ChiPhiGController : Controller
     {
         private readonly QLDuAnDBContext _context;
         private readonly Uri baseAddress = new Uri("https://localhost:7186/api");
         private readonly HttpClient _httpClient;
-        public ChiPhiController(QLDuAnDBContext context)
+        public ChiPhiGController(QLDuAnDBContext context)
         {
             _context = context;
             _httpClient = new HttpClient
@@ -169,7 +169,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                     if (response.IsSuccessStatusCode)
                     {
                         TempData["successMessage"] = "Chi phí đã được tạo thành công.";
-                        return RedirectToAction("Index", "DuAn");
+                        return RedirectToAction("Index", "DuAnG");
                     }
                     else
                     {
@@ -251,7 +251,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                     if (httpResponse.IsSuccessStatusCode)
                     {
                         TempData["successMessage"] = "Chi phí đã được cập nhật thành công.";
-                        return RedirectToAction("Index", "DuAn");
+                        return RedirectToAction("Index", "DuAnG");
                     }
                     else
                     {
@@ -321,7 +321,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 if (httpResponse.IsSuccessStatusCode)
                 {
                     TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
-                    return RedirectToAction("Index", "DuAn");
+                    return RedirectToAction("Index", "DuAnG");
                 }
                 else
                 {
@@ -334,7 +334,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
             }
 
-            return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
+            return RedirectToAction("Index", "DuAnG"); // Redirect even if there's an error to keep the flow.
         }
 
 
