@@ -34,7 +34,7 @@
                 <dd class="col-sm-9">
                     @if (!string.IsNullOrEmpty(ViewBag.FileNameBaoCao))
                     {
-                        <a href="@Url.Action("DownloadFile", "BaoCaoo", new { id = ViewBag.Id })" class="btn btn-success">
+                        <a href="@Url.Action("DownloadFile", "BaoCaooG", new { id = ViewBag.Id })" class="btn btn-success">
                             Tải xuống @ViewBag.FileNameBaoCao
                         </a>
                     }

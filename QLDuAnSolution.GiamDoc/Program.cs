@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using QLDuAnSolution.Application.Catalog.DuAns;
+using QLDuAnSolution.Application.Common;
 using QLDuAnSolution.Data.EF;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +15,17 @@ builder.Services.AddSession(); // Thêm d?ch v? Session
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+
+builder.Services.AddDbContext<QLDuAnDBContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("QLDuAnDatabase")));
+
+builder.Services.AddScoped<IStorageService, FileStorageService>();
+
+builder.Services.AddScoped<IManageDuAnService, ManageDuAnService>();
+
+builder.Services.AddScoped<IPublicDuAnService, PublicDuAnService>();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -26,12 +39,14 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.UseSession();
+
 app.UseRouting();
 
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=DuAn}/{action=Index}/{id?}");
+    pattern: "{controller=DuAnG}/{action=Index}/{id?}");
 
 app.Run();

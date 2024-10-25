@@ -73,7 +73,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                     if (httpResponse.IsSuccessStatusCode)
                     {
                         TempData["successMessage"] = "Giai đoạn đã được tạo thành công.";
-                        return RedirectToAction("Index", "DuAn");
+                        return RedirectToAction("Index", "DuAnG");
                     }
                     else
                     {
@@ -154,7 +154,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                     if (httpResponse.IsSuccessStatusCode)
                     {
                         TempData["successMessage"] = "Giai đoạn đã được cập nhật thành công.";
-                        return RedirectToAction("Index", "DuAn");
+                        return RedirectToAction("Index", "DuAnG");
                     }
                     else
                     {
@@ -219,7 +219,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 if (httpResponse.IsSuccessStatusCode)
                 {
                     TempData["successMessage"] = "Giai đoạn đã được xóa thành công.";
-                    return RedirectToAction("Index", "DuAn");
+                    return RedirectToAction("Index", "DuAnG");
                 }
                 else
                 {
@@ -232,7 +232,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
                 TempData["errorMessage"] = "Đã xảy ra lỗi: " + ex.Message;
             }
 
-            return RedirectToAction("Index", "DuAn"); // Redirect even if there's an error to keep the flow.
+            return RedirectToAction("Index", "DuAnG"); // Redirect even if there's an error to keep the flow.
         }
 
 
@@ -320,7 +320,7 @@ namespace QLDuAnSolution.GiamDoc.Controllers
 
             if (response.IsSuccessStatusCode)
             {
-                return RedirectToAction("Index", "NhomPhatTrien");
+                return RedirectToAction("Index", "NhomPhatTrienG");
             }
 
             TempData["ErrorMessage"] = "Unable to update TaiKhoan.";
