@@ -1,0 +1,18 @@
+﻿<h3>Danh sách chi phí theo dự án</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên dự án</th>
+            <th>Chi phí</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var duAn in ViewBag.DuAns)
+        {
+            <tr>
+                <td>@duAn.TenDuAn</td>
+                <td>@ViewBag.ChiPhiTheoDuAn[duAn.IdDuAn] VND</td>
+            </tr>
+        }
+    </tbody>
+</table>

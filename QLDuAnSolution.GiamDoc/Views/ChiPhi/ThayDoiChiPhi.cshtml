@@ -1,0 +1,120 @@
+﻿@using Newtonsoft.Json
+@using QLDuASolution.ViewModels.Catalog.ChiPhis
+@model List<ThayDoiChiPhiViewModel>
+
+@{
+    ViewBag.Title = "Thống Kê Thay Đổi Chi Phí";
+}
+
+<h2>Thống Kê Thay Đổi Chi Phí</h2>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+else if (Model != null && Model.Any())
+{
+    // Nhóm dữ liệu theo MaDuAn và lấy cả TenDuAn
+    var groupedData = Model.GroupBy(x => new { x.MaDuAn, x.TenDuAn })
+                           .Select(g => new 
+                           {
+                               MaDuAn = g.Key.MaDuAn,
+                               TenDuAn = g.Key.TenDuAn,
+                               NgayGioCapNhat = g.Select(x => x.NgayGioCapNhat).ToList(),
+                               SoTienThayDoi = g.Select(x => x.SoTienThayDoi).ToList()
+                           }).ToList();
+
+    // Hiển thị biểu đồ đầu tiên
+    var firstProject = groupedData.First();
+    <div id="chartContainer">
+        <h3>Dự án: @firstProject.TenDuAn</h3> <!-- Hiển thị tên dự án -->
+        <canvas id="chiPhiChart_@firstProject.MaDuAn" width="400" height="200"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Chuẩn bị dữ liệu cho biểu đồ
+        var projectData = @Html.Raw(JsonConvert.SerializeObject(groupedData));
+
+        function createChart(project) {
+            var labels = project.NgayGioCapNhat.map(date => new Date(date).toLocaleString("vi-VN"));
+            var data = project.SoTienThayDoi;
+
+            // Khởi tạo biểu đồ
+            var ctx = document.getElementById('chiPhiChart_' + project.MaDuAn).getContext('2d');
+            return new Chart(ctx, {
+                type: 'line', // Biểu đồ đường
+                data: {
+                    labels: labels, // Các nhãn (Ngày giờ thay đổi)
+                    datasets: [{
+                        label: 'Số tiền thay đổi (VNĐ)',
+                        data: data, // Dữ liệu (Số tiền thay đổi)
+                        fill: false, // Không tô màu bên dưới đường
+                        borderColor: 'rgba(75, 192, 192, 1)', // Màu viền
+                        tension: 0.1 // Độ cong của đường
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true, // Bắt đầu trục y từ 0
+                            title: {
+                                display: true,
+                                text: 'Số tiền (VNĐ)' // Tiêu đề cho trục y
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Ngày giờ' // Tiêu đề cho trục x
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        var chartInstances = [];
+
+        function displayProject(index) {
+            // Ẩn biểu đồ hiện tại
+            document.getElementById('chartContainer').innerHTML = '';
+
+            // Kiểm tra xem chỉ số hợp lệ không
+            if (index >= 0 && index < projectData.length) {
+                var project = projectData[index];
+                var container = document.getElementById('chartContainer');
+                container.innerHTML = `<h3>Dự án: ${project.TenDuAn}</h3><canvas id="chiPhiChart_${project.MaDuAn}" width="400" height="200"></canvas>`;
+                chartInstances.push(createChart(project));
+            }
+        }
+
+        // Hiển thị dự án đầu tiên
+        displayProject(0);
+
+        // Cập nhật biểu đồ khi dự án được chọn
+        function updateChartSelection() {
+            var selectElement = document.getElementById("projectSelect");
+            var selectedIndex = selectElement.selectedIndex;
+            displayProject(selectedIndex);
+        }
+    </script>
+
+    <!-- Dropdown để chọn dự án -->
+    <label for="projectSelect">Chọn dự án:</label>
+    <select id="projectSelect" onchange="updateChartSelection()">
+        @for (int i = 0; i < groupedData.Count; i++)
+        {
+            <option value="@i">@groupedData[i].TenDuAn</option> <!-- Hiển thị tên dự án thay vì mã -->
+        }
+    </select>
+}
+else
+{
+    <div class="alert alert-info">
+        Không có dữ liệu để hiển thị.
+    </div>
+}
