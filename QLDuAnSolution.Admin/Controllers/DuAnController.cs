@@ -32,6 +32,23 @@ namespace QLDuAnSolution.Admin.Controllers
                 {
                     string data = await httpResponse.Content.ReadAsStringAsync();
                     duAnViewModels = JsonConvert.DeserializeObject<List<DuAnViewModel>>(data);
+
+                    // Gọi API lấy tiến độ cho từng dự án
+                    foreach (var duAn in duAnViewModels)
+                    {
+                        HttpResponseMessage progressResponse = await _httpClient.GetAsync($"{_httpClient.BaseAddress}/DuAn/{duAn.IdDuAn}/progress");
+
+                        if (progressResponse.IsSuccessStatusCode)
+                        {
+                            string progressData = await progressResponse.Content.ReadAsStringAsync();
+                            duAn.Progress = JsonConvert.DeserializeObject<double>(progressData); // Cập nhật tiến độ vào dự án
+                        }
+                        else
+                        {
+                            duAn.Progress = 0; // Nếu không lấy được, có thể gán tiến độ là 0 hoặc giữ giá trị cũ
+                        }
+                    }
+
                     // Nếu có giá trị tìm kiếm, lọc danh sách
                     if (!string.IsNullOrEmpty(searchString))
                     {
@@ -58,6 +75,7 @@ namespace QLDuAnSolution.Admin.Controllers
             // Truyền dữ liệu vào View
             return View(duAnViewModels);
         }
+
 
         [HttpGet]
         public IActionResult Create(int id)

@@ -279,6 +279,23 @@ namespace QLDuAnSolution.Backend.Controllers
         }
 
 
+        [HttpGet("{IdDuAn}/progress")]
+        public async Task<ActionResult<double>> GetProjectProgress(int IdDuAn)
+        {
+            try
+            {
+                // Gọi phương thức CalculateProjectProgress để tính tiến độ dự án
+                double progress = await _manageDuAnService.CalculateProjectProgress(IdDuAn);
+
+                // Trả về tiến độ dưới dạng phần trăm
+                return Ok(progress);
+            }
+            catch (Exception ex)
+            {
+                // Xử lý lỗi và trả về status code 500 với thông báo lỗi
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Error calculating project progress: {ex.Message}");
+            }
+        }
 
     }
 

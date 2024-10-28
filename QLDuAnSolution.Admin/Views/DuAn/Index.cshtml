@@ -87,6 +87,12 @@
                         <td>@Html.DisplayFor(modelItem => item.TenCongNghe)</td>
                         <td>@Html.DisplayFor(modelItem => item.PhienBan)</td>
                         <td>
+                            <!-- Hiển thị thanh tiến độ -->
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: @item.Progress%;" aria-valuenow="@item.Progress" aria-valuemin="0" aria-valuemax="100">@item.Progress%</div>
+                            </div>
+                        </td>
+                        <td>
                             <div class="d-flex">
                                 <div class="btn-group mx-2">
                                     <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

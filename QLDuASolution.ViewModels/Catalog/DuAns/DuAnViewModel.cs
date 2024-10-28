@@ -15,5 +15,6 @@ namespace QLDuASolution.ViewModels.Catalog.DuAns
         public int SoLuongNhanVien { get; set; }
         public string TenCongNghe { get; set; }
         public string PhienBan { get; set; }
+        public double Progress { get; set; }
     }
 }

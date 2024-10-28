@@ -45,6 +45,6 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
 
         Task<List<NhomPhatTrienViewModel>> GetNhomPhatTrien(int IdDuAn);
 
-   
+        Task<double> CalculateProjectProgress(int IdDuAn);
     }
 }

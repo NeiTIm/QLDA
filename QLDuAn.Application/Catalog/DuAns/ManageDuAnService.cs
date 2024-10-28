@@ -359,6 +359,27 @@ namespace QLDuAnSolution.Application.Catalog.DuAns
             }
         }
 
-       
+        public async Task<double> CalculateProjectProgress(int IdDuAn)
+        {
+            // Lấy danh sách các giai đoạn của dự án
+            var giaiDoans = await _context.GiaiDoans
+                                          .Where(g => g.MaDuAn == IdDuAn)
+                                          .ToListAsync();
+
+            // Kiểm tra nếu không có giai đoạn nào trong dự án
+            if (giaiDoans == null || !giaiDoans.Any())
+            {
+                throw new DuAnExeption($"Cannot find any GiaiDoan with IdDuAn {IdDuAn}");
+            }
+
+            // Tính số lượng giai đoạn đã hoàn thành (trạng thái "3" nghĩa là hoàn thành)
+            int completedStages = giaiDoans.Count(g => g.TrangThai == "3");
+
+            // Tính tiến độ dự án dựa trên số giai đoạn đã hoàn thành
+            double progress = (double)completedStages / giaiDoans.Count * 100;
+
+            return progress; // Trả về tiến độ dưới dạng phần trăm
+        }
+
     }
 }
